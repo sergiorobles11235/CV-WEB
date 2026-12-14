@@ -1,0 +1,49 @@
+---
+import '../styles/cine.css';
+
+interface Props {
+  id: string;
+  scene: 'orbitas' | 'red' | 'tesis';
+  eyebrow: string;
+  label: string;
+  caption: string;
+  steps: { label: string; title: string; text: string; at: number }[];
+  next: { href: string; label: string };
+}
+const { id, scene, eyebrow, label, caption, steps, next } = Astro.props;
+const count = String(steps.length).padStart(2, '0');
+---
+<section id={id} class="film" aria-label={label} data-sequence={scene} style={`--shots: ${steps.length}`}>
+  <div class="film-stage" data-stage>
+    <div class="wrap film-layout">
+      <div class="film-meta"><span class="eyebrow">{eyebrow}</span><span>{label}</span></div>
+      <div class="film-text">
+        {steps.map((step, index) => (
+          <div data-shot data-start={step.at}>
+            <span class="eyebrow">{String(index + 1).padStart(2, '0')} / {count} · {step.label}</span>
+            <h2>{step.title}</h2>
+            <p>{step.text}</p>
+          </div>
+        ))}
+      </div>
+      <figure class="film-image">
+        <div class="viewfinder">
+          <canvas width="1080" height="720" role="img" aria-label={steps[0].title}></canvas>
+          {scene === 'tesis' && <span class="target" aria-hidden="true"></span>}
+          <span class="film-label" aria-hidden="true">{steps[0].label}</span>
+        </div>
+        <figcaption>{caption}</figcaption>
+      </figure>
+      <div class="film-footer">
+        <a href={next.href} class="link">{next.label}</a>
+        <div class="film-timeline" aria-hidden="true">
+          {steps.map(({ label }) => <span>{label}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initSecuencias } from '../scripts/secuencias';
+  initSecuencias();
+</script>

@@ -154,7 +154,7 @@
 }
 .running .film-timeline {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--shots, 6), minmax(0, 1fr));
   gap: 6px;
   color: var(--muted);
   font: 400 clamp(0.64rem, 0.82vw, 0.9rem) var(--mono);
@@ -311,5 +311,18 @@
 @media (max-width: 850px) {
   .film.running:not(.reading) {
     height: 505svh;
+  }
+}
+
+.film[data-sequence]:not([data-sequence='tesis']).running:not(.reading) {
+  height: 409svh;
+}
+.film.running:not(.reading) [data-shot][aria-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-width: 850px) {
+  .film[data-sequence] .viewfinder canvas {
+    object-fit: contain;
   }
 }

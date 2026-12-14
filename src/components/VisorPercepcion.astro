@@ -1,9 +1,8 @@
 ---
-import '../styles/cine.css';
+import SecuenciaCientifica from './SecuenciaCientifica.astro';
 import { url } from '../lib/urls';
 interface Props { detalle?: boolean }
 const { detalle = false } = Astro.props;
-const layers = [4,7,7,3].map((n,j)=>Array.from({length:n},(_,i)=>[18+94*j,70+(i-(n-1)/2)*19]));
 const steps = [
   ['RGB','Una sola cámara','Desde el aire, una azotea y un claro pueden parecer igual de planos. ¿Cómo distinguirlos antes de aterrizar?'],
   ['Profundidad','Medir el relieve','En mi tesis uso Depth Anything para estimar profundidad relativa. En esta simulación, los tonos cálidos indican superficies más cercanas a la cámara.'],
@@ -12,31 +11,9 @@ const steps = [
   ['Evaluación','Descartar obstáculos','Una carretera puede ser plana y seguir siendo una mala opción. Combino la forma del terreno y su clase para descartar regiones.'],
   ['Selección','Una zona candidata','El círculo marca un claro ilustrativo. Si ninguna región cumple los criterios, el sistema debe abstenerse de proponer un aterrizaje.'],
 ];
+const stages = [0, .15, .32, .51, .675, .85];
+const shots = steps.map(([label, title, text], index) => ({ label, title, text, at: stages[index] }));
 ---
-{!detalle && (
-  <section class="wrap section split neural" id="red">
-    <div class="network" data-network>
-      <div class="stage-3d stage-network" data-network-stage>
-        <div class="halo" aria-hidden="true"></div>
-        <canvas data-network-canvas aria-hidden="true"></canvas>
-        <svg class="network-fallback" viewBox="0 0 320 140" aria-label="Esquema ilustrativo de una red de cuatro capas" role="img">
-          {layers.slice(0,-1).map((layer,j)=>layer.map(([x,y])=>layers[j+1].map(([a,b])=><line x1={x} y1={y} x2={a} y2={b} data-layer={j}/>)))}
-          {layers.map((layer,j)=>layer.map(([x,y])=><circle cx={x} cy={y} r="4.5" data-layer={j}/>))}
-        </svg>
-      </div>
-      <div class="network-bar">
-        <small>Red neuronal 3D de cuatro capas · Arrastra o haz clic</small>
-        <button type="button" class="mini-action" data-network-fire hidden>Propagar señal</button>
-      </div>
-    </div>
-    <div class="copy" data-enter>
-      <p class="eyebrow">Inteligencia artificial</p>
-      <h2>De la señal a la imagen</h2>
-      <p>En una red neuronal, cada capa transforma la información que recibe. En visión por computadora, esas transformaciones ayudan a reconocer desde bordes y texturas hasta objetos completos.</p>
-      <p>En mi investigación, uso redes para estimar profundidad y distinguir qué hay en el suelo.</p>
-    </div>
-  </section>
-)}
 {!detalle && (
   <div class="thesis-intro">
     <div class="wrap thesis-question">
@@ -46,36 +23,8 @@ const steps = [
     </div>
   </div>
 )}
-<section id="percepcion" class="film" aria-label="Investigación de tesis en percepción aérea">
-  <div class="film-stage" data-stage>
-    <div class="wrap film-layout">
-      <div class="film-meta"><span class="eyebrow">Tesis · ViVa-SAFELAND</span><span>Percepción aérea</span></div>
-      <div class="film-text">
-        {steps.map(([label,title,text],i)=>(
-          <div data-shot>
-            <span class="eyebrow">{String(i+1).padStart(2,'0')} / 06 · {label}</span>
-            <h2>{title}</h2><p>{text}</p>
-          </div>
-        ))}
-      </div>
-      <figure class="film-image">
-        <div class="viewfinder">
-          <canvas width="1080" height="720" role="img" aria-label="Vista aérea simulada de un claro entre edificios y vegetación"></canvas>
-          <span aria-hidden="true" class="target"></span>
-          <span aria-hidden="true" class="film-label">RGB</span>
-        </div>
-        <figcaption>Simulación ilustrativa con datos sintéticos. No muestra resultados de la tesis.</figcaption>
-      </figure>
-      <div class="film-footer">
-        {detalle ? <a href={url('#proyectos')} class="link">Volver a proyectos ↗</a> : <a href={url('proyectos/percepcion-robotica-cimat')} class="link">Leer sobre mi tesis ↗</a>}
-        <div class="film-timeline" aria-hidden="true">
-          {steps.map(([label])=><span>{label}</span>)}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<script>
-  import {initVisor} from '../scripts/visorPercepcion';
-  initVisor();
-</script>
+<SecuenciaCientifica id="percepcion" scene="tesis" eyebrow="Tesis · ViVa-SAFELAND"
+  label="Percepción aérea" caption="Simulación ilustrativa con datos sintéticos. No muestra resultados de la tesis."
+  steps={shots}
+  next={detalle ? { href: url('#proyectos'), label: 'Volver a proyectos ↗' } :
+    { href: url('proyectos/percepcion-robotica-cimat'), label: 'Leer sobre mi tesis ↗' }} />

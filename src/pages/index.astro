@@ -9,6 +9,8 @@ import Icono from '../components/Icono.astro';
 import Tarjeta from '../components/Tarjeta.astro';
 import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
 import VisorPercepcion from '../components/VisorPercepcion.astro';
+import SecuenciaCientifica from '../components/SecuenciaCientifica.astro';
+import { fisica, red } from '../data/secuencias';
 import { perfil } from '../data/perfil';
 import { proyectos } from '../data/proyectos';
 ---
@@ -27,7 +29,10 @@ import { proyectos } from '../data/proyectos';
       <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
     </div>
   </section>
-  <section id="laboratorio" class="band">
+  <SecuenciaCientifica id="laboratorio" scene="orbitas" eyebrow="Laboratorio · Física y matemáticas"
+    label="Mecánica orbital" caption="Sistema planetario ilustrativo. Órbitas y tamaños en escalas distintas."
+    steps={fisica} next={{ href: '#fisica', label: 'Experimentar con ondas ↓' }} />
+  <section class="band" aria-label="Interferencia de ondas">
     <div id="fisica" class="wrap section split experiment">
       <div class="copy" data-enter>
         <p class="eyebrow">Laboratorio · Física</p>
@@ -37,6 +42,7 @@ import { proyectos } from '../data/proyectos';
           <label class="slider" for="phase" hidden>Desfase <output for="phase">90°</output><input type="range" id="phase" aria-label="Desfase" value="90" min="0" max="360" step="5"/></label>
           <button type="button" class="wave-reset" data-wave-reset hidden>Seguir recorrido</button>
         </div>
+        <a class="link" href="#red">Explorar la red neuronal <Icono name="down"/></a>
       </div>
       <figure class="wave" data-enter>
         <div class="stage-3d stage-wave" data-wave-stage>
@@ -50,6 +56,9 @@ import { proyectos } from '../data/proyectos';
       </figure>
     </div>
   </section>
+  <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
+    label="Visión por computadora" caption="Imagen sintética. Mapa de bordes calculado y detección ilustrativa."
+    steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
   <VisorPercepcion/>
   <section id="proyectos" class="section wrap">
     <div class="head" data-enter><h2>Proyectos</h2></div>
@@ -81,3 +90,8 @@ import { proyectos } from '../data/proyectos';
     </div>
   </section>
 </Base>
+
+<script>
+  import { initOndas } from '../scripts/visorPercepcion';
+  initOndas();
+</script>
