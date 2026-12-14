@@ -1,0 +1,58 @@
+---
+const folds = [
+'M55 234 Q42 208 64 180 Q61 154 93 132 Q96 112 126 102 Q143 74 174 76 Q192 54 223 59 Q248 38 276 50 Q298 37 324 49 Q357 41 379 64 Q413 61 426 87 Q460 85 479 119 Q512 124 520 168 Q548 182 545 216 Q574 254 552 278 Q557 317 524 327 Q504 348 465 329 Q451 325 433 313 Q410 305 384 311 Q345 317 325 326 Q298 336 266 334 Q241 357 211 343 Q180 347 174 318 Q155 306 167 278 Q141 277 124 292 Q94 303 79 280 Q50 272 55 234 Z',
+'M303 342 Q339 322 367 322 Q362 341 378 360 Q351 365 373 440 Q351 453 340 432 L312 390 Q284 380 295 357 Z',
+'M365 331 Q424 293 503 349 Q502 391 451 398 Q389 404 372 373Z'];
+const grooves = `M222 56C240 81 212 96 214 121S241 143 228 163S198 174 211 198
+M93 132Q121 135 139 116T172 106Q189 116 181 135T202 159
+M65 176C87 163 101 188 121 162S154 131 164 153S160 182 181 190
+M48 223C74 195 105 221 127 190Q141 176 148 190T173 215Q199 213 209 223
+M73 249Q93 224 123 230T156 252L187 242
+M124 292Q109 251 90 266
+M173 76Q202 77 197 98
+M264 47Q251 68 262 95T260 146Q251 161 267 172
+M327 48C294 72 319 84 294 104S312 146 281 185
+M173 303C193 299 176 257 208 250C236 239 219 210 255 201S310 236 334 188Q353 174 375 188
+M212 345Q188 285 229 280C260 278 232 224 299 244S329 229 358 243
+M241 328Q259 325 268 291T292 276Q314 279 337 264T384 261Q403 271 420 249
+M285 312Q306 293 333 296T378 282T430 292
+M379 63Q368 93 346 91C325 99 350 110 328 141Q318 165 303 170
+M429 84Q401 99 406 126T381 155Q360 150 363 126
+M474 112Q448 114 443 149T412 169C387 174 414 215 378 220T346 213
+M521 171Q507 149 484 173T451 188Q426 190 440 214T424 234
+M548 215Q517 199 505 215T474 204
+M464 330Q438 284 471 263T464 231
+M556 262Q533 240 512 254T503 291Q533 280 524 328
+M376 346Q429 305 495 363M380 358Q423 322 491 374M385 370Q438 343 477 383M398 384Q429 363 460 390`;
+---
+<div class="sculpture">
+  <div class="halo"></div>
+  <svg class="model" viewBox="0 0 600 480" fill="none" stroke="currentColor" aria-hidden="true">
+    {folds.map(d=><path d={d}/>)}<path d={grooves}/>
+  </svg>
+  <canvas data-world aria-hidden="true"></canvas>
+  <svg class="orbits" viewBox="-400 -320 800 640" fill="none" stroke="currentColor" aria-hidden="true">
+    <g transform="rotate(-22)">
+      <ellipse rx="380" ry="120" opacity=".48"/>
+      <ellipse rx="351" ry="115" stroke-dasharray="2 6" opacity=".6"/>
+      <circle cx="-321" cy="64" r="3"/><circle cx="316" cy="-66" r="4"/>
+    </g>
+    <g transform="rotate(30)">
+      <ellipse rx="351" ry="155" opacity=".31"/>
+      <circle cx="346" cy="-26" r="2.8"/>
+    </g>
+    <circle r="280" stroke-dasharray="1 9" opacity=".48"/>
+    <path opacity=".65" d="M-306-176h12m-6-6v12M286 174h12m-6-6v12M-75 266h10m-5-5v10"/>
+  </svg>
+</div>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-world]');
+  if (canvas && canvas.getContext('webgl2',{alpha:true,antialias:true})) {
+    const track=canvas.closest('section')!;
+    track.classList.add('running');
+    import('../scripts/escena3d').then(({ mountEscena3D })=>mountEscena3D(canvas)).catch(()=>{
+      track.classList.remove('running');
+      canvas.hidden=true;
+    });
+  }
+</script>

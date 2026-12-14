@@ -1,0 +1,27 @@
+---
+import { url } from '../lib/urls';
+import AtmosferaToggle from './AtmosferaToggle.astro';
+import Icono from './Icono.astro';
+const links = [['inicio','Inicio'],['perfil','Sobre mí'],['laboratorio','Laboratorio'],['percepcion','Tesis'],['proyectos','Proyectos'],['cv','Trayectoria']];
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href={url('#inicio')} aria-label="Sergio Robles, inicio">
+      <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+        {[-35,35,90].map(a => <ellipse cx="21" cy="21" rx="20" ry="8.5" transform={`rotate(${a} 21 21)`}/>)}
+        <circle cx="21" cy="21" r="2.2" fill="currentColor"/>
+      </svg>
+      Sergio Robles
+    </a>
+    <nav aria-label="Principal" id="menu">
+      {links.map(([id,title]) => <a href={url('#'+id)} data-nav={id}>{title}</a>)}
+      <a class="compact" href={url('#contacto')}>Contacto</a>
+    </nav>
+    <div class="bar-tools">
+      <AtmosferaToggle/>
+      <a class="contact-link" href={url('#contacto')}>Contacto <Icono name="external" size={16}/></a>
+      <button class="icon-btn compact" data-menu aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden><Icono name="menu"/><Icono name="close"/></button>
+    </div>
+  </div>
+  <span class="scroll-meter" data-scroll-meter aria-hidden="true"></span>
+</header>

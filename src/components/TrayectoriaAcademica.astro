@@ -1,0 +1,38 @@
+---
+import {perfil} from '../data/perfil';
+import Icono from './Icono.astro';
+---
+<section id="cv" class="section wrap curriculum">
+  <div class="head" data-enter>
+    <div><p class="eyebrow">Currículum</p><h2>Trayectoria</h2></div>
+    <button class="btn" data-print hidden><Icono name="print"/>Imprimir o guardar PDF</button>
+  </div>
+  <div class="paper">
+    <h2>{perfil.nombreCompleto}</h2>
+    <p>{perfil.ubicacion} · {perfil.correoAutorizado}</p>
+    <p>{perfil.contactos[0].href}</p>
+    <p>{perfil.titular}</p>
+    <p>Desarrollo una arquitectura de percepción para identificar zonas de aterrizaje de emergencia en ViVa-SAFELAND, integrando profundidad monocular, segmentación semántica y reconstrucción 3D.</p>
+  </div>
+  <div class="cv-grid" id="cv-resumen">
+    <div>
+      <h3>Formación y experiencia</h3>
+      <ol class="timeline">
+        {perfil.formacion.map(item=><li>{item}</li>)}
+      </ol>
+      <details open>
+        <summary>Ponencias y divulgación</summary>
+        {perfil.ponencias.map(p=><p><strong>{p.evento}</strong><br/>{p.detalle}</p>)}
+      </details>
+      <details open>
+        <summary>Reconocimientos</summary>
+        {perfil.reconocimientos.map(r=><p>{r}</p>)}
+      </details>
+    </div>
+    <div class="skills">
+      <h3>Habilidades</h3>
+      {perfil.habilidades.map(g=><div><h4>{g.categoria}</h4><p>{g.items.join(', ')}</p></div>)}
+      <div><h4>Idiomas</h4><p>{perfil.idiomas.join(' · ')}</p></div>
+    </div>
+  </div>
+</section>

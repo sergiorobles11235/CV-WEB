@@ -1,0 +1,45 @@
+---
+import Icono from './Icono.astro';
+import EscenarioWebGL from './EscenarioWebGL.astro';
+import { perfil } from '../data/perfil';
+---
+<section id="inicio" class="opening-track" aria-label="Presentación">
+  <div class="hero" data-stage>
+    <div class="sky" aria-hidden="true"></div>
+    <div class="wrap opening">
+      <div class="intro">
+        <div class="intro-stack">
+          <div class="passage">
+            <p class="signal"><i></i>Inteligencia artificial</p>
+            <h1>Sergio <br/>Robles<span aria-hidden="true">.</span></h1>
+            <p class="intro-text">{perfil.titular}</p>
+          </div>
+          <div class="passage" aria-hidden="true">
+            <p class="signal"><i></i>Física</p>
+            <p class="chapter-title">Forma y <br/>movimiento<span>.</span></p>
+            <p class="intro-text">Mi punto de partida es la física. Estudio cómo describir el movimiento y la geometría con modelos matemáticos.</p>
+          </div>
+          <div class="passage" aria-hidden="true">
+            <p class="signal"><i></i>Visión por computadora</p>
+            <p class="chapter-title">Percibir <br/>el relieve<span>.</span></p>
+            <p class="intro-text">Hoy aplico esos modelos a la robótica. Busco que un dron pueda distinguir el suelo de los obstáculos a partir de una imagen.</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos <Icono name="external"/></a>
+          <a class="btn" href="#cv"><Icono name="doc" size={17}/> Ver CV</a>
+        </div>
+      </div>
+      <EscenarioWebGL/>
+      <div class="hero-bottom">
+        <a class="explore" href="#perfil"><Icono name="down" size={18}/> Ir a mi perfil</a>
+        <div class="scene-nav" data-scenes hidden>
+          <div class="readout">
+            <span class="num">01</span><span class="rule"></span><span data-scene-name>Red neuronal</span>
+          </div>
+          <button class="icon-btn" aria-label="Pausar animación" data-pause><Icono name="pause" size={16}/><Icono name="play" size={16}/></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

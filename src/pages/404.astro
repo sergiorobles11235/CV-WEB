@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/urls';
+---
+<Base title="Página no encontrada — Sergio Robles" description="Esta página no existe." canonicalSegment="404.html">
+  <section class="case wrap">
+    <p class="eyebrow">Error 404</p>
+    <h1>Página no encontrada</h1>
+    <div class="actions"><a class="btn primary" href={url('')}>Ir al inicio</a><a class="btn" href={url('#proyectos')}>Ver proyectos</a></div>
+  </section>
+</Base>

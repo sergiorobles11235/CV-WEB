@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Sergio from '../assets/sergio.jpeg';
+import Cimat from '../assets/cimat.jpeg';
+import Futbot from '../assets/futbot.jpeg';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icono from '../components/Icono.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
+import VisorPercepcion from '../components/VisorPercepcion.astro';
+import { perfil } from '../data/perfil';
+import { proyectos } from '../data/proyectos';
+---
+<Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular}>
+  <Hero/>
+  <section id="perfil" class="wrap section split profile">
+    <figure data-enter>
+      <Image src={Sergio} widths={[480,820,1100]} sizes="(max-width:760px) 90vw, 36vw" alt="Sergio Robles" format="webp"/>
+      <figcaption><Icono name="pin" size={16}/> {perfil.ubicacion}</figcaption>
+    </figure>
+    <div class="copy" data-enter>
+      <p class="eyebrow">Sobre mí</p>
+      <h2>De la física a la inteligencia artificial</h2>
+      <p>{perfil.resumen}</p>
+      <p>Hoy curso la maestría en Ciencias con Orientación en Robótica en el CIMAT. En mi tesis investigo cómo un dron puede elegir dónde aterrizar de emergencia a partir de la imagen de una sola cámara.</p>
+      <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
+    </div>
+  </section>
+  <section id="laboratorio" class="band">
+    <div id="fisica" class="wrap section split experiment">
+      <div class="copy" data-enter>
+        <p class="eyebrow">Laboratorio · Física</p>
+        <h2>Dos ondas, un patrón</h2>
+        <p>Cuando dos ondas coinciden, sus amplitudes se suman. Al avanzar, el desfase cambia y revela dónde se refuerzan y dónde se cancelan.</p>
+        <div class="wave-controls">
+          <label class="slider" for="phase" hidden>Desfase <output for="phase">90°</output><input type="range" id="phase" aria-label="Desfase" value="90" min="0" max="360" step="5"/></label>
+          <button type="button" class="wave-reset" data-wave-reset hidden>Seguir recorrido</button>
+        </div>
+      </div>
+      <figure class="wave" data-enter>
+        <div class="stage-3d stage-wave" data-wave-stage>
+          <div class="halo" aria-hidden="true"></div>
+          <canvas data-wave-canvas aria-hidden="true"></canvas>
+          <svg class="wave-fallback" viewBox="0 0 520 380" role="img" aria-label="Patrón de interferencia entre dos fuentes de ondas">
+            {Array.from({length:42},(_,i)=><path d={`M0 ${80+i*6} Q130 ${-40+i*12} 260 190 T520 ${300-i*6}`}/>)}
+          </svg>
+        </div>
+        <figcaption>Interferencia 3D de dos fuentes puntuales · Arrastra o haz clic para emitir un pulso</figcaption>
+      </figure>
+    </div>
+  </section>
+  <VisorPercepcion/>
+  <section id="proyectos" class="section wrap">
+    <div class="head" data-enter><h2>Proyectos</h2></div>
+    {proyectos.map((p,index)=><Tarjeta proyecto={p} index={index}/>)}
+  </section>
+  <TrayectoriaAcademica/>
+  <section class="wrap section" id="maestria">
+    <div class="split team-copy">
+      <div data-enter><p class="eyebrow">Robótica · CIMAT Zacatecas</p><h2>Robótica en equipo</h2></div>
+      <p data-enter>La robótica también se aprende en la cancha. Participé con el equipo de la maestría en la Copa FutBotMX, donde la programación, la mecánica y el trabajo en equipo se encuentran en un mismo juego.</p>
+    </div>
+    <div class="photos" data-enter>
+      <figure><Image src={Futbot} format="webp" widths={[540,900,1340]} sizes="(max-width:760px) 90vw, 55vw" alt="Equipo de la maestría con la bandera de la Copa FutBotMX"/><figcaption>Copa FutBotMX</figcaption></figure>
+      <figure><Image src={Cimat} format="webp" widths={[440,720,980]} sizes="(max-width:760px) 75vw, 32vw" alt="Integrantes del equipo frente al edificio del CIMAT en Zacatecas"/><figcaption>Maestría en Robótica, CIMAT</figcaption></figure>
+    </div>
+  </section>
+  <section id="contacto" class="section">
+    <div class="wrap copy" data-enter>
+      <p class="eyebrow">Contacto</p>
+      <h2>Hablemos de IA y robótica.</h2>
+      <p>Me interesa colaborar en investigación, visión por computadora y visualización interactiva.</p>
+      <div class="actions">
+        <a class="btn primary" href={'mailto:'+perfil.correoAutorizado}><Icono name="mail"/>Enviar correo</a>
+        {perfil.contactos.map(link=><a class="btn" href={link.href} target="_blank" rel="noopener noreferrer">{link.etiqueta} <Icono name="external" size={16}/></a>)}
+      </div>
+      <p class="email">{perfil.correoAutorizado}</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,21 @@
+---
+import type { Proyecto } from '../data/types';
+import {url} from '../lib/urls';
+import Icono from './Icono.astro';
+interface Props {proyecto:Proyecto; index:number}
+const {proyecto:p,index}=Astro.props;
+---
+<article data-enter>
+  <a class="project" href={url('proyectos/'+p.slug)}>
+    <svg viewBox="0 0 240 135" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.1">
+      {index===0 && Array.from({length:29},(_,i)=><path d={Array.from({length:81},(_,j)=>{
+        const x=j/80,y=i/28;
+        return (j?'L':'M')+(x*240)+','+(56+y*73-48*Math.exp(-10*((x-.68)**2+(y-.5)**2))+Math.sin(11*x-y*6)*7)
+      }).join('')}/>)}
+      {index===1 && Array.from({length:30},(_,i)=><ellipse cx="120" cy="67.5" rx={55+i*.7} ry="28" transform={`rotate(${i*5-70} 120 67.5)`}/>)}
+      {index===2 && Array.from({length:32},(_,i)=><path d={`M0 ${90-i*1.6} Q45 ${-52+i*8} 120 68 T240 ${48+i*1.3}`}/>)}
+    </svg>
+    <div><p class="eyebrow">{p.contexto}</p><h3 style={`view-transition-name:caso-${p.slug}`}>{p.titulo}</h3><p>{p.pregunta}</p></div>
+    <span class="icon-btn"><Icono name="external" size={22}/></span>
+  </a>
+</article>

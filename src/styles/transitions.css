@@ -1,0 +1,315 @@
+/* Transición circular dedicada exclusivamente al cambio de atmósfera */
+html[data-vt-kind='atmosfera']::view-transition-old(root),
+html[data-vt-kind='atmosfera']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-vt-kind='atmosfera']::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-vt-kind='atmosfera']::view-transition-new(root) {
+  z-index: 2;
+  animation: atmosfera-reveal 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes atmosfera-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 2.5rem));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 2.5rem));
+  }
+}
+
+/* Morph continuo entre portada y estudio de caso */
+::view-transition-group(*) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-vt-kind='atmosfera']::view-transition-new(root),
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+}
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  .intro > * {
+    animation: arrive 0.9s cubic-bezier(0.2, 0.68, 0.16, 1) backwards;
+  }
+  .intro h1 {
+    animation-delay: 0.08s;
+  }
+  .intro-text {
+    animation-delay: 0.17s;
+  }
+  .intro .actions {
+    animation-delay: 0.23s;
+  }
+  .sculpture {
+    animation: focus-in 1.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+  @keyframes focus-in {
+    from {
+      opacity: 0;
+      scale: 0.88;
+      filter: blur(9px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    [data-enter] {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0.32;
+        translate: 0 32px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .photos img,
+    .profile img {
+      animation: develop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes develop {
+      from {
+        clip-path: inset(8% 9%);
+        filter: grayscale(1);
+      }
+      to {
+        clip-path: inset(0);
+        filter: grayscale(0);
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
+  view-transition-name: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project svg {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover svg {
+    transform: scale(1.06);
+  }
+  .project:hover svg path,
+  .project:hover svg ellipse {
+    animation: trace 1s ease-out both;
+  }
+  @keyframes trace {
+    from {
+      stroke-dasharray: 25 500;
+      stroke-dashoffset: 80;
+    }
+    to {
+      stroke-dasharray: 500 0;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+/* The document itself is the timeline. No wheel or touch event interception. */
+.opening-track.running {
+  height: 315svh;
+}
+.opening-track.running .hero {
+  position: sticky;
+  top: 0;
+}
+.opening-track .opening {
+  min-height: 100svh;
+}
+.intro-stack {
+  position: relative;
+}
+.passage:not(:first-child) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.passage[aria-hidden='true'] {
+  visibility: hidden;
+}
+.opening-track:not(.running) .passage:first-child {
+  visibility: visible;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.opening-track:not(.running) .passage:not(:first-child) {
+  display: none;
+}
+.opening-track .passage:not(:first-child) .intro-text {
+  margin-block: 0;
+}
+.passage .chapter-title {
+  font: 560 clamp(3rem, min(6.1vw, 10svh), 7.3rem)/0.98 var(--display);
+  color: var(--text);
+  letter-spacing: -0.05em;
+  margin: 0.36em 0 0.4em -0.04em;
+}
+.chapter-title span {
+  color: var(--accent);
+}
+.readout .rule {
+  width: clamp(55px, 8vw, 144px);
+  height: 2px;
+  position: relative;
+}
+.readout .rule:before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.readout [data-scene-name] {
+  min-width: 13ch;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .passage .chapter-title {
+    font-size: min(11.5vw, 7.3svh);
+  }
+  .opening-track .opening {
+    padding-block: calc(var(--header) + 12px) 12px;
+  }
+  .opening-track .sculpture {
+    width: min(106vw, 46svh);
+  }
+  .opening-track .intro-text {
+    font-size: clamp(0.91rem, 1.96svh, 1.07rem);
+  }
+  .opening-track .intro h1 {
+    font-size: min(18vw, 10svh);
+  }
+  .opening-track .hero-bottom {
+    justify-content: center;
+  }
+}
+@media (max-height: 700px) and (max-width: 760px) {
+  .opening-track .intro h1 {
+    font-size: clamp(2.5rem, 8.8svh, 3.8rem);
+    margin: 0.22em 0;
+  }
+  .intro h1 br {
+    display: none;
+  }
+  .intro h1 {
+    word-spacing: -0.03em;
+  }
+  .passage .chapter-title {
+    font-size: min(9vw, 5.8svh);
+    margin: 0.22em auto;
+  }
+  .passage .chapter-title br {
+    display: none;
+  }
+  .opening-track .intro .actions {
+    margin-top: 12px;
+  }
+  .opening-track .sculpture {
+    width: min(96vw, 43svh);
+  }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 6/5) {
+  .opening-track .opening {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: calc(var(--header) + 4px) 0 52px;
+  }
+  .opening-track .sculpture {
+    position: absolute;
+    left: 76%;
+    top: 50%;
+    width: 52vw;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  .opening-track .intro {
+    width: 51%;
+    text-align: left;
+  }
+  .opening-track .signal {
+    display: none;
+  }
+  .opening-track .intro h1,
+  .passage .chapter-title {
+    font-size: 6.5vw;
+    line-height: 1.04;
+    margin: 0.1em 0 0.17em;
+  }
+  .intro br {
+    display: none;
+  }
+  .opening-track .intro-text {
+    font-size: 0.9rem;
+  }
+  .opening-track .actions {
+    justify-content: start;
+    margin-top: 10px;
+  }
+  .opening-track .btn {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+  .opening-track .hero-bottom {
+    position: absolute;
+    bottom: 4px;
+    justify-content: end;
+  }
+  .opening-track .explore {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passage {
+    transition: none;
+  }
+}

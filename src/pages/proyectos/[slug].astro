@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProcesoIA from '../../components/ProcesoIA.astro';
+import VisorPercepcion from '../../components/VisorPercepcion.astro';
+import { proyectos } from '../../data/proyectos';
+import { url } from '../../lib/urls';
+import type {Proyecto} from '../../data/types';
+export function getStaticPaths(){return proyectos.map(proyecto=>({params:{slug:proyecto.slug},props:{proyecto}}))}
+interface Props {proyecto:Proyecto}
+const {proyecto:p}=Astro.props;
+const next=proyectos[(proyectos.findIndex(item=>item.slug===p.slug)+1)%proyectos.length];
+---
+<Base title={p.titulo+' — Sergio Robles'} description={p.pregunta} canonicalSegment={'proyectos/'+p.slug}>
+  <article class="case wrap">
+    <a href={url('#proyectos')} class="link">← Todos los proyectos</a>
+    <p class="eyebrow">{p.contexto}</p><h1 style={`view-transition-name:caso-${p.slug}`}>{p.titulo}</h1>
+    <h2>{p.pregunta}</h2>
+    <p>{p.aporte}</p>
+    <h3>Método</h3><p>{p.metodo}</p>
+    <h3>Alcance</h3><p>{p.limites}</p>
+    {p.slug==='arquitectura-cv-ia' && <ProcesoIA/>}
+    {p.slug==='fisica-y-coheteria-experimental' && <section class="process"><h3>Congreso Nacional de Física</h3><p>Chihuahua, 2024 · Naturaleza de la Ley de Hubble de Primeros Principios.</p><p>Morelia, 2023 · Anomalía del Pioneer 6.</p></section>}
+    <div class="actions">{p.enlaces.map(l=><a class="btn primary" href={p.destacado && l.href === '#percepcion' ? l.href : url(l.href)}>{l.etiqueta} ↗</a>)}</div>
+  </article>
+  {p.destacado && <VisorPercepcion detalle/>}
+  <div class="wrap next"><a class="link" href={url('proyectos/'+next.slug)}>Siguiente proyecto · {next.titulo} →</a></div>
+</Base>

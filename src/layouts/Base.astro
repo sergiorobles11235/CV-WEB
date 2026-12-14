@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/transitions.css';
+import '../styles/print.css';
+import Navegacion from '../components/Navegacion.astro';
+import { url, absoluteUrl } from '../lib/urls';
+import { perfil } from '../data/perfil';
+interface Props {title:string;description:string;canonicalSegment?:string}
+const {title,description,canonicalSegment=''} = Astro.props;
+const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? absoluteUrl(canonicalSegment, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="es" data-atmosfera="night">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    {canonical && <link rel="canonical" href={canonical}/>}
+    <link rel="icon" href={url('favicon.svg')}/>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Navegacion/>
+    <main id="contenido"><slot/></main>
+    <footer class="wrap"><span>{perfil.nombreCompleto}</span><span>{perfil.ubicacion}</span><a href={url('#inicio')}>Volver al inicio ↑</a></footer>
+    <script>
+      import { initAtmosferaToggle } from '../scripts/atmosfera';
+      import { initChoreography } from '../scripts/choreography';
+      initAtmosferaToggle();
+      initChoreography();
+    </script>
+  </body>
+</html>
+

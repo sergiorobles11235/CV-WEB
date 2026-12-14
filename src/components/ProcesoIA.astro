@@ -1,0 +1,7 @@
+---
+import {procesoPasos} from '../data/proceso';
+---
+<section id="proceso-ia" class="process">
+  <h2>Decisiones de diseño</h2>
+  {procesoPasos.map(p=><div><h3>{p.titulo}</h3><p>{p.decision} {p.evidencia}</p></div>)}
+</section>

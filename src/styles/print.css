@@ -1,0 +1,92 @@
+@page {
+  size: A4;
+  margin: 15mm;
+}
+@media print {
+  :root,
+  :root[data-atmosfera='day'] {
+    color-scheme: light;
+    --bg: white;
+    --text: #111b2b;
+    --muted: #203649;
+    --accent: #065c71;
+    --edge: #b1bfd2;
+  }
+  body:has(.curriculum) main > :not(.curriculum),
+  .top,
+  footer,
+  .skip,
+  button,
+  .next,
+  .network,
+  .film,
+  .curriculum .head {
+    display: none !important;
+  }
+  html {
+    font: 10pt/1.4 var(--font);
+  }
+  .wrap {
+    width: 100%;
+    max-width: none;
+  }
+  .curriculum,
+  .case {
+    padding: 0;
+    border: none;
+  }
+  .paper {
+    display: block;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1pt solid;
+  }
+  .paper h2 {
+    font-size: 25pt;
+    margin-bottom: 0.6rem;
+  }
+  .paper p,
+  .cv-grid p,
+  .cv-grid li,
+  .skills h4,
+  summary {
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .paper p + p {
+    margin-top: 0.3rem;
+  }
+  .cv-grid {
+    grid-template-columns: 1.16fr 1fr;
+    gap: 6mm;
+  }
+  .cv-grid h3 {
+    font-size: 16pt;
+    margin-bottom: 1rem;
+  }
+  .timeline li {
+    padding-bottom: 1rem;
+  }
+  .skills div + div {
+    margin-top: 1rem;
+  }
+  details {
+    padding-block: 0.6rem;
+  }
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
+  details p {
+    margin-top: 0.55rem;
+  }
+  summary {
+    list-style: none;
+    font-weight: 600;
+  }
+  li,
+  .skills div,
+  details p {
+    break-inside: avoid;
+  }
+}
