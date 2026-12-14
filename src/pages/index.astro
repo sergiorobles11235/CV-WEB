@@ -29,8 +29,8 @@ import { proyectos } from '../data/proyectos';
       <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
     </div>
   </section>
-  <SecuenciaCientifica id="laboratorio" scene="orbitas" eyebrow="Laboratorio · Física y matemáticas"
-    label="Mecánica orbital" caption="Sistema planetario ilustrativo. Órbitas y tamaños en escalas distintas."
+  <SecuenciaCientifica id="laboratorio" scene="lorenz" eyebrow="Laboratorio · Física y matemáticas"
+    label="Dinámica no lineal" caption="Lorenz · Integración Runge–Kutta (RK4)."
     steps={fisica} next={{ href: '#fisica', label: 'Experimentar con ondas ↓' }} />
   <section class="band" aria-label="Interferencia de ondas">
     <div id="fisica" class="wrap section split experiment">
@@ -57,7 +57,7 @@ import { proyectos } from '../data/proyectos';
     </div>
   </section>
   <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
-    label="Visión por computadora" caption="Imagen sintética. Mapa de bordes calculado y detección ilustrativa."
+    label="Visión por computadora" caption="Capas de partículas en 3D. Filtro de Sobel y reducción calculados. Detección ilustrativa."
     steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
   <VisorPercepcion/>
   <section id="proyectos" class="section wrap">

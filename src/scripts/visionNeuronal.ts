@@ -1,7 +1,7 @@
+import { camara3D, type Punto3D } from './camara3d';
 import { limitar, tramo } from './recorrido';
 
 const teal = '#64f5f7';
-const lavender = '#bf9dff';
 const columns = 64;
 const rows = 42;
 
@@ -121,114 +121,158 @@ function createLayers(input: HTMLCanvasElement) {
   return { pixel, edges };
 }
 
+function readPlane(image: HTMLCanvasElement) {
+  return image.getContext('2d')!.getImageData(0, 0, image.width, image.height).data;
+}
+
+function pool(values: Float32Array, w: number, h: number) {
+  const width = Math.ceil(w / 2);
+  const height = Math.ceil(h / 2);
+  const down = new Float32Array(width * height);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const k = Math.floor(y / 2) * width + Math.floor(x / 2);
+      down[k] = Math.max(down[k], values[y * w + x]);
+    }
+  }
+  return { values: down, width, height };
+}
+
+type Particle = { x: number; z: number; strength: number };
+type Plane = {
+  px: number;
+  width: number;
+  height: number;
+  name: string;
+  colors: Map<string, Particle[]>;
+};
+
+function plane(w: number, h: number, px: number, name: string, sample: (i: number) => [string, number]): Plane {
+  const colors = new Map<string, Particle[]>();
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const [color, strength] = sample(y * w + x);
+      if (strength <= 0) continue;
+      const points = colors.get(color) ?? [];
+      points.push({ x: (x + 0.5) / w * 2 - 1, z: 1 - (y + 0.5) / h * 2, strength });
+      colors.set(color, points);
+    }
+  }
+  return { px, width: w, height: h, name, colors };
+}
+
 export function crearVisionNeuronal(ctx: CanvasRenderingContext2D) {
   const { width, height } = ctx.canvas;
   const input = surface(width, height);
   renderInput(input.getContext('2d')!);
   const { pixel, edges } = createLayers(input);
-  const backdrop = ctx.createRadialGradient(width * 0.63, height * 0.42, 12, width / 2, height / 2, width * 0.65);
-  backdrop.addColorStop(0, '#192755');
-  backdrop.addColorStop(1, '#070c1e');
-
-  function label(text: string, x: number, y: number, color = '#c8e1f5') {
-    ctx.fillStyle = color;
-    ctx.font = '500 30px ui-monospace, monospace';
-    ctx.fillText(text, x, y);
+  const data = readPlane(pixel);
+  const edgeData = readPlane(edges);
+  const energy = Float32Array.from({ length: columns * rows }, (_, i) => (edgeData[i * 4 + 1] - 20) / 224);
+  const first = pool(energy, columns, rows);
+  const second = pool(first.values, first.width, first.height);
+  const groupedColor = (channel: number) => Math.min(255, Math.round(channel / 32) * 32);
+  function activation(value: number, index: number, palette: string[]): [string, number] {
+    if (value < 0.10 && index % 3 !== 0) return ['', 0];
+    return [palette[Math.floor(limitar(value) * (palette.length - 1))], 0.15 + limitar(value) * 0.85];
   }
+  const planes = [
+    plane(columns, rows, 1.65, 'RGB', (i) => {
+      const p = i * 4;
+      return [`rgb(${groupedColor(data[p] + 16)} ${groupedColor(data[p + 1] + 32)} ${groupedColor(data[p + 2] + 49)})`, 0.9];
+    }),
+    plane(columns, rows, 2.2, 'SOBEL', (i) => activation(energy[i], i, ['#243762', '#428bb2', '#70def0', '#caffff'])),
+    plane(first.width, first.height, 3.1, 'MÁX 2×2', (i) => activation(first.values[i], i, ['#33244a', '#8967ba', '#c58fff', '#f1d9ff'])),
+    plane(second.width, second.height, 4.4, 'MÁX 2×2', (i) => activation(second.values[i], i, ['#36264d', '#ab63a9', '#fbadcf', '#ffe8ef'])),
+  ];
+  const background = ctx.createRadialGradient(width / 2, height / 2, 30, width / 2, height / 2, width * 0.61);
+  background.addColorStop(0, '#202e55');
+  background.addColorStop(1, '#050b22');
 
-  function reveal(image: HTMLCanvasElement, p: number) {
-    if (p <= 0) return;
-    const x = p * width;
-    const sourceWidth = image.width * p;
-    ctx.drawImage(image, 0, 0, sourceWidth, image.height, 0, 0, x, height);
-    if (p < 1) {
-      ctx.fillStyle = teal;
-      ctx.fillRect(x, 0, 2.5, height);
-    }
-  }
-
-  function graph(signal: number) {
-    ctx.fillStyle = backdrop;
-    ctx.fillRect(0, 0, width, height);
-    const grid = [4, 7, 6, 3].map((n, layer) => Array.from({ length: n }, (_, i) => {
-      const y = height / 2 + (i - (n - 1) / 2) * 62;
-      return { x: 150 + layer * 260, y };
-    }));
-    grid.slice(0, -1).forEach((nodes, j) => {
-      const q = tramo(j - 0.27, j + 0.99, signal);
-      for (const node of nodes) for (const end of grid[j + 1]) {
-        ctx.lineWidth = 1.3;
-        ctx.strokeStyle = '#658ec754';
-        ctx.beginPath();
-        ctx.moveTo(node.x, node.y);
-        ctx.bezierCurveTo(node.x + 143, node.y, end.x - 143, end.y, end.x, end.y);
-        ctx.stroke();
-        if (q > 0 && q < 1) {
-          const tail = Math.max(0, q - 0.21);
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = j % 2 ? lavender : teal;
-          ctx.globalAlpha *= 0.5;
-          ctx.beginPath();
-          ctx.moveTo(node.x + (end.x - node.x) * tail, node.y + (end.y - node.y) * tramo(0, 1, tail));
-          ctx.lineTo(node.x + (end.x - node.x) * q, node.y + (end.y - node.y) * tramo(0, 1, q));
-          ctx.stroke();
-          ctx.globalAlpha *= 2;
-        }
-      }
-    });
-    grid.forEach((nodes, j) => {
-      for (const { x, y } of nodes) {
-        const power = 1 - limitar(Math.abs(j - signal) / 1.2);
-        ctx.fillStyle = power > 0.4 ? (j % 2 ? lavender : teal) : '#477594';
-        ctx.beginPath();
-        ctx.arc(x, y, 6 + 6 * power, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-    const tiles = [pixel, edges];
-    for (let i = 0; i < tiles.length; i++) {
-      const x = 59 + i * 264;
-      ctx.drawImage(tiles[i], x, 77, 148, 96);
-      ctx.strokeStyle = '#6ad0e871';
-      ctx.strokeRect(x, 77, 148, 96);
-    }
-    label('ENTRADA', 86, height - 74);
-    label('FILTROS', 340, height - 74);
-    label('RASGOS', 619, height - 74);
-    label('SALIDA', 882, height - 74);
+  function text(value: string, x: number, y: number, fill = '#d5edff') {
+    ctx.fillStyle = fill;
+    ctx.font = '500 34px ui-monospace, monospace';
+    ctx.fillText(value, x, y);
   }
 
   return (p: number) => {
     ctx.globalAlpha = 1;
-    ctx.imageSmoothingEnabled = true;
-    const hit = tramo(0.72, 0.866, p);
-    const features = tramo(0.46, 0.55, p) * (1 - tramo(0.70, 0.79, p));
-    const edge = tramo(0.174, 0.39, p);
-    const cells = tramo(0.08, 0.20, p);
-    ctx.drawImage(input, 0, 0);
-    ctx.imageSmoothingEnabled = false;
-    ctx.globalAlpha = cells;
-    ctx.drawImage(pixel, 0, 0, width, height);
-    ctx.globalAlpha = 1;
-    reveal(edges, edge);
-    if (features > 0) {
-      ctx.globalAlpha = features;
-      graph((p - 0.44) * 10.9);
-      ctx.globalAlpha = 1;
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, width, height);
+
+    const spread = tramo(0.087, 0.54, p) * (1 - tramo(0.75, 0.96, p));
+    const yaw = -0.08 - 0.98 * spread;
+    const pitch = 0.09 + spread * 0.32;
+    const output = tramo(0.77, 0.94, p);
+    const dissolve = tramo(0.03, 0.20, p) * (1 - output);
+    const project = camara3D(yaw, pitch, 830, 1050, width / 2, height * 0.49);
+
+    function polygon(vertices: Punto3D[], fill: string, stroke: string) {
+      ctx.beginPath();
+      vertices.forEach(([x, y, z], i) => {
+        const q = project(x, y, z);
+        if (i) ctx.lineTo(q.x, q.y);
+        else ctx.moveTo(q.x, q.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
     }
-    if (hit > 0) {
-      ctx.globalAlpha = hit;
-      ctx.imageSmoothingEnabled = true;
+
+    if (dissolve < 1) {
+      ctx.globalAlpha = 1 - dissolve;
       ctx.drawImage(input, 0, 0);
+    }
+    const thresholds = [[0.02, 0.17], [0.18, 0.37], [0.42, 0.56], [0.51, 0.66]];
+    for (let i = planes.length - 1; i >= 0; i--) {
+      const [start, end] = thresholds[i];
+      const visible = tramo(start, end, p) * (1 - output);
+      if (visible < 0.01) continue;
+      const item = planes[i];
+      const spacing = 15 + spread * 162;
+      const y = (1.25 - i) * spacing;
+      const scale = 1 - 0.15 * i;
+      const w = 278 * scale;
+      const h = 179 * scale;
+      ctx.globalAlpha = visible * 0.8;
+      polygon([[-w, y, h], [w, y, h], [w, y, -h], [-w, y, -h]], '#0a163e9c', '#80c7f5b0');
+      for (const [color, points] of item.colors) {
+        ctx.fillStyle = color;
+        for (const dot of points) {
+          const q = project(dot.x * w, y, dot.z * h + (dot.strength - .45) * spread * 12);
+          const radius = (item.px + 2.6 * dot.strength) * q.scale;
+          ctx.globalAlpha = visible * (0.28 + dot.strength * 0.72);
+          ctx.fillRect(q.x - radius / 2, q.y - radius / 2, radius, radius);
+        }
+      }
+      const origin = project(-w, y, -h);
+      if (visible > 0.6 && spread > 0.38) {
+        ctx.globalAlpha = 0.96 * visible;
+        text(String(i + 1), origin.x - 8, origin.y + 29, i % 2 ? '#ffcaff' : teal);
+      }
+    }
+    if (p > 0.23 && output < 0.85) {
+      const index = p < 0.49 ? 1 : p < 0.61 ? 2 : 3;
+      const map = planes[index];
+      ctx.globalAlpha = 1 - output;
+      ctx.fillStyle = '#08152ad9';
+      ctx.fillRect(0, height - 73, width, 73);
+      text(`${map.name} · ${map.width} × ${map.height}`, 42, height - 26);
+    }
+    if (output > 0) {
+      ctx.globalAlpha = output;
       const x = width * 0.49 - 143;
       const y = height * 0.52 - 127;
       ctx.strokeStyle = teal;
       ctx.lineWidth = 4;
       ctx.strokeRect(x, y, 286, 254);
       ctx.fillStyle = '#0b2736';
-      ctx.fillRect(x, y - 42, 106, 42);
-      label('DRON', x + 13, y - 12, teal);
-      ctx.globalAlpha = 1;
+      ctx.fillRect(x, y - 48, 123, 48);
+      text('DRON', x + 15, y - 12, teal);
     }
+    ctx.globalAlpha = 1;
   };
 }

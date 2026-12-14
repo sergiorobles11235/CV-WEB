@@ -3,7 +3,7 @@ import '../styles/cine.css';
 
 interface Props {
   id: string;
-  scene: 'orbitas' | 'red' | 'tesis';
+  scene: 'lorenz' | 'red' | 'tesis';
   eyebrow: string;
   label: string;
   caption: string;
@@ -23,6 +23,14 @@ const count = String(steps.length).padStart(2, '0');
             <span class="eyebrow">{String(index + 1).padStart(2, '0')} / {count} · {step.label}</span>
             <h2>{step.title}</h2>
             <p>{step.text}</p>
+            {scene === 'lorenz' && index === 0 && (
+              <div class="lorenz-equations" aria-label="Ecuaciones y parámetros de Lorenz">
+                <span>ẋ = σ(y − x)</span>
+                <span>ẏ = x(ρ − z) − y</span>
+                <span>ż = xy − βz</span>
+                <small>σ = 10 · ρ = 28 · β = 8/3</small>
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -32,6 +40,13 @@ const count = String(steps.length).padStart(2, '0');
           {scene === 'tesis' && <span class="target" aria-hidden="true"></span>}
           <span class="film-label" aria-hidden="true">{steps[0].label}</span>
         </div>
+        {scene === 'lorenz' && (
+          <dl class="lorenz-metrics" aria-label="Valores calculados de la simulación">
+            <div><dt>t</dt><dd data-lorenz-time>0.00</dd></div>
+            <div><dt>Δ</dt><dd data-lorenz-gap>0.00100</dd></div>
+            <div><dt>x · y · z</dt><dd data-lorenz-position>1.00 · 1.00 · 1.00</dd></div>
+          </dl>
+        )}
         <figcaption>{caption}</figcaption>
       </figure>
       <div class="film-footer">
