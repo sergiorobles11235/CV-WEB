@@ -42,9 +42,6 @@ html[data-vt-kind='atmosfera']::view-transition-new(root) {
   html {
     scroll-behavior: smooth;
   }
-  html.lenis {
-    scroll-behavior: auto;
-  }
   .intro > * {
     animation: arrive 0.9s cubic-bezier(0.2, 0.68, 0.16, 1) backwards;
   }
@@ -151,7 +148,7 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
 }
 /* The document itself is the timeline. No wheel or touch event interception. */
 .opening-track.running {
-  height: 315svh;
+  height: 262svh;
 }
 .opening-track.running .hero {
   position: sticky;
@@ -311,5 +308,240 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
 @media (prefers-reduced-motion: reduce) {
   .passage {
     transition: none;
+  }
+}
+
+/* The relief from the opening carries into the portrait as contour lines. */
+:root {
+  --contours: repeating-radial-gradient(
+    ellipse at 50% 100%,
+    transparent 0 13px,
+    color-mix(in srgb, var(--accent) 27%, transparent) 14px,
+    transparent 15px 23px
+  );
+}
+.opening-track .hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 45% -20% 0;
+  background: var(--contours);
+  mask-image: linear-gradient(transparent 15%, #000 90%);
+  opacity: var(--terrain-exit, 0);
+  pointer-events: none;
+}
+.profile .portrait {
+  position: relative;
+  isolation: isolate;
+  margin-inline-start: clamp(10px, 2.5vw, 44px);
+}
+.profile .portrait::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -12% -10% 14% -12%;
+  background: var(--contours);
+  border: 1px solid var(--edge);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.profile .portrait img {
+  border-radius: 0;
+}
+
+#laboratorio {
+  border-block: 1px solid var(--edge);
+  background: linear-gradient(135deg, var(--panel), var(--bg) 68%);
+}
+.experiment .copy h2 {
+  max-width: 9ch;
+}
+.neural {
+  border-top: 1px solid var(--edge);
+}
+.neural .copy {
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: clamp(16px, 3vw, 54px);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 34px);
+}
+.project-card:first-child {
+  grid-column: 1 / -1;
+}
+.project-grid .project {
+  height: 100%;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  padding: clamp(20px, 4vw, 60px);
+}
+.project-grid .project:focus-visible {
+  outline-offset: -5px;
+}
+.project-card:first-child .project {
+  background: var(--sky);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+}
+.project-card:first-child .project > svg {
+  max-width: none;
+}
+.project-card:not(:first-child) .project {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+}
+.project-card:not(:first-child) .project > svg {
+  grid-area: 1 / 1;
+  width: min(78%, 280px);
+}
+.project-card:not(:first-child) .project > div {
+  grid-column: 1 / -1;
+}
+.project-card:not(:first-child) .icon-btn {
+  grid-area: 1 / 2;
+}
+
+#contacto {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+#contacto::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 10% -30% 0;
+  background: var(--contours);
+  mask-image: radial-gradient(ellipse at 50% 100%, transparent 28%, #0007 60%, transparent 74%);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-card:first-child .project {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
+  }
+  .profile .portrait::before {
+    inset: -7% -9% 14% -9%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-track.running {
+    height: auto;
+  }
+  .opening-track.running .hero {
+    position: relative;
+  }
+  .opening-track [data-scenes] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-enter="profile"] {
+      animation-name: profile-enter;
+      animation-range: entry 0% entry 55%;
+    }
+    .profile .portrait::before {
+      animation: contours-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    .project-grid .project > svg {
+      animation: diagram-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .curriculum .timeline li::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 1px;
+      background: var(--accent);
+      transform-origin: top;
+      animation: draw-timeline linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+      pointer-events: none;
+    }
+    .curriculum .timeline li:last-child::after {
+      content: none;
+    }
+    #maestria .photos img {
+      animation-name: photo-enter;
+      animation-range: entry 0% entry 80%;
+    }
+    #maestria .photos figure + figure img {
+      animation-name: photo-enter-reverse;
+    }
+  }
+}
+@keyframes profile-enter {
+  from { translate: clamp(12px, 3vw, 40px) 0; opacity: .64; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes contours-enter {
+  from { transform: translateY(22px) scale(.9); opacity: .3; }
+  to { transform: none; opacity: .7; }
+}
+@keyframes diagram-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes draw-timeline {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+@keyframes photo-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes photo-enter-reverse {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+.thesis-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--panel);
+  border-block: 1px solid var(--edge);
+}
+.thesis-intro::before {
+  content: '';
+  position: absolute;
+  inset: -35% -8% -29%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--contours);
+  mask-image: linear-gradient(to bottom, transparent 28%, #0008 65%, transparent);
+}
+.thesis-question {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: min(66svh, 640px);
+  gap: clamp(1rem, 3vh, 2rem);
+  padding-block: 3rem;
+  text-align: center;
+}
+.thesis-question h2 {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, min(8vw, 11svh), 8rem);
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .thesis-intro::before {
+      animation: contours-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 58%;
+    }
   }
 }

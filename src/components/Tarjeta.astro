@@ -5,7 +5,7 @@ import Icono from './Icono.astro';
 interface Props {proyecto:Proyecto; index:number}
 const {proyecto:p,index}=Astro.props;
 ---
-<article data-enter>
+<article class="project-card">
   <a class="project" href={url('proyectos/'+p.slug)}>
     <svg viewBox="0 0 240 135" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.1">
       {index===0 && Array.from({length:29},(_,i)=><path d={Array.from({length:81},(_,j)=>{

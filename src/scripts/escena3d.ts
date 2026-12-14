@@ -243,8 +243,9 @@ export function mountEscena3D(canvas: HTMLCanvasElement) {
   }
   pause.onclick = () => play(paused);
   recorrido(hero, (p, reduced) => {
-    const first = reduced ? Number(p >= 0.32) : tramo(0.145, 0.41, p);
-    const second = reduced ? Number(p >= 0.67) : tramo(0.56, 0.81, p);
+    const first = reduced ? 0 : tramo(0.10, 0.37, p);
+    const second = reduced ? 0 : tramo(0.48, 0.76, p);
+    hero.style.setProperty('--terrain-exit', String(reduced ? 0 : tramo(0.76, 1, p)));
     scroll = p;
     weights.set(1 - first, first - second, second);
     const next = second >= 0.5 ? 2 : first >= 0.5 ? 1 : 0;

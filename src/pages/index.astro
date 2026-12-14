@@ -15,11 +15,11 @@ import { proyectos } from '../data/proyectos';
 <Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular}>
   <Hero/>
   <section id="perfil" class="wrap section split profile">
-    <figure data-enter>
+    <figure class="portrait">
       <Image src={Sergio} widths={[480,820,1100]} sizes="(max-width:760px) 90vw, 36vw" alt="Sergio Robles" format="webp"/>
       <figcaption><Icono name="pin" size={16}/> {perfil.ubicacion}</figcaption>
     </figure>
-    <div class="copy" data-enter>
+    <div class="copy" data-enter="profile">
       <p class="eyebrow">Sobre mí</p>
       <h2>De la física a la inteligencia artificial</h2>
       <p>{perfil.resumen}</p>
@@ -53,7 +53,9 @@ import { proyectos } from '../data/proyectos';
   <VisorPercepcion/>
   <section id="proyectos" class="section wrap">
     <div class="head" data-enter><h2>Proyectos</h2></div>
-    {proyectos.map((p,index)=><Tarjeta proyecto={p} index={index}/>)}
+    <div class="project-grid">
+      {proyectos.map((p,index)=><Tarjeta proyecto={p} index={index}/>)}
+    </div>
   </section>
   <TrayectoriaAcademica/>
   <section class="wrap section" id="maestria">
@@ -61,13 +63,13 @@ import { proyectos } from '../data/proyectos';
       <div data-enter><p class="eyebrow">Robótica · CIMAT Zacatecas</p><h2>Robótica en equipo</h2></div>
       <p data-enter>La robótica también se aprende en la cancha. Participé con el equipo de la maestría en la Copa FutBotMX, donde la programación, la mecánica y el trabajo en equipo se encuentran en un mismo juego.</p>
     </div>
-    <div class="photos" data-enter>
+    <div class="photos">
       <figure><Image src={Futbot} format="webp" widths={[540,900,1340]} sizes="(max-width:760px) 90vw, 55vw" alt="Equipo de la maestría con la bandera de la Copa FutBotMX"/><figcaption>Copa FutBotMX</figcaption></figure>
       <figure><Image src={Cimat} format="webp" widths={[440,720,980]} sizes="(max-width:760px) 75vw, 32vw" alt="Integrantes del equipo frente al edificio del CIMAT en Zacatecas"/><figcaption>Maestría en Robótica, CIMAT</figcaption></figure>
     </div>
   </section>
   <section id="contacto" class="section">
-    <div class="wrap copy" data-enter>
+    <div class="wrap copy">
       <p class="eyebrow">Contacto</p>
       <h2>Hablemos de IA y robótica.</h2>
       <p>Me interesa colaborar en investigación, visión por computadora y visualización interactiva.</p>

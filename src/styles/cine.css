@@ -50,7 +50,7 @@
   margin-top: 2rem;
 }
 .film.running {
-  height: 540svh;
+  height: 475svh;
 }
 .film.running .film-stage {
   position: sticky;
@@ -279,5 +279,37 @@
   }
   .film-stage {
     display: none !important;
+  }
+}
+
+/* Keep all six stages in document order with reduced motion. */
+.film.running.reading {
+  height: auto;
+}
+.film.running.reading .film-stage {
+  display: block;
+  position: relative;
+  min-height: 0;
+}
+.film.reading .film-layout,
+.film.reading .film-text {
+  display: block;
+}
+.film.reading .film-text [data-shot] {
+  opacity: 1 !important;
+  transform: none !important;
+  margin-block: 2rem;
+}
+.film.reading .film-image,
+.film.reading .film-timeline {
+  display: none;
+}
+.film.reading .film-footer {
+  display: block;
+}
+
+@media (max-width: 850px) {
+  .film.running:not(.reading) {
+    height: 505svh;
   }
 }

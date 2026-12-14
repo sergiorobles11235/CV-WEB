@@ -147,28 +147,26 @@ export function initVisor() {
   const steps = [...film.querySelectorAll<HTMLElement>('[data-shot]')];
   const markers = [...film.querySelectorAll<HTMLElement>('.film-timeline span')];
   const label = film.querySelector<HTMLElement>('.film-label')!;
-  const positions = [0.03, 0.27, 0.427, 0.632, 0.776, 0.946];
   const boundaries = [0.15, 0.32, 0.51, 0.675, 0.85];
   let paint: ReturnType<typeof createFilm> | undefined;
   let target = 0;
   let displayed = 0;
   let smoothRaf = 0;
   let lastText = -1;
-  let isReduced = false;
+  let nearby = false;
 
   film.classList.add('running');
 
-  function updateText(p: number, reduced: boolean) {
+  function updateText(p: number) {
     const index = boundaries.filter((b) => p >= b).length;
-    const current = reduced ? positions[index] : p;
-    if (current === lastText) return;
-    lastText = current;
+    if (p === lastText) return;
+    lastText = p;
     steps.forEach((shot, i) => {
       const active = index === i;
       shot.setAttribute('aria-hidden', String(!active));
       const start = boundaries[i - 1] ?? -0.08,
         end = boundaries[i] ?? 1.08;
-      const amount = reduced ? 1 : tramo(0, 0.032, Math.min(p - start, end - p));
+      const amount = tramo(0, 0.032, Math.min(p - start, end - p));
       shot.style.opacity = active ? String(0.88 + 0.12 * amount) : '0';
       shot.style.transform =
         'translateY(' + (p < (start + end) / 2 ? 1 : -1) * 8 * (1 - amount) + 'px)';
@@ -189,7 +187,7 @@ export function initVisor() {
   function stepFilm() {
     smoothRaf = 0;
     const diff = target - displayed;
-    if (isReduced || Math.abs(diff) < 0.0004) {
+    if (Math.abs(diff) < 0.0004) {
       displayed = target;
       paint?.(displayed);
       return;
@@ -200,34 +198,52 @@ export function initVisor() {
   }
 
   function frame(p: number, reduced: boolean) {
-    isReduced = reduced;
-    const index = boundaries.filter((b) => p >= b).length;
-    target = reduced ? positions[index] : p;
-    updateText(p, reduced);
+    if (!film?.classList.contains('running')) return;
+    film.classList.toggle('reading', reduced);
     if (reduced) {
+      if (lastText !== -1) steps.forEach((shot) => shot.removeAttribute('aria-hidden'));
+      if (smoothRaf) cancelAnimationFrame(smoothRaf);
+      smoothRaf = 0;
+      lastText = -1;
+      return;
+    }
+    target = p;
+    updateText(p);
+    if (nearby) {
+      prepareFilm();
+      if (!smoothRaf && paint) smoothRaf = requestAnimationFrame(stepFilm);
+    }
+  }
+
+  function prepareFilm() {
+    if (paint || !film?.classList.contains('running') || film.classList.contains('reading')) return;
+    try {
+      paint = createFilm(ctx!);
       displayed = target;
-      paint?.(displayed);
-    } else if (!smoothRaf && paint) {
-      smoothRaf = requestAnimationFrame(stepFilm);
+      paint(displayed);
+    } catch (error) {
+      film.classList.remove('running');
+      steps.forEach((shot) => shot.removeAttribute('aria-hidden'));
+      console.warn('Vista de texto activa', error);
     }
   }
 
   recorrido(film, frame);
   const observer = new IntersectionObserver(
-    (entries) => {
-      if (!entries[0].isIntersecting) return;
-      observer.disconnect();
-      try {
-        paint = createFilm(ctx);
-        displayed = target;
-        paint(displayed);
-      } catch (error) {
-        film.classList.remove('running');
-        steps.forEach((shot) => shot.removeAttribute('aria-hidden'));
-        console.warn('Vista de texto activa', error);
+    ([entry]) => {
+      nearby = entry.isIntersecting;
+      if (nearby) {
+        prepareFilm();
+        if (!smoothRaf && paint && !film.classList.contains('reading')) {
+          displayed = target;
+          paint(displayed);
+        }
+      } else if (smoothRaf) {
+        cancelAnimationFrame(smoothRaf);
+        smoothRaf = 0;
       }
     },
-    { rootMargin: '1100px' },
+    { rootMargin: '500px' },
   );
   observer.observe(film);
 }

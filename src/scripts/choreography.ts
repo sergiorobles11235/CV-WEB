@@ -1,6 +1,3 @@
-import Lenis from 'lenis';
-import { recorrido } from './recorrido';
-
 export function initChoreography() {
   const header = document.querySelector<HTMLElement>('.top')!;
   const toggle = header.querySelector<HTMLButtonElement>('[data-menu]')!;
@@ -49,66 +46,20 @@ export function initChoreography() {
       if (i !== index) a.removeAttribute('aria-current');
     });
   }
-  window.addEventListener('scroll', track, { passive: true });
+  let tracking = false;
+  window.addEventListener('scroll', () => {
+    if (tracking) return;
+    tracking = true;
+    requestAnimationFrame(() => {
+      tracking = false;
+      track();
+    });
+  }, { passive: true });
   window.addEventListener('resize', track);
   track();
 
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-
-  // Lenis scroll inercial cuando el usuario no ha pedido movimiento reducido
-  let lenis: Lenis | null = null;
-  let lenisRaf = 0;
-
-  function stopLenis() {
-    if (lenisRaf) {
-      cancelAnimationFrame(lenisRaf);
-      lenisRaf = 0;
-    }
-    if (lenis) {
-      lenis.destroy();
-      lenis = null;
-    }
-    document.documentElement.classList.remove('lenis');
-  }
-
-  function startLenis() {
-    if (reduced.matches || lenis) return;
-    lenis = new Lenis({
-      duration: 1.08,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    document.documentElement.classList.add('lenis');
-    const raf = (time: number) => {
-      if (!lenis) return;
-      lenis.raf(time);
-      lenisRaf = requestAnimationFrame(raf);
-    };
-    lenisRaf = requestAnimationFrame(raf);
-  }
-
-  startLenis();
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) stopLenis();
-    else startLenis();
-  });
-
-  // Navegación suave con Lenis en enlaces internos de la misma página
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')) {
-    link.addEventListener('click', (e) => {
-      if (!lenis) return;
-      const href = link.getAttribute('href');
-      if (!href) return;
-      const targetUrl = new URL(href, window.location.href);
-      if (targetUrl.pathname !== window.location.pathname || !targetUrl.hash) return;
-      const targetEl = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1)));
-      if (!targetEl) return;
-      e.preventDefault();
-      setOpen(false);
-      lenis.scrollTo(targetEl, { offset: 0 });
-    });
-  }
 
   const observer = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
@@ -147,24 +98,6 @@ export function initChoreography() {
         card.style.transform = '';
       });
     }
-  }
-
-  // Parallax diferencial suave en la segunda fotografía de robótica
-  const photosWrap = document.querySelector<HTMLElement>('#maestria .photos');
-  const secondPhoto = photosWrap?.querySelector<HTMLElement>('figure:nth-child(2)');
-  if (photosWrap && secondPhoto) {
-    recorrido(
-      photosWrap,
-      (p, isReduced) => {
-        if (isReduced || matchMedia('(max-width: 760px)').matches) {
-          secondPhoto.style.transform = '';
-          return;
-        }
-        const offset = (p - 0.5) * -42;
-        secondPhoto.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-      },
-      false,
-    );
   }
 
   const print = document.querySelector<HTMLButtonElement>('[data-print]');
