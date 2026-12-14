@@ -8,6 +8,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/transitions.css';
 import '../styles/print.css';
+import '../styles/fondo.css';
 import Navegacion from '../components/Navegacion.astro';
 import { url, absoluteUrl } from '../lib/urls';
 import { perfil } from '../data/perfil';
@@ -30,6 +31,7 @@ const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? abso
     </script>
   </head>
   <body>
+    <canvas class="fondo" data-fondo aria-hidden="true"></canvas>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <Navegacion/>
     <main id="contenido"><slot/></main>
@@ -37,6 +39,8 @@ const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? abso
     <script>
       import { initAtmosferaToggle } from '../scripts/atmosfera';
       import { initChoreography } from '../scripts/choreography';
+      import { initFondo } from '../scripts/fondo';
+      initFondo();
       initAtmosferaToggle();
       initChoreography();
     </script>

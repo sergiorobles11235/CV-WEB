@@ -1,0 +1,57 @@
+.fondo {
+  display: none;
+}
+
+html.has-fondo body {
+  isolation: isolate;
+}
+
+.has-fondo .fondo {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Translucent surfaces preserve the text contrast while revealing the shared canvas. */
+.has-fondo .hero,
+.has-fondo .film,
+.has-fondo #contacto {
+  background: linear-gradient(110deg, var(--bg), transparent 95%);
+}
+
+.has-fondo .hero .sky {
+  opacity: 0.36;
+}
+
+.has-fondo #laboratorio,
+.has-fondo .thesis-intro {
+  background: linear-gradient(124deg, color-mix(in srgb, var(--panel) 72%, transparent), transparent);
+}
+
+.has-fondo .project-card:first-child .project {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--panel) 73%, transparent), var(--bg));
+}
+
+.fondo-toggle[data-paused='false'] .play,
+.fondo-toggle[data-paused='true'] .pause {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .has-fondo .hero,
+  .has-fondo .film,
+  .has-fondo #contacto {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 79%, transparent), transparent 80%);
+  }
+}
+
+@media print {
+  .has-fondo .fondo,
+  .fondo-toggle {
+    display: none !important;
+  }
+}
