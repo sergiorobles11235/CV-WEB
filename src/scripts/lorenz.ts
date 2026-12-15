@@ -7,7 +7,7 @@ export const BETA = 8 / 3;
 export const DT = 0.005;
 const STEPS = 7200;
 const START_A: Punto3D = [1, 1, 1];
-const START_B: Punto3D = [1.001, 1, 1];
+export const DEFAULT_GAP = 0.001;
 
 function velocity([x, y, z]: Punto3D): Punto3D {
   return [SIGMA * (y - x), x * (RHO - z) - y, x * y - BETA * z];
@@ -37,7 +37,8 @@ export function integrateLorenz(start: Punto3D, steps: number, dt = DT) {
 
 export function crearLorenz(ctx: CanvasRenderingContext2D, scene: HTMLElement) {
   const a = integrateLorenz(START_A, STEPS);
-  const b = integrateLorenz(START_B, STEPS);
+  let gap = DEFAULT_GAP;
+  let b = integrateLorenz([1 + gap, 1, 1], STEPS);
   const extras = Array.from({ length: 5 }, (_, i) =>
     integrateLorenz([1 + 0.014 * (i + 1), 1 + 0.018 * i, 1], STEPS),
   );
@@ -52,15 +53,21 @@ export function crearLorenz(ctx: CanvasRenderingContext2D, scene: HTMLElement) {
   let lastSample = -1;
   const format = (n: number) => n.toFixed(2);
 
-  return (p: number) => {
+  return (p: number, initialGap = DEFAULT_GAP, orbitTurn = 0) => {
+    if (gap !== initialGap) {
+      gap = initialGap;
+      b = integrateLorenz([1 + gap, 1, 1], STEPS);
+      lastSample = -1;
+    }
     const step = Math.min(STEPS, Math.round(760 * tramo(0, 0.25, p) +
       2660 * tramo(0.2, 0.63, p) + 3780 * tramo(0.57, 1, p)));
-    const yaw = 0.28 - 1.25 * tramo(0.11, 0.69, p) + 1.05 * tramo(0.69, 1, p);
+    const yaw = orbitTurn + 0.28 - 1.25 * tramo(0.11, 0.69, p) + 1.05 * tramo(0.69, 1, p);
     const pitch = 0.18 + 0.25 * tramo(0.27, 0.68, p) - 0.33 * tramo(0.72, 1, p);
-    const project = camara3D(yaw, pitch, 92, width * 1.085, width / 2, height * 0.49);
+    const project = camara3D(yaw, pitch, 92, width * 1.085, width / 2, height * 0.48);
     const plot = ([x, y, z]: Punto3D) => project(x, y, z - 24);
     const currentA = a[step];
     const currentB = b[step];
+    ctx.globalAlpha = 1;
     ctx.fillStyle = backdrop;
     ctx.fillRect(0, 0, width, height);
 
@@ -99,8 +106,11 @@ export function crearLorenz(ctx: CanvasRenderingContext2D, scene: HTMLElement) {
       }
     }
 
-    for (let i = 0; i < extras.length; i++) {
-      particles(extras[i], i % 2 ? '#a575ff' : '#5e83ff', 12, 0.26 * tramo(0.16, 0.42, p));
+    const cloudAlpha = 0.27 * tramo(0.12, 0.42, p);
+    if (cloudAlpha) {
+      for (let i = 0; i < extras.length; i++) {
+        particles(extras[i], i % 2 ? '#a575ff' : '#5e83ff', 12, cloudAlpha);
+      }
     }
     for (const [history, color, head] of [
       [a, '#75f4ff', currentA], [b, '#ffb16c', currentB],

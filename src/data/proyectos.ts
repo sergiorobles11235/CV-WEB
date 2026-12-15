@@ -40,7 +40,7 @@ export const proyectos: Proyecto[] = [
     metodo:
       'En los congresos usé pósteres para exponer el razonamiento, las hipótesis y las preguntas abiertas. En el taller combiné coordinación técnica y diseño asistido por computadora. También participé en tres ediciones de Expo-Ciencias LUMAT.',
     limites:
-      'Las ponencias corresponden a trabajos de formación. La simulación de ondas del laboratorio es una demostración matemática independiente.',
-    enlaces: [{ etiqueta: 'Probar la simulación', href: '#fisica' }],
+      'Las ponencias corresponden a trabajos de formación. El laboratorio de Lorenz es una demostración independiente de dinámica no lineal.',
+    enlaces: [{ etiqueta: 'Probar la simulación', href: '#laboratorio' }],
   },
 ];

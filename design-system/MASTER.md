@@ -13,7 +13,7 @@ La primera pantalla presenta la especialidad, el nombre, dos rutas de lectura y 
 
 - El desplazamiento usa enlaces HTML nativos. La animación de la portada responde al puntero y al desplazamiento. Al bajar y subir, las partículas y los textos recorren las tres etapas. La pausa detiene el movimiento ambiental.
 - SVG estático cuando WebGL 2 no está disponible. Three.js se importa de forma dinámica. Pausa manual, fuera de pantalla y con pestaña oculta. Se respeta el movimiento reducido.
-- El desplazamiento modifica el desfase de las ondas y la proyección de la red en SVG. La tesis recorre seis etapas sobre un mismo terreno sintético. La posición de la página determina el fotograma del canvas. Con movimiento reducido, la portada muestra una sola figura y la tesis presenta las seis etapas en un flujo de lectura, sin fijar la pantalla. Sin canvas se conservan los textos.
+- El laboratorio integra el atractor de Lorenz con el desplazamiento, controles de separación inicial y una cámara que se puede girar. La red proyecta planos de partículas en tres dimensiones. La tesis recorre seis etapas sobre un mismo terreno sintético. La posición de la página determina el fotograma del canvas. Con movimiento reducido, la portada muestra una sola figura y la tesis presenta las seis etapas en un flujo de lectura, sin fijar la pantalla. Sin canvas se conservan los textos.
 - Las fotos de equipo cierran la trayectoria antes del contacto. Las fotografías se procesan con Astro para entregar versiones WebP adaptadas al ancho. Antes de publicar, confirmar permisos de las personas retratadas.
 - La hoja de impresión selecciona el CV y los datos de contacto. Las fichas de proyectos conservan sus rutas en /CV-WEB/.
 

@@ -1,8 +1,7 @@
 import { recorrido, tramo } from './recorrido';
 
 type Draw = (progress: number) => void;
-const scenes: Record<string, (ctx: CanvasRenderingContext2D, section: HTMLElement) => Promise<Draw>> = {
-  lorenz: async (ctx, section) => (await import('./lorenz')).crearLorenz(ctx, section),
+const scenes: Record<string, (ctx: CanvasRenderingContext2D) => Promise<Draw>> = {
   red: async (ctx) => (await import('./visionNeuronal')).crearVisionNeuronal(ctx),
   tesis: async (ctx) => (await import('./terreno')).createFilm(ctx),
 };
@@ -48,7 +47,7 @@ function mount(section: HTMLElement) {
   function load() {
     if (!near || reading || failed || loading || paint) return;
     loading = true;
-    scene(ctx!, section).then((draw) => {
+    scene(ctx!).then((draw) => {
       paint = draw;
       displayed = target;
       schedule();

@@ -10,7 +10,8 @@ import Tarjeta from '../components/Tarjeta.astro';
 import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
 import VisorPercepcion from '../components/VisorPercepcion.astro';
 import SecuenciaCientifica from '../components/SecuenciaCientifica.astro';
-import { fisica, red } from '../data/secuencias';
+import LaboratorioLorenz from '../components/LaboratorioLorenz.astro';
+import { red } from '../data/secuencias';
 import { perfil } from '../data/perfil';
 import { proyectos } from '../data/proyectos';
 ---
@@ -29,33 +30,7 @@ import { proyectos } from '../data/proyectos';
       <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
     </div>
   </section>
-  <SecuenciaCientifica id="laboratorio" scene="lorenz" eyebrow="Laboratorio · Física y matemáticas"
-    label="Dinámica no lineal" caption="Lorenz · Integración Runge–Kutta (RK4)."
-    steps={fisica} next={{ href: '#fisica', label: 'Experimentar con ondas ↓' }} />
-  <section class="band" aria-label="Interferencia de ondas">
-    <div id="fisica" class="wrap section split experiment">
-      <div class="copy" data-enter>
-        <p class="eyebrow">Laboratorio · Física</p>
-        <h2>Dos ondas, un patrón</h2>
-        <p>Cuando dos ondas coinciden, sus amplitudes se suman. Al avanzar, el desfase cambia y revela dónde se refuerzan y dónde se cancelan.</p>
-        <div class="wave-controls">
-          <label class="slider" for="phase" hidden>Desfase <output for="phase">90°</output><input type="range" id="phase" aria-label="Desfase" value="90" min="0" max="360" step="5"/></label>
-          <button type="button" class="wave-reset" data-wave-reset hidden>Seguir recorrido</button>
-        </div>
-        <a class="link" href="#red">Explorar la red neuronal <Icono name="down"/></a>
-      </div>
-      <figure class="wave" data-enter>
-        <div class="stage-3d stage-wave" data-wave-stage>
-          <div class="halo" aria-hidden="true"></div>
-          <canvas data-wave-canvas aria-hidden="true"></canvas>
-          <svg class="wave-fallback" viewBox="0 0 520 380" role="img" aria-label="Patrón de interferencia entre dos fuentes de ondas">
-            {Array.from({length:42},(_,i)=><path d={`M0 ${80+i*6} Q130 ${-40+i*12} 260 190 T520 ${300-i*6}`}/>)}
-          </svg>
-        </div>
-        <figcaption>Interferencia 3D de dos fuentes puntuales · Arrastra o haz clic para emitir un pulso</figcaption>
-      </figure>
-    </div>
-  </section>
+  <LaboratorioLorenz/>
   <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
     label="Visión por computadora" caption="Capas de partículas en 3D. Filtro de Sobel y reducción calculados. Detección ilustrativa."
     steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
@@ -90,8 +65,3 @@ import { proyectos } from '../data/proyectos';
     </div>
   </section>
 </Base>
-
-<script>
-  import { initOndas } from '../scripts/visorPercepcion';
-  initOndas();
-</script>

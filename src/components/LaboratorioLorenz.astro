@@ -1,0 +1,56 @@
+---
+import '../styles/lorenz.css';
+import Icono from './Icono.astro';
+---
+<section id="laboratorio" class="lorenz" aria-labelledby="lorenz-heading">
+  <div class="lorenz-stage" data-stage>
+    <div class="wrap lorenz-layout">
+      <div class="lorenz-speaker">
+        <p class="eyebrow">Laboratorio · Física y matemáticas</p>
+        <h2 id="lorenz-heading">Atractor de Lorenz</h2>
+        <div class="lorenz-state">
+          <span data-lorenz-state>Condiciones iniciales</span>
+        </div>
+        <p>Dos partículas siguen las mismas ecuaciones. Cambia su separación inicial y observa cuánto tardan en alejarse.</p>
+        <p class="lorenz-static">La sensibilidad a las condiciones iniciales se mide comparando la distancia entre las dos trayectorias a lo largo del tiempo.</p>
+      </div>
+
+      <figure class="lorenz-map">
+        <canvas width="1080" height="720" role="img" aria-label="Trayectorias en tres dimensiones, cian y naranja, del sistema de Lorenz"></canvas>
+        <div class="lorenz-model" aria-label="Ecuaciones y parámetros de Lorenz">
+          <span>ẋ = σ(y − x)</span>
+          <span>ẏ = x(ρ − z) − y</span>
+          <span>ż = xy − βz</span>
+          <small>σ 10 · ρ 28 · β 8/3</small>
+        </div>
+        <dl class="lorenz-values" aria-label="Valores calculados">
+          <div><dt>Tiempo</dt><dd data-lorenz-time>0.00</dd></div>
+          <div><dt>Distancia</dt><dd data-lorenz-gap>0.00100</dd></div>
+          <div><dt>A · x, y, z</dt><dd data-lorenz-position>1.00 · 1.00 · 1.00</dd></div>
+        </dl>
+      </figure>
+
+      <div class="lorenz-panel">
+        <fieldset class="lorenz-controls" data-lorenz-controls hidden>
+          <legend class="sr-only">Controles de la simulación</legend>
+          <label class="lorenz-offset" for="lorenz-initial">
+            <span>Distancia inicial</span>
+            <output for="lorenz-initial">0.001</output>
+            <input id="lorenz-initial" type="range" min="-5" max="-1" step="1" value="-3" aria-valuetext="0.001 unidades"/>
+          </label>
+          <div class="lorenz-camera" role="group" aria-label="Giro de cámara">
+            <button type="button" class="icon-btn" data-lorenz-turn="-1" aria-label="Girar cámara a la izquierda">←</button>
+            <button type="button" class="icon-btn" data-lorenz-turn="1" aria-label="Girar cámara a la derecha">→</button>
+            <button type="button" class="icon-btn lorenz-reset" data-lorenz-reset aria-label="Restablecer" title="Restablecer distancia y cámara">↺</button>
+          </div>
+          <small class="lorenz-hint">Arrastra para girar. Desliza para avanzar.</small>
+        </fieldset>
+        <a class="link" href="#red">Explorar la red neuronal <Icono name="down" size={15}/></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { initLaboratorioLorenz } from '../scripts/laboratorioLorenz';
+  initLaboratorioLorenz();
+</script>
