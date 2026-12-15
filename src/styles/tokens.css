@@ -1,17 +1,18 @@
 :root {
   color-scheme: dark;
-  --bg: #060b18;
-  --panel: #0c1427;
-  --text: #f4f7ff;
-  --muted: #adbcd4;
-  --accent: #68e5f1;
-  --edge: #ffffff29;
-  --sky: radial-gradient(ellipse at 73% 47%, #132555 0%, #0a1530 31%, #060b18 68%);
+  --bg: #07130f;
+  --panel: #101f19;
+  --text: #eef5e9;
+  --muted: #b2c4b6;
+  --accent: #91f2ab;
+  --axis-secondary: #edbd7b;
+  --edge: #c7e8ce32;
+  --sky: radial-gradient(ellipse at 73% 47%, #214134 0%, #122a20 31%, #07130f 68%);
   --aura:
-    radial-gradient(ellipse at 40% 38%, #0d83ba44, transparent 48%),
-    radial-gradient(ellipse at 67% 62%, #7040fc55, transparent 45%);
-  --line: #87ceff;
-  --particle: #acd9ff;
+    radial-gradient(ellipse at 40% 38%, #30825c44, transparent 48%),
+    radial-gradient(ellipse at 67% 62%, #64b88344, transparent 45%);
+  --line: #77cfa1;
+  --particle: #bceec9;
   --font: 'IBM Plex Sans', sans-serif;
   --display: 'Bricolage Grotesque Variable', sans-serif;
   --mono: 'IBM Plex Mono', monospace;
@@ -21,18 +22,19 @@
 }
 :root[data-atmosfera='day'] {
   color-scheme: light;
-  --bg: #f6f7f3;
-  --panel: #e8eff2;
-  --text: #0a2035;
-  --muted: #425870;
-  --accent: #005f89;
-  --edge: #102f4c36;
-  --sky: linear-gradient(110deg, #faf9f4 22%, #e6f2fa 66%, #f1ebe1);
+  --bg: #f5f8ef;
+  --panel: #e7efe5;
+  --text: #173428;
+  --muted: #365548;
+  --accent: #195c3a;
+  --axis-secondary: #80511e;
+  --edge: #264d3a45;
+  --sky: linear-gradient(110deg, #f8f9f1 22%, #e2f0e4 66%, #f3eddb);
   --aura:
-    radial-gradient(ellipse at 35% 46%, #8dccfc7a, transparent 48%),
-    radial-gradient(ellipse at 75% 55%, #ffcd9a80, transparent 39%);
-  --line: #1a4f87;
-  --particle: #3767a1;
+    radial-gradient(ellipse at 35% 46%, #8dc7a07a, transparent 48%),
+    radial-gradient(ellipse at 75% 55%, #dcc18f68, transparent 39%);
+  --line: #24674b;
+  --particle: #34674a;
 }
 @media (max-width: 960px) {
   :root {

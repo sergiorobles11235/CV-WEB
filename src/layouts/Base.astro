@@ -30,7 +30,7 @@ const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? abso
       try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
     </script>
   </head>
-  <body>
+  <body style={{ '--lorenz-poster': 'url(' + url('visores/lorenz.webp') + ')' }}>
     <canvas class="fondo" data-fondo aria-hidden="true"></canvas>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <Navegacion/>

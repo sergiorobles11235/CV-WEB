@@ -1,39 +1,60 @@
 .fondo {
-  display: none;
-}
-
-html.has-fondo body {
-  isolation: isolate;
-}
-
-.has-fondo .fondo {
   position: fixed;
   z-index: -1;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
+  visibility: hidden;
   pointer-events: none;
 }
 
-/* Translucent surfaces preserve the text contrast while revealing the shared canvas. */
-.has-fondo .hero,
-.has-fondo .film,
-.has-fondo #contacto {
-  background: linear-gradient(110deg, var(--bg), transparent 95%);
+body {
+  isolation: isolate;
+}
+body::before {
+  content: '';
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background-image: var(--lorenz-poster), var(--sky);
+  background-repeat: no-repeat;
+  background-position: 93% 54%, center;
+  background-size: min(76vw, 1140px) auto, cover;
+  opacity: 0.42;
+  pointer-events: none;
+}
+[data-atmosfera='day'] body::before {
+  filter: saturate(0.85) brightness(0.66);
+  mix-blend-mode: multiply;
+  opacity: 0.33;
+}
+.fondo-listo .fondo {
+  visibility: visible;
+}
+.fondo-listo body::before {
+  background-image: var(--sky);
+  background-size: cover;
+  background-position: center;
+}
+[data-atmosfera='day'].fondo-listo body::before {
+  filter: none;
+  mix-blend-mode: normal;
 }
 
-.has-fondo .hero .sky {
-  opacity: 0.36;
+.hero,
+.film,
+#contacto {
+  background: linear-gradient(105deg, color-mix(in srgb, var(--bg) 96%, transparent),
+    color-mix(in srgb, var(--bg) 69%, transparent) 46%, transparent 100%);
 }
 
-.has-fondo #laboratorio,
+.hero .sky { opacity: 0.22; }
+
 .has-fondo .thesis-intro {
-  background: linear-gradient(124deg, color-mix(in srgb, var(--panel) 72%, transparent), transparent);
+  background: linear-gradient(124deg, color-mix(in srgb, var(--panel) 86%, transparent), transparent);
 }
-
 .has-fondo .project-card:first-child .project {
-  background: linear-gradient(110deg, color-mix(in srgb, var(--panel) 73%, transparent), var(--bg));
+  background: linear-gradient(110deg, var(--panel), color-mix(in srgb, var(--bg) 75%, transparent));
 }
 
 .fondo-toggle[data-paused='false'] .play,
@@ -41,16 +62,20 @@ html.has-fondo body {
   display: none;
 }
 
-@media (max-width: 760px) {
-  .has-fondo .hero,
-  .has-fondo .film,
-  .has-fondo #contacto {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 79%, transparent), transparent 80%);
+@media (max-width: 850px) {
+  body::before {
+    background-position: center 61%, center;
+    background-size: min(119vw, 720px) auto, cover;
+  }
+  .hero,
+  .film,
+  #contacto {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 86%, transparent), transparent 84%);
   }
 }
-
 @media print {
-  .has-fondo .fondo,
+  .fondo,
+  body::before,
   .fondo-toggle {
     display: none !important;
   }

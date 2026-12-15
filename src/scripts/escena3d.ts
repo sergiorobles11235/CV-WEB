@@ -41,10 +41,10 @@ void main(){
   vec4 q = modelViewMatrix*vec4(p,1.);
   gl_Position = projectionMatrix*q;
   float blend = smoothstep(-215.,200.,p.x*.77-p.y*.67+wave*32.);
-  vec3 night = mix(vec3(.08,.93,1.), vec3(.19,.47,1.),smoothstep(.02,.56,blend));
-  night = mix(night,vec3(.68,.37,1.),smoothstep(.47,1.,blend));
-  vec3 light = mix(vec3(.0,.19,.54),vec3(.0,.56,.62),blend);
-  light = mix(light,vec3(.78,.31,.11),smoothstep(.69,1.,blend));
+  vec3 night = mix(vec3(.23,.95,.57), vec3(.14,.63,.45),smoothstep(.02,.56,blend));
+  night = mix(night,vec3(.92,.76,.44),smoothstep(.47,1.,blend));
+  vec3 light = mix(vec3(.03,.27,.15),vec3(.10,.51,.33),blend);
+  light = mix(light,vec3(.64,.42,.16),smoothstep(.69,1.,blend));
   tint = mix(night,light,day);
   star = step(.993,seed.x);
   float glow = pow(max(0.,sin(p.x*.022-p.y*.019-time*1.6)),14.);
@@ -162,7 +162,7 @@ export function mountEscena3D(canvas: HTMLCanvasElement) {
   const lines = new THREE.BufferGeometry();
   lines.setAttribute('position', new THREE.Float32BufferAttribute(links, 3));
   const wire = new THREE.LineBasicMaterial({
-    color: 0x8be5ff,
+    color: 0x9eeeb8,
     transparent: true,
     depthWrite: false,
   });
@@ -232,7 +232,7 @@ export function mountEscena3D(canvas: HTMLCanvasElement) {
     const day = document.documentElement.dataset.atmosfera === 'day';
     uniforms.day.value = day ? 1 : 0;
     material.blending = day ? THREE.NormalBlending : THREE.AdditiveBlending;
-    wire.color.set(day ? 0x00386e : 0x8be5ff);
+    wire.color.set(day ? 0x245740 : 0x9eeeb8);
     requestDraw();
   }
   function play(value: boolean) {

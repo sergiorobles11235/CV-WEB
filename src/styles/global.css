@@ -373,7 +373,7 @@ h1 {
   filter: drop-shadow(0 0 5px var(--accent));
 }
 .orbits g:nth-child(2) circle {
-  fill: #ba97ff;
+  fill: var(--axis-secondary);
 }
 .model {
   width: 75%;
@@ -740,10 +740,10 @@ figcaption {
   stroke: var(--text);
 }
 .wave path:nth-child(n + 28) {
-  stroke: #9481ff;
+  stroke: var(--axis-secondary);
 }
 [data-atmosfera='day'] .wave path:nth-child(n + 28) {
-  stroke: #ae4d19;
+  stroke: var(--axis-secondary);
 }
 .wave figcaption {
   text-align: center;
@@ -845,10 +845,10 @@ figcaption {
   max-width: 350px;
 }
 article:nth-of-type(2) .project > svg {
-  color: #a598ff;
+  color: var(--axis-secondary);
 }
 [data-atmosfera='day'] article:nth-of-type(2) .project > svg {
-  color: #994513;
+  color: var(--axis-secondary);
 }
 .project .icon-btn {
   border: 1px solid var(--edge);

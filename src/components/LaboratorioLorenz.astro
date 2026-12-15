@@ -15,8 +15,7 @@ import Icono from './Icono.astro';
         <p class="lorenz-static">La sensibilidad a las condiciones iniciales se mide comparando la distancia entre las dos trayectorias a lo largo del tiempo.</p>
       </div>
 
-      <figure class="lorenz-map">
-        <canvas width="1080" height="720" role="img" aria-label="Trayectorias en tres dimensiones, cian y naranja, del sistema de Lorenz"></canvas>
+      <figure class="lorenz-map" aria-label="Trayectorias de Lorenz en el fondo">
         <div class="lorenz-model" aria-label="Ecuaciones y parámetros de Lorenz">
           <span>ẋ = σ(y − x)</span>
           <span>ẏ = x(ρ − z) − y</span>
@@ -32,7 +31,7 @@ import Icono from './Icono.astro';
 
       <div class="lorenz-panel">
         <fieldset class="lorenz-controls" data-lorenz-controls hidden>
-          <legend class="sr-only">Controles de la simulación</legend>
+          <legend class="lorenz-legend">Controles de la simulación</legend>
           <label class="lorenz-offset" for="lorenz-initial">
             <span>Distancia inicial</span>
             <output for="lorenz-initial">0.001</output>
@@ -43,14 +42,10 @@ import Icono from './Icono.astro';
             <button type="button" class="icon-btn" data-lorenz-turn="1" aria-label="Girar cámara a la derecha">→</button>
             <button type="button" class="icon-btn lorenz-reset" data-lorenz-reset aria-label="Restablecer" title="Restablecer distancia y cámara">↺</button>
           </div>
-          <small class="lorenz-hint">Arrastra para girar. Desliza para avanzar.</small>
+          <small class="lorenz-hint">Desliza para avanzar o retroceder. Arrastra el fondo para girar.</small>
         </fieldset>
         <a class="link" href="#red">Explorar la red neuronal <Icono name="down" size={15}/></a>
       </div>
     </div>
   </div>
 </section>
-<script>
-  import { initLaboratorioLorenz } from '../scripts/laboratorioLorenz';
-  initLaboratorioLorenz();
-</script>
