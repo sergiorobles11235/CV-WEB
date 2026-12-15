@@ -10,12 +10,11 @@ import Tarjeta from '../components/Tarjeta.astro';
 import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
 import VisorPercepcion from '../components/VisorPercepcion.astro';
 import SecuenciaCientifica from '../components/SecuenciaCientifica.astro';
-import LaboratorioLorenz from '../components/LaboratorioLorenz.astro';
 import { red } from '../data/secuencias';
 import { perfil } from '../data/perfil';
 import { proyectos } from '../data/proyectos';
 ---
-<Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular}>
+<Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular} fondo>
   <Hero/>
   <section id="perfil" class="wrap section split profile">
     <figure class="portrait">
@@ -30,7 +29,6 @@ import { proyectos } from '../data/proyectos';
       <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
     </div>
   </section>
-  <LaboratorioLorenz/>
   <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
     label="Visión por computadora" caption="Capas de partículas en 3D. Filtro de Sobel y reducción calculados. Detección ilustrativa."
     steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
@@ -64,4 +62,7 @@ import { proyectos } from '../data/proyectos';
       <p class="email">{perfil.correoAutorizado}</p>
     </div>
   </section>
+  <aside id="laboratorio" class="wrap motion-note">
+    <p><strong>Atractor de Lorenz.</strong> La figura de dos lóbulos que aparece en el fondo surge al resolver tres ecuaciones diferenciales. Trayectorias que parten casi del mismo punto pueden separarse mucho con el tiempo.</p>
+  </aside>
 </Base>

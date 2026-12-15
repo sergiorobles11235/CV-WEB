@@ -22,9 +22,9 @@ export const proyectos: Proyecto[] = [
     contexto: 'Frontend · Gráficos interactivos',
     pregunta: '¿Cómo transformar una nube de partículas sin interrumpir la lectura del currículum?',
     aporte:
-      'Construí este portafolio con Astro y TypeScript. Una misma nube de puntos se transforma en tres figuras mediante un shader de vértices de Three.js.',
+      'Construí este portafolio con Astro y TypeScript. La misma nube de puntos dibuja un cerebro, el atractor de Lorenz, capas de visión y un relieve a medida que se recorre el CV.',
     metodo:
-      'Cada punto tiene tres posiciones. El shader combina sus coordenadas durante la transición y ajusta la iluminación según el tema. La posición del scroll controla la forma y la cámara. La animación se detiene al salir de pantalla. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
+      'El shader de vértices de Three.js transforma las partículas con el scroll y las mantiene en movimiento entre secciones. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles, el arrastre horizontal gira la cámara y el vertical desliza la página. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
     limites:
       'El modelo cerebral es una interpretación artística. Los dispositivos sin WebGL conservan una ilustración vectorial y el contenido curricular en HTML.',
     enlaces: [{ etiqueta: 'Volver a la escena', href: '#inicio' }],
@@ -40,7 +40,7 @@ export const proyectos: Proyecto[] = [
     metodo:
       'En los congresos usé pósteres para exponer el razonamiento, las hipótesis y las preguntas abiertas. En el taller combiné coordinación técnica y diseño asistido por computadora. También participé en tres ediciones de Expo-Ciencias LUMAT.',
     limites:
-      'Las ponencias corresponden a trabajos de formación. El laboratorio de Lorenz es una demostración independiente de dinámica no lineal.',
-    enlaces: [{ etiqueta: 'Probar la simulación', href: '#laboratorio' }],
+      'Las ponencias corresponden a trabajos de formación. El atractor del fondo ilustra la sensibilidad a las condiciones iniciales de un sistema dinámico.',
+    enlaces: [{ etiqueta: 'Ver la nota sobre el atractor', href: '#laboratorio' }],
   },
 ];

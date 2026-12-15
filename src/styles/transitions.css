@@ -172,6 +172,13 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
 .passage[aria-hidden='true'] {
   visibility: hidden;
 }
+.opening-track.running .passage[aria-hidden='false'] {
+  opacity: 1;
+  animation: passage-in 430ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes passage-in {
+  from { opacity: 0; translate: 0 14px; }
+}
 .opening-track:not(.running) .passage:first-child {
   visibility: visible;
   opacity: 1 !important;
@@ -320,16 +327,6 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
     transparent 15px 23px
   );
 }
-.opening-track .hero::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 45% -20% 0;
-  background: var(--contours);
-  mask-image: linear-gradient(transparent 15%, #000 90%);
-  opacity: var(--terrain-exit, 0);
-  pointer-events: none;
-}
 .profile .portrait {
   position: relative;
   isolation: isolate;
@@ -349,10 +346,6 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   border-radius: 0;
 }
 
-#laboratorio {
-  border-block: 1px solid var(--edge);
-  background: linear-gradient(135deg, var(--panel), var(--bg) 68%);
-}
 .experiment .copy h2 {
   max-width: 9ch;
 }

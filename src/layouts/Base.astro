@@ -12,8 +12,8 @@ import '../styles/fondo.css';
 import Navegacion from '../components/Navegacion.astro';
 import { url, absoluteUrl } from '../lib/urls';
 import { perfil } from '../data/perfil';
-interface Props {title:string;description:string;canonicalSegment?:string}
-const {title,description,canonicalSegment=''} = Astro.props;
+interface Props {title:string;description:string;canonicalSegment?:string;fondo?:boolean}
+const {title,description,canonicalSegment='',fondo=false} = Astro.props;
 const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? absoluteUrl(canonicalSegment, Astro.site) : undefined;
 ---
 <!doctype html>
@@ -30,8 +30,8 @@ const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? abso
       try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
     </script>
   </head>
-  <body style={{ '--lorenz-poster': 'url(' + url('visores/lorenz.webp') + ')' }}>
-    <canvas class="fondo" data-fondo aria-hidden="true"></canvas>
+  <body class:list={{ 'with-fondo': fondo }} style={fondo ? { '--lorenz-poster': 'url(' + url('visores/lorenz.webp') + ')' } : undefined}>
+    {fondo && <canvas class="fondo" data-fondo aria-hidden="true"></canvas>}
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <Navegacion/>
     <main id="contenido"><slot/></main>

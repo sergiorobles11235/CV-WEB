@@ -1,6 +1,6 @@
 # Sergio Robles · Física, visión e inteligencia artificial
 
-La primera pantalla presenta la especialidad, el nombre, dos rutas de lectura y una sola escena. La nube representa un cerebro estilizado, un nudo toroidal y un relieve. Es una pieza artística. El visor representa datos sintéticos y la red de cuatro capas es ilustrativa.
+La primera pantalla presenta la especialidad, el nombre y dos rutas de lectura sobre la misma escena que recorre el CV. La nube representa un cerebro estilizado, trayectorias de Lorenz, capas de visión y un relieve. El visor de la tesis representa datos sintéticos.
 
 ## Identidad
 
@@ -11,9 +11,9 @@ La primera pantalla presenta la especialidad, el nombre, dos rutas de lectura y 
 
 ## Interacción
 
-- El desplazamiento usa enlaces HTML nativos. La animación de la portada responde al puntero y al desplazamiento. Al bajar y subir, las partículas y los textos recorren las tres etapas. La pausa detiene el movimiento ambiental.
-- SVG estático cuando WebGL 2 no está disponible. Three.js se importa de forma dinámica. Pausa manual, fuera de pantalla y con pestaña oculta. Se respeta el movimiento reducido.
-- El fondo compartido de Three.js muestra las trayectorias de Lorenz. En el laboratorio se recorren con el desplazamiento en ambos sentidos y se puede cambiar la separación inicial o girar la cámara. Con movimiento reducido o sin WebGL se muestra una vista fija. La red proyecta planos de partículas en tres dimensiones. La tesis recorre seis etapas sobre un mismo terreno sintético. La posición de la página determina el fotograma del canvas. Con movimiento reducido, la portada muestra una sola figura y la tesis presenta las seis etapas en un flujo de lectura, sin fijar la pantalla. Sin canvas se conservan los textos.
+- El scroll nativo decide la forma de la nube y permite recorrer las transiciones en ambos sentidos. El tiempo controla el flujo por las trayectorias y la oscilación de la cámara, también cuando el scroll se detiene. Un arrastre horizontal con un dedo gira la figura y se conservan el scroll vertical y el zoom con dos dedos.
+- Hay una vista estática para movimiento reducido o sin WebGL. Three.js se importa de forma dinámica. El movimiento se detiene con la pausa o al ocultar la pestaña.
+- La tesis recorre seis etapas sobre un mismo terreno sintético. Su visor sigue el scroll y se conserva como parte del caso de estudio. Con movimiento reducido, las etapas fluyen en la página sin fijarse a la pantalla.
 - Las fotos de equipo cierran la trayectoria antes del contacto. Las fotografías se procesan con Astro para entregar versiones WebP adaptadas al ancho. Antes de publicar, confirmar permisos de las personas retratadas.
 - La hoja de impresión selecciona el CV y los datos de contacto. Las fichas de proyectos conservan sus rutas en /CV-WEB/.
 

@@ -30,7 +30,6 @@ M376 346Q429 305 495 363M380 358Q423 322 491 374M385 370Q438 343 477 383M398 384
   <svg class="model" viewBox="0 0 600 480" fill="none" stroke="currentColor" aria-hidden="true">
     {folds.map(d=><path d={d}/>)}<path d={grooves}/>
   </svg>
-  <canvas data-world aria-hidden="true"></canvas>
   <svg class="orbits" viewBox="-400 -320 800 640" fill="none" stroke="currentColor" aria-hidden="true">
     <g transform="rotate(-22)">
       <ellipse rx="380" ry="120" opacity=".48"/>
@@ -45,14 +44,3 @@ M376 346Q429 305 495 363M380 358Q423 322 491 374M385 370Q438 343 477 383M398 384
     <path opacity=".65" d="M-306-176h12m-6-6v12M286 174h12m-6-6v12M-75 266h10m-5-5v10"/>
   </svg>
 </div>
-<script>
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-world]');
-  if (canvas && canvas.getContext('webgl2',{alpha:true,antialias:true})) {
-    const track=canvas.closest('section')!;
-    track.classList.add('running');
-    import('../scripts/escena3d').then(({ mountEscena3D })=>mountEscena3D(canvas)).catch(()=>{
-      track.classList.remove('running');
-      canvas.hidden=true;
-    });
-  }
-</script>

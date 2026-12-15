@@ -268,7 +268,6 @@ nav a[aria-current]:after {
 }
 .sky,
 .halo,
-.sculpture canvas,
 .model,
 .orbits {
   position: absolute;
@@ -381,9 +380,6 @@ h1 {
   inset: 12.5%;
   stroke-width: 2;
 }
-.ready .model {
-  display: none;
-}
 .hero-bottom {
   position: absolute;
   bottom: clamp(24px, 5.2svh, 70px);
@@ -407,9 +403,6 @@ h1 {
 }
 .scene-nav .icon-btn {
   width: 44px;
-}
-.scene-nav [data-pause] {
-  border-color: transparent;
 }
 [data-prev] svg {
   transform: rotate(180deg);
