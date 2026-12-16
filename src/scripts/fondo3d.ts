@@ -1,7 +1,7 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, DataTexture, FloatType, Group, LineBasicMaterial,
   LineSegments, NormalBlending, PerspectiveCamera, Points, RGBAFormat, Scene, ShaderMaterial,
-  Vector3, WebGLRenderer,
+  Vector4, WebGLRenderer,
 } from 'three';
 import { integrateLorenz } from './lorenz';
 
@@ -11,7 +11,7 @@ const ROW_WIDTH = 1024;
 const SKIP = 480;
 
 export interface FondoFrame {
-  blend: Vector3;
+  blend: Vector4;
   time: number;
   yaw: number;
   pitch: number;
@@ -144,7 +144,7 @@ const vertexShader = [
 attribute vec3 layers, terrain;
 attribute vec4 seed;
 uniform sampler2D trajectories;
-uniform vec3 sceneBlend;
+uniform vec4 sceneBlend;
 uniform float time, size, day, opacity;
 varying vec3 tint;
 varying float energy, star;
@@ -162,16 +162,14 @@ void main() {
   float stepIndex = track * LORENZ_SAMPLES + floor(sampleIndex);
   float nextIndex = min((track + 1.0) * LORENZ_SAMPLES - 1.0, stepIndex + 1.0);
   vec3 lorenz = mix(stateAt(stepIndex), stateAt(nextIndex), fract(sampleIndex));
-  float edgeOrbit = 1.0 - smoothstep(0.3, 0.74, sceneBlend.x);
-  lorenz = lorenz * mix(1.0, 0.78, edgeOrbit) + edgeOrbit * vec3(-126.0, -86.0, 87.0);
-  float start = seed.x > 0.84 ? -0.34 : 0.17 + seed.z * 0.33;
-  float breathe = edgeOrbit * 0.10 * sin(time * 0.47 - seed.w * 1.9);
-  float forming = smoothstep(start, start + 0.49, sceneBlend.x + breathe);
+  float start = seed.z * 0.18;
+  float forming = smoothstep(start, start + 0.82, sceneBlend.x);
   vec3 p = mix(position, lorenz, forming);
   p = mix(p, layers + vec3(0.0, sin(time * 0.78 + layers.x * 0.018) * 8.0, 0.0), sceneBlend.y);
   p = mix(p, terrain + vec3(0.0, sin(terrain.x * 0.022 + time + terrain.z * 0.016) * 12.0, 0.0), sceneBlend.z);
+  p = mix(p, lorenz, sceneBlend.w);
 
-  float flow = forming * (1.0 - sceneBlend.y) * (1.0 - sceneBlend.z);
+  float flow = mix(forming * (1.0 - sceneBlend.y) * (1.0 - sceneBlend.z), 1.0, sceneBlend.w);
   float wave = sin(time * 1.05 + length(p) * 0.034 + seed.w * 0.6);
   p *= 1.0 + (1.0 - flow) * 0.014 * wave;
   vec3 drift = vec3(sin(seed.x * 455.0), cos(seed.x * 376.0), sin(seed.w * 34.0));
@@ -185,7 +183,6 @@ void main() {
   float warm = mix(smoothstep(0.48, 1.0, gradient), step(3.5, track) * 0.92, flow);
   vec3 night = mix(mix(vec3(0.25, 0.98, 0.65), vec3(0.11, 0.67, 0.46), gradient),
     vec3(1.0, 0.78, 0.47), warm);
-  night = mix(night, vec3(1.0, 0.88, 0.53), edgeOrbit * flow * 0.50);
   vec3 light = mix(mix(vec3(0.025, 0.30, 0.16), vec3(0.14, 0.48, 0.32), gradient),
     vec3(0.52, 0.31, 0.08), warm);
   tint = mix(night, light, day);
@@ -194,7 +191,7 @@ void main() {
   float shimmer = pow(max(0.0, sin(p.x * 0.022 - p.y * 0.019 - time * 1.8)), 16.0);
   float intensity = mix(0.09 + 0.65 * seed.y, 0.21 + 0.27 * seed.w, flow);
   energy = opacity * intensity * (0.52 + front * 0.48) * (0.8 + 0.59 * shimmer);
-  energy *= mix(1.0, resetFade, flow) * (1.0 + edgeOrbit * flow * 0.62);
+  energy *= mix(1.0, resetFade, flow);
   gl_PointSize = clamp(size * (1.05 + 1.5 * seed.x + star * 7.5) * 1060.0 / -eye.z, 1.0, 12.0);
 }`;
 
@@ -226,7 +223,7 @@ export function createFondo3D(canvas: HTMLCanvasElement, model: SVGElement) {
   const trajectories = sampleLorenz();
   const uniforms = {
     trajectories: { value: trajectories },
-    sceneBlend: { value: new Vector3() },
+    sceneBlend: { value: new Vector4() },
     time: { value: 0 },
     size: { value: 1 },
     day: { value: 0 },
@@ -272,7 +269,7 @@ export function createFondo3D(canvas: HTMLCanvasElement, model: SVGElement) {
     wireMaterial.opacity = .16 * (1 - frame.blend.x) ** 2 * frame.opacity;
 
     group.rotation.set(
-      frame.pitch + Math.sin(frame.time * .39) * .13 - frame.blend.z * .23,
+      frame.pitch + Math.sin(frame.time * .39) * .13 - frame.blend.z * (1 - frame.blend.w) * .23,
       frame.yaw - frame.blend.x * .16 + Math.sin(frame.time * .30) * (.15 + frame.blend.x * .12),
       Math.sin(frame.time * .29) * (.025 + frame.blend.x * .027),
     );
@@ -291,5 +288,5 @@ export function createFondo3D(canvas: HTMLCanvasElement, model: SVGElement) {
     renderer.dispose();
   }
 
-  return { blend: new Vector3(), resize, draw, dispose };
+  return { blend: new Vector4(), resize, draw, dispose };
 }

@@ -1,7 +1,6 @@
 import { limitar, tramo } from './recorrido';
 import type { createFondo3D, FondoFrame } from './fondo3d';
 
-const sceneNames = ['Red neuronal', 'Atractor de Lorenz', 'Capas de visión'];
 const nativeControl = 'a, button, input, select, textarea, label, summary, video, [contenteditable]';
 
 export function dragAxis(dx: number, dy: number): 'orbit' | 'scroll' | undefined {
@@ -50,22 +49,16 @@ export function initFondo() {
   const sculpture = model?.parentElement;
   const main = track?.closest('main');
   const pause = document.querySelector<HTMLButtonElement>('[data-fondo-toggle]');
-  const scenes = track?.querySelector<HTMLElement>('[data-scenes]');
-  const profile = document.querySelector<HTMLElement>('#perfil');
-  const vision = document.querySelector<HTMLElement>('#red');
+  const turn = track?.querySelector<HTMLButtonElement>('[data-fondo-turn]');
   const thesis = document.querySelector<HTMLElement>('#percepcion');
   const projects = document.querySelector<HTMLElement>('#proyectos');
   const cv = document.querySelector<HTMLElement>('#cv');
-  if (!canvas || !track || !opening || !model || !sculpture || !main || !pause || !scenes ||
-      !profile || !vision || !thesis || !projects || !cv) return;
+  if (!canvas || !track || !opening || !model || !sculpture || !main || !pause || !turn ||
+      !thesis || !projects || !cv) return;
   preserveInitialAnchor(main);
 
   const root = document.documentElement;
   const passages = [...track.querySelectorAll<HTMLElement>('.passage')];
-  const sceneTitle = scenes.querySelector<HTMLElement>('[data-scene-name]')!;
-  const sceneNumber = scenes.querySelector<HTMLElement>('.num')!;
-  const progressBar = scenes.querySelector<HTMLElement>('.rule')!;
-  const orbits = sculpture.querySelector<SVGElement>('.orbits')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = matchMedia('(max-width: 760px), (max-aspect-ratio: 4/5)');
   const coarse = matchMedia('(pointer: coarse)');
@@ -97,7 +90,7 @@ export function initFondo() {
       track!.classList.toggle('running', active);
       if (anchored && fragment !== track && nearScroll > 0) fragment.scrollIntoView({ behavior: 'instant' });
     }
-    scenes!.hidden = !active;
+    turn!.hidden = !active;
     if (!active) {
       for (const [i, passage] of passages.entries()) passage.setAttribute('aria-hidden', String(i !== 0));
       mode = -1;
@@ -121,21 +114,16 @@ export function initFondo() {
     const art = sculpture!.getBoundingClientRect();
     const heroProgress = limitar(-intro.top / Math.max(1, intro.height - heroBox.height));
     const departure = 1 - tramo(0.08, .98, intro.bottom / h);
-    const formation = tramo(.015, .48, heroProgress);
-    const faculty = tramo(.52, .91, heroProgress);
-    const profileBottom = profile!.getBoundingClientRect().bottom / h;
-    const visionTop = vision!.getBoundingClientRect().top / h;
+    const formation = tramo(.07, .38, heroProgress);
+    const vision = tramo(.59, .93, heroProgress);
     const thesisTop = thesis!.getBoundingClientRect().top / h;
     const projectTop = projects!.getBoundingClientRect().top / h;
     const cvTop = cv!.getBoundingClientRect().top / h;
-    const visionEntry = Math.max(1 - tramo(.1, .86, profileBottom), 1 - tramo(-.3, .64, visionTop));
     const thesisEntry = 1 - tramo(-.6, .66, thesisTop);
     const projectsEntry = 1 - tramo(-.8, .82, projectTop);
     const cvEntry = 1 - tramo(-.35, .75, cvTop);
 
-    const network = Math.max(faculty * .69, visionEntry) * (1 - cvEntry);
-    const terrain = thesisEntry * (1 - cvEntry);
-    scene.blend.set(.23 + .77 * Math.max(formation, departure), network, terrain);
+    scene.blend.set(formation, vision, thesisEntry, cvEntry);
     const mobile = portrait.matches;
     const artX = (art.left + art.width / 2) / w;
     const artY = (art.top - heroBox.top + art.height / 2) / h;
@@ -148,16 +136,11 @@ export function initFondo() {
     scene.opacity = 1 - departure * (mobile ? .47 : .34);
     scene.day = root.dataset.atmosfera === 'day';
 
-    const nextMode = faculty > .45 ? 2 : formation > .40 ? 1 : 0;
+    const nextMode = vision > .5 ? 2 : formation > .5 ? 1 : 0;
     if (nextMode !== mode) {
       mode = nextMode;
-      sceneTitle.textContent = sceneNames[mode];
-      sceneNumber.textContent = '0' + (mode + 1);
       passages.forEach((passage, i) => passage.setAttribute('aria-hidden', String(i !== mode)));
     }
-    progressBar.style.setProperty('--progress', String(heroProgress));
-    orbits.style.opacity = String(.65 * (1 - formation * .76));
-    orbits.style.rotate = heroProgress * 47 + 'deg';
   }
 
   function draw(now: number) {
@@ -252,7 +235,7 @@ export function initFondo() {
     queue();
   });
 
-  track.querySelector('[data-fondo-turn]')?.addEventListener('click', () => {
+  turn.addEventListener('click', () => {
     orbit += .54;
     queue();
   });

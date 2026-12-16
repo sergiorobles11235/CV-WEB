@@ -191,30 +191,13 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   margin-block: 0;
 }
 .passage .chapter-title {
-  font: 560 clamp(3rem, min(6.1vw, 10svh), 7.3rem)/0.98 var(--display);
+  font: 700 clamp(3rem, min(6.1vw, 10svh), 7.3rem)/0.98 var(--display);
   color: var(--text);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.028em;
   margin: 0.36em 0 0.4em -0.04em;
 }
 .chapter-title span {
   color: var(--accent);
-}
-.readout .rule {
-  width: clamp(55px, 8vw, 144px);
-  height: 2px;
-  position: relative;
-}
-.readout .rule:before {
-  content: '';
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(var(--progress, 0));
-  transform-origin: left;
-}
-.readout [data-scene-name] {
-  min-width: 13ch;
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .passage .chapter-title {
@@ -430,7 +413,7 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   .opening-track.running .hero {
     position: relative;
   }
-  .opening-track [data-scenes] {
+  .opening-track [data-fondo-turn] {
     display: none;
   }
 }

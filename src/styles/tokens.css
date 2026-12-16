@@ -13,8 +13,8 @@
     radial-gradient(ellipse at 67% 62%, #64b88344, transparent 45%);
   --line: #77cfa1;
   --particle: #bceec9;
-  --font: 'IBM Plex Sans', sans-serif;
-  --display: 'Bricolage Grotesque Variable', sans-serif;
+  --font: 'Times New Roman', Tinos, Times, serif;
+  --display: var(--font);
   --mono: 'IBM Plex Mono', monospace;
   --header: 84px;
   --gutter: clamp(22px, 6.8vw, 140px);

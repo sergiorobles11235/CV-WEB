@@ -41,7 +41,6 @@
   mix-blend-mode: normal;
 }
 
-.hero,
 .film,
 #contacto {
   background: linear-gradient(105deg, color-mix(in srgb, var(--bg) 96%, transparent),
@@ -98,7 +97,6 @@
     background-position: center 61%, center;
     background-size: min(119vw, 720px) auto, cover;
   }
-  .hero,
   .film,
   #contacto {
     background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 86%, transparent), transparent 84%);

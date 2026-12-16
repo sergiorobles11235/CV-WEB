@@ -1,12 +1,12 @@
 # Sergio Robles · Física, visión e inteligencia artificial
 
-La primera pantalla presenta la especialidad, el nombre y dos rutas de lectura sobre la misma escena que recorre el CV. La nube representa un cerebro estilizado, trayectorias de Lorenz, capas de visión y un relieve. El visor de la tesis representa datos sintéticos.
+La primera pantalla presenta la especialidad, el nombre y dos rutas de lectura junto al cerebro de partículas. Con el scroll, la nube se convierte en el atractor de Lorenz, después en capas de visión y en el relieve. El visor de la tesis representa datos sintéticos.
 
 ## Identidad
 
 - Noche combina grafito verdoso #07130F, superficies #101F19, texto #EEF5E9 y menta #91F2AB.
 - Día combina fondo #F5F8EF, superficies #E7EFE5, texto #173428 y verde #195C3A. El tono ámbar distingue la segunda trayectoria.
-- Bricolage Grotesque para títulos, IBM Plex Sans para la lectura e IBM Plex Mono para instrumentación. Fuentes locales.
+- Times New Roman para títulos y lectura, con Tinos alojada en el sitio como respaldo. IBM Plex Mono para instrumentación.
 - Márgenes fluidos y ancho de lectura acotado. Navegación compacta hasta 960 px. En vertical se apilan texto, figura y controles.
 
 ## Interacción

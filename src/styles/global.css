@@ -64,9 +64,9 @@ h2,
 h3,
 h4 {
   font-family: var(--display);
-  font-weight: 550;
+  font-weight: 700;
   line-height: 1.03;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 h2 {
@@ -139,8 +139,6 @@ nav,
 .btn,
 .hero-bottom,
 .explore,
-.scene-nav,
-.readout,
 .signal,
 footer,
 .link {
@@ -154,13 +152,12 @@ footer,
 }
 .brand {
   gap: 0.65rem;
-  font: 650 1.27rem var(--display);
-  letter-spacing: -0.04em;
+  font: 700 1.27rem var(--display);
+  letter-spacing: -0.02em;
 }
 .brand svg,
 .signal,
 .intro h1 span,
-.num,
 .link {
   color: var(--accent);
 }
@@ -211,7 +208,7 @@ nav a[aria-current]:after {
 }
 .contact-link,
 .btn,
-.scene-nav .icon-btn {
+[data-fondo-turn] {
   border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
 }
 .contact-link {
@@ -268,8 +265,7 @@ nav a[aria-current]:after {
 }
 .sky,
 .halo,
-.model,
-.orbits {
+.model {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -337,8 +333,8 @@ h1 {
 }
 .intro h1 {
   font-size: clamp(6rem, min(10.8vw, 16.6svh), 12.8rem);
-  font-weight: 580;
-  letter-spacing: -0.058em;
+  font-weight: 700;
+  letter-spacing: -0.038em;
   line-height: 0.954;
   margin: 0.195em 0 0.22em -0.045em;
 }
@@ -362,17 +358,6 @@ h1 {
 .halo {
   background: var(--aura);
   filter: blur(22px);
-}
-.orbits {
-  stroke-width: 0.82;
-  opacity: 0.86;
-}
-.orbits circle[cx] {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 5px var(--accent));
-}
-.orbits g:nth-child(2) circle {
-  fill: var(--axis-secondary);
 }
 .model {
   width: 75%;
@@ -398,26 +383,8 @@ h1 {
 .explore:hover {
   color: var(--text);
 }
-.scene-nav {
-  gap: 12px;
-}
-.scene-nav .icon-btn {
-  width: 44px;
-}
 [data-prev] svg {
   transform: rotate(180deg);
-}
-.readout {
-  gap: 14px;
-  font: 400 0.83rem var(--mono);
-  color: var(--text);
-  justify-content: center;
-  min-width: 200px;
-}
-.rule {
-  width: 40px;
-  height: 1px;
-  background: var(--edge);
 }
 footer {
   justify-content: space-between;
@@ -546,17 +513,6 @@ footer {
   .explore {
     display: none;
   }
-  .scene-nav {
-    gap: 4px;
-  }
-  .readout {
-    min-width: 166px;
-    gap: 9px;
-    font-size: 0.76rem;
-  }
-  .rule {
-    width: 23px;
-  }
   .hero {
     background-position: center;
   }
@@ -567,12 +523,6 @@ footer {
 @media (max-width: 370px) {
   .intro .btn {
     padding-inline: 12px;
-  }
-  .readout {
-    min-width: 142px;
-  }
-  .scene-nav .icon-btn {
-    width: 42px;
   }
 }
 .section {
@@ -1044,18 +994,6 @@ details p {
   .photos figure + figure img {
     aspect-ratio: 4/5;
     object-position: 50% 67%;
-  }
-}
-@media (max-width: 350px) {
-  .scene-nav {
-    gap: 0;
-  }
-  .readout {
-    min-width: 128px;
-    gap: 6px;
-  }
-  .rule {
-    width: 13px;
   }
 }
 @media (min-width: 761px) and (min-aspect-ratio: 4/5) and (max-width: 960px) {
