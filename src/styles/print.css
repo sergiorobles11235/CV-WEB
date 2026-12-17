@@ -7,10 +7,10 @@
   :root[data-atmosfera='day'] {
     color-scheme: light;
     --bg: white;
-    --text: #111b2b;
-    --muted: #203649;
-    --accent: #065c71;
-    --edge: #b1bfd2;
+    --text: #173428;
+    --muted: #365548;
+    --accent: #195c3a;
+    --edge: #b7c8bc;
   }
   body:has(.curriculum) main > :not(.curriculum),
   .top,
@@ -18,7 +18,6 @@
   .skip,
   button,
   .next,
-  .network,
   .film,
   .curriculum .head {
     display: none !important;

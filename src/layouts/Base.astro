@@ -10,9 +10,9 @@ import '../styles/fondo.css';
 import Navegacion from '../components/Navegacion.astro';
 import { url, absoluteUrl } from '../lib/urls';
 import { perfil } from '../data/perfil';
-interface Props {title:string;description:string;canonicalSegment?:string;fondo?:boolean}
-const {title,description,canonicalSegment='',fondo=false} = Astro.props;
-const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? absoluteUrl(canonicalSegment, Astro.site) : undefined;
+interface Props {title:string;description:string;canonicalSegment?:string;fondo?:boolean;noindex?:boolean}
+const {title,description,canonicalSegment='',fondo=false,noindex=false} = Astro.props;
+const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.invalid') ? absoluteUrl(canonicalSegment, Astro.site) : undefined;
 ---
 <!doctype html>
 <html lang="es" data-atmosfera="night">
@@ -21,6 +21,7 @@ const canonical = Astro.site && !Astro.site.hostname.endsWith('.invalid') ? abso
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <title>{title}</title>
     <meta name="description" content={description}/>
+    {noindex && <meta name="robots" content="noindex"/>}
     {canonical && <link rel="canonical" href={canonical}/>}
     <link rel="icon" href={url('favicon.svg')}/>
     <script is:inline>

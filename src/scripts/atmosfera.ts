@@ -23,8 +23,15 @@ export function initAtmosferaToggle() {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
       return change();
     const { left, top, width, height } = button.getBoundingClientRect();
-    root.style.setProperty('--vt-x', left + width / 2 + 'px');
-    root.style.setProperty('--vt-y', top + height / 2 + 'px');
+    const cx = left + width / 2;
+    const cy = top + height / 2;
+    const radius = Math.hypot(
+      Math.max(cx, window.innerWidth - cx),
+      Math.max(cy, window.innerHeight - cy),
+    );
+    root.style.setProperty('--vt-x', `${cx}px`);
+    root.style.setProperty('--vt-y', `${cy}px`);
+    root.style.setProperty('--vt-r', `${Math.ceil(radius)}px`);
     root.dataset.vtKind = 'atmosfera';
     const transition = document.startViewTransition(change);
     transition.finished.finally(() => {

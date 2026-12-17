@@ -7,10 +7,12 @@ const scenes: Record<string, (ctx: CanvasRenderingContext2D) => Promise<Draw>> =
 };
 
 function mount(section: HTMLElement) {
+  if (section.dataset.mounted === 'true') return;
   const scene = scenes[section.dataset.sequence ?? ''];
   const canvas = section.querySelector('canvas');
   const ctx = canvas?.getContext('2d', { alpha: false });
   if (!scene || !canvas || !ctx) return;
+  section.dataset.mounted = 'true';
 
   const shots = [...section.querySelectorAll<HTMLElement>('[data-shot]')];
   const starts = shots.map((shot) => Number(shot.dataset.start));
@@ -70,13 +72,13 @@ function mount(section: HTMLElement) {
       if (reduced) {
         cancel();
         for (const shot of shots) shot.removeAttribute('aria-hidden');
+        return;
       }
-      return;
     }
     if (reduced) return;
 
     target = progress;
-    const index = starts.findLastIndex((start) => progress >= start);
+    const index = Math.max(0, starts.findLastIndex((start) => progress >= start));
     if (active !== index) {
       active = index;
       shots.forEach((shot, i) => shot.setAttribute('aria-hidden', String(i !== index)));

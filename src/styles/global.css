@@ -227,9 +227,7 @@ nav a[aria-current]:after {
 .moon,
 [data-atmosfera='day'] .sun,
 [aria-expanded='false'] .close,
-[aria-expanded='true'] .menu,
-[data-stopped='false'] .play,
-[data-stopped='true'] .pause {
+[aria-expanded='true'] .menu {
   display: none;
 }
 [data-atmosfera='day'] .moon {
@@ -383,9 +381,6 @@ h1 {
 .explore:hover {
   color: var(--text);
 }
-[data-prev] svg {
-  transform: rotate(180deg);
-}
 footer {
   justify-content: space-between;
   gap: 1rem;
@@ -424,13 +419,12 @@ footer {
     position: absolute;
     top: 100%;
     max-height: calc(100svh - var(--header));
+    max-height: calc(100dvh - var(--header));
     overflow-y: auto;
     inset-inline: 0;
     background: var(--bg);
     padding: 12px var(--gutter) 26px;
     border-bottom: 1px solid var(--edge);
-    max-height: calc(100dvh - var(--header));
-    overflow: auto;
   }
   nav a {
     width: fit-content;
@@ -596,120 +590,6 @@ figcaption {
   gap: 0.5rem;
   align-items: center;
 }
-.experiment {
-  grid-template-columns: 4fr 5fr;
-  gap: 6vw;
-}
-.stage-3d {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  isolation: isolate;
-}
-.stage-wave {
-  aspect-ratio: 4 / 3;
-  min-height: 300px;
-}
-.stage-network {
-  aspect-ratio: 16 / 10;
-  min-height: 280px;
-}
-.stage-3d canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  cursor: grab;
-}
-.stage-3d canvas:active {
-  cursor: grabbing;
-}
-.stage-3d.ready .wave-fallback,
-.stage-3d.ready .network-fallback {
-  display: none;
-}
-.wave svg,
-.network svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  stroke: var(--accent);
-  fill: none;
-}
-.wave-controls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.65rem;
-  width: 100%;
-}
-.wave-reset,
-.mini-action {
-  min-height: 44px;
-  padding: 0.45rem 1rem;
-  border-radius: 80px;
-  border: 1px solid color-mix(in srgb, var(--text) 28%, transparent);
-  font: 500 0.86rem var(--mono);
-  color: var(--text);
-  transition:
-    border-color 0.25s,
-    color 0.25s,
-    background 0.25s;
-}
-.wave-reset:hover,
-.mini-action:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--panel);
-}
-.network-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  margin-top: 0.9rem;
-}
-.network-bar small {
-  margin-top: 0;
-}
-.wave path {
-  stroke-width: 1.2;
-  opacity: 0.8;
-}
-.wave path:nth-child(n + 17) {
-  stroke: var(--text);
-}
-.wave path:nth-child(n + 28) {
-  stroke: var(--axis-secondary);
-}
-[data-atmosfera='day'] .wave path:nth-child(n + 28) {
-  stroke: var(--axis-secondary);
-}
-.wave figcaption {
-  text-align: center;
-  justify-content: center;
-}
-.slider {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font: 400 0.85rem var(--mono);
-  margin-top: 0.65rem;
-}
-.slider output {
-  color: var(--text);
-}
-.slider input {
-  width: 100%;
-  margin: 0;
-  height: 44px;
-}
 .photos {
   margin-top: 3.5rem;
   grid-template-columns: 1.7fr 1fr;
@@ -726,22 +606,6 @@ figcaption {
 .head .eyebrow,
 .project .eyebrow {
   margin-bottom: 1rem;
-}
-.network {
-  width: 100%;
-  text-align: center;
-}
-.network line {
-  stroke-width: 1;
-  opacity: 0.21;
-}
-.network circle {
-  fill: var(--panel);
-  stroke-width: 1.8;
-}
-.network small {
-  display: block;
-  margin: 0;
 }
 .head {
   display: flex;
@@ -915,9 +779,6 @@ details p {
   padding-block: 3rem;
 }
 @media (max-width: 960px) {
-  .network {
-    justify-self: center;
-  }
   .photos img {
     height: 36vw;
   }
@@ -987,9 +848,6 @@ details p {
   .intro h1 {
     line-height: 0.97;
     margin: 0.18em 0 0.21em;
-  }
-  .network {
-    max-width: 100%;
   }
   .photos figure + figure img {
     aspect-ratio: 4/5;

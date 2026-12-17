@@ -92,6 +92,7 @@ export function initFondo() {
     }
     turn!.hidden = !active;
     if (!active) {
+      delete track!.dataset.passageMoved;
       for (const [i, passage] of passages.entries()) passage.setAttribute('aria-hidden', String(i !== 0));
       mode = -1;
     }
@@ -138,6 +139,7 @@ export function initFondo() {
 
     const nextMode = vision > .5 ? 2 : formation > .5 ? 1 : 0;
     if (nextMode !== mode) {
+      if (mode !== -1) track!.dataset.passageMoved = 'true';
       mode = nextMode;
       passages.forEach((passage, i) => passage.setAttribute('aria-hidden', String(i !== mode)));
     }

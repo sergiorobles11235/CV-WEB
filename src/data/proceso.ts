@@ -5,7 +5,7 @@ export const procesoPasos: ProcesoPaso[] = [
     titulo: 'Densidad adaptable',
     decision: 'El tamaño de pantalla determina el presupuesto de partículas.',
     evidencia:
-      'Al iniciar, la portada usa 46 000 puntos hasta 760 px de ancho y 104 000 en pantallas mayores.',
+      'Al iniciar, la portada usa 24 000 puntos en pantallas compactas o táctiles y 62 000 en pantallas amplias.',
   },
   {
     fase: 'Movimiento',

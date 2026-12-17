@@ -20,7 +20,19 @@ const next=proyectos[(proyectos.findIndex(item=>item.slug===p.slug)+1)%proyectos
     <h3>Alcance</h3><p>{p.limites}</p>
     {p.slug==='arquitectura-cv-ia' && <ProcesoIA/>}
     {p.slug==='fisica-y-coheteria-experimental' && <section class="process"><h3>Congreso Nacional de Física</h3><p>Chihuahua, 2024 · Naturaleza de la Ley de Hubble de Primeros Principios.</p><p>Morelia, 2023 · Anomalía del Pioneer 6.</p></section>}
-    <div class="actions">{p.enlaces.map(l=><a class="btn primary" href={p.destacado && l.href === '#percepcion' ? l.href : url(l.href)}>{l.etiqueta} ↗</a>)}</div>
+    <div class="actions">{p.enlaces.map(l => {
+      const inPage = Boolean(p.destacado && l.href === '#percepcion');
+      return (
+        <a
+          class="btn primary"
+          href={inPage ? l.href : url(l.href)}
+          target={l.externo ? '_blank' : undefined}
+          rel={l.externo ? 'noopener noreferrer' : undefined}
+        >
+          {l.etiqueta} {inPage ? '↓' : '↗'}
+        </a>
+      );
+    })}</div>
   </article>
   {p.destacado && <VisorPercepcion detalle/>}
   <div class="wrap next"><a class="link" href={url('proyectos/'+next.slug)}>Siguiente proyecto · {next.titulo} →</a></div>
