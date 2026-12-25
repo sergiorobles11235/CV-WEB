@@ -7,10 +7,8 @@ export function tramo(inicio: number, fin: number, p: number) {
 // Keep native scrolling and fragment links. Position, not time, selects each frame.
 export function recorrido(
   section: HTMLElement,
-  render: (progress: number, reduced: boolean) => void,
-  pinned = true,
+  render: (progress: number) => void,
 ) {
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const stage = section.querySelector<HTMLElement>('[data-stage]');
   let frame = 0;
   let previous = -1;
@@ -19,12 +17,12 @@ export function recorrido(
     const rect = section.getBoundingClientRect();
     const length = stage ? rect.height - stage.offsetHeight : 0;
     const p =
-      pinned && length > 0
+      length > 0
         ? limitar(-rect.top / length)
         : limitar((innerHeight - rect.top) / (innerHeight + rect.height));
     if (p === previous) return;
     previous = p;
-    render(p, preference.matches);
+    render(p);
   }
   function queue() {
     if (!frame) frame = requestAnimationFrame(refresh);
@@ -36,7 +34,7 @@ export function recorrido(
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', invalidate);
   window.addEventListener('pageshow', invalidate);
-  preference.addEventListener('change', invalidate);
   new ResizeObserver(invalidate).observe(section);
   refresh();
+  return invalidate;
 }

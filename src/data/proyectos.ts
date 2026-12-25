@@ -24,7 +24,7 @@ export const proyectos: Proyecto[] = [
     aporte:
       'Construí este portafolio con Astro y TypeScript. La misma nube de puntos dibuja un cerebro, el atractor de Lorenz, capas de visión y un relieve a medida que se recorre el CV.',
     metodo:
-      'El shader de vértices de Three.js transforma las partículas con el scroll y las mantiene en movimiento entre secciones. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles, el arrastre horizontal gira la cámara y el vertical desliza la página. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
+      'El shader de vértices de Three.js transforma las partículas con el scroll. Entre Proyectos y Contacto, la figura se queda quieta al dejar de desplazar la página. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles, el arrastre horizontal gira la cámara y el vertical desliza la página. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
     limites:
       'El modelo cerebral es una interpretación artística. Los dispositivos sin WebGL conservan una ilustración vectorial y el contenido curricular en HTML.',
     enlaces: [{ etiqueta: 'Volver a la escena', href: '#inicio' }],

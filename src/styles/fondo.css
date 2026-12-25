@@ -9,6 +9,7 @@
 }
 
 .with-fondo {
+  --text-surface: color-mix(in srgb, var(--bg) 92%, transparent);
   isolation: isolate;
 }
 .with-fondo::before {
@@ -58,8 +59,29 @@
   background: linear-gradient(112deg, color-mix(in srgb, var(--bg) 92%, transparent),
     color-mix(in srgb, var(--bg) 57%, transparent) 44%, transparent 100%);
 }
-.fondo-listo :is(.film-text, .thesis-question, #contacto .copy) {
+.fondo-listo :is(.film-text, .thesis-question) {
   text-shadow: 0 1px 3px var(--bg), 0 0 9px var(--bg);
+}
+.with-fondo :is(.profile .copy, #contacto .copy) {
+  position: relative;
+  isolation: isolate;
+}
+.with-fondo :is(.profile .copy, #contacto .copy)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -.65rem;
+  background: var(--text-surface);
+  box-shadow: 0 0 1.25rem var(--text-surface);
+  pointer-events: none;
+}
+.with-fondo #contacto .copy::before {
+  inset-inline: max(-.65rem, (100% - 60rem) / 2);
+}
+.with-fondo .film-image figcaption {
+  width: fit-content;
+  background: var(--text-surface);
+  box-shadow: 0 0 0 .3rem var(--text-surface);
 }
 .fondo-listo .sculpture { cursor: grab; user-select: none; }
 .fondo-listo .sculpture:active { cursor: grabbing; }
@@ -112,7 +134,7 @@
     background: linear-gradient(175deg, color-mix(in srgb, var(--bg) 77%, transparent),
       color-mix(in srgb, var(--bg) 32%, transparent) 68%, transparent);
   }
-  .fondo-listo :is(.intro-text, .profile .copy) {
+  .fondo-listo .intro-text {
     text-shadow: 0 1px 3px var(--bg), 0 0 9px var(--bg);
   }
 }

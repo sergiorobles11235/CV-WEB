@@ -20,9 +20,7 @@ function preserveInitialAnchor(main: HTMLElement) {
     if (controller.signal.aborted || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const top = target.getBoundingClientRect().top + window.scrollY - margin;
-      window.scrollTo({ top, behavior: 'instant' });
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
   };
   const observer = new ResizeObserver(align);
@@ -67,6 +65,9 @@ export function initFondo() {
   let scene: FondoFrame | undefined;
   let failed = false;
   let loading = false;
+  let waiting = false;
+  let nearOpening = false;
+  let moving = true;
   let dirty = true;
   let frame = 0;
   let last = 0;
@@ -120,6 +121,7 @@ export function initFondo() {
     const thesisTop = thesis!.getBoundingClientRect().top / h;
     const projectTop = projects!.getBoundingClientRect().top / h;
     const cvTop = cv!.getBoundingClientRect().top / h;
+    moving = projectTop > .25;
     const thesisEntry = 1 - tramo(-.6, .66, thesisTop);
     const projectsEntry = 1 - tramo(-.8, .82, projectTop);
     const cvEntry = 1 - tramo(-.35, .75, cvTop);
@@ -149,7 +151,7 @@ export function initFondo() {
     frame = 0;
     if (!engine || !scene || failed || reduced.matches || document.hidden) return;
     const interval = coarse.matches || portrait.matches ? 29 : 21;
-    if (!paused && last && now - last < interval - 1) {
+    if (moving && !paused && !dirty && last && now - last < interval - 1) {
       queue();
       return;
     }
@@ -159,8 +161,8 @@ export function initFondo() {
       updateComposition();
       dirty = false;
     }
-    if (!paused) elapsed += dt;
-    const ease = paused ? 1 : 1 - Math.exp(-Math.max(dt, .018) * 11);
+    if (moving && !paused) elapsed += dt;
+    const ease = paused || !moving ? 1 : 1 - Math.exp(-Math.max(dt, .018) * 11);
     yaw += (orbit + pointerYaw - yaw) * ease;
     pitch += (pointerPitch - pitch) * ease;
     scene.time = elapsed;
@@ -173,7 +175,7 @@ export function initFondo() {
       fallback(error);
       return;
     }
-    if (!paused) queue();
+    if (moving && !paused) queue();
   }
 
   function queue() {
@@ -216,15 +218,30 @@ export function initFondo() {
     updatePause();
   }
 
-  function ensureRenderer() {
-    if (loading || engine || failed || reduced.matches) return;
-    loading = true;
-    import('./fondo3d').then(({ createFondo3D }) => {
-      engine = createFondo3D(canvas!, model!);
-      scene = { blend: engine.blend, time: 0, yaw: 0, pitch: 0, x: .5, y: .5, span: 400, opacity: 1, day: false };
-      syncPreference();
-      resize();
-    }).catch(fallback);
+  function canLoadRenderer() {
+    return nearOpening && !loading && !engine && !failed && !reduced.matches &&
+      !document.hidden && document.readyState === 'complete';
+  }
+
+  function requestRenderer() {
+    if (waiting || !canLoadRenderer()) return;
+    waiting = true;
+    const prepare = () => {
+      waiting = false;
+      if (!canLoadRenderer()) return;
+      loading = true;
+      import('./fondo3d').then(({ createFondo3D }) => {
+        loading = false;
+        if (!canLoadRenderer()) return;
+        engine = createFondo3D(canvas!, model!);
+        scene = { blend: engine.blend, time: 0, yaw: 0, pitch: 0, x: .5, y: .5, span: 400, opacity: 1, day: false };
+        syncPreference();
+        resize();
+      }).catch(fallback);
+    };
+    if (typeof window.requestIdleCallback === 'function')
+      window.requestIdleCallback(prepare, { timeout: 1800 });
+    else window.setTimeout(prepare, 250);
   }
 
   pause.addEventListener('click', () => {
@@ -299,7 +316,7 @@ export function initFondo() {
     engine = undefined;
     scene = undefined;
     loading = failed = false;
-    ensureRenderer();
+    requestRenderer();
   });
   window.addEventListener('scroll', invalidate, { passive: true });
   window.addEventListener('resize', resize);
@@ -307,12 +324,19 @@ export function initFondo() {
   window.addEventListener('cv:atmosfera-change', invalidate);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop();
-    else invalidate();
+    else {
+      invalidate();
+      requestRenderer();
+    }
   });
   reduced.addEventListener('change', () => {
     syncPreference();
-    ensureRenderer();
+    requestRenderer();
   });
   if ('ResizeObserver' in window) new ResizeObserver(invalidate).observe(document.body);
-  ensureRenderer();
+  new IntersectionObserver(([entry]) => {
+    nearOpening = entry.isIntersecting && entry.intersectionRatio >= .1;
+    requestRenderer();
+  }, { threshold: .1 }).observe(track);
+  window.addEventListener('load', requestRenderer, { once: true });
 }

@@ -13,10 +13,13 @@ interface Props {
 const { id, scene, eyebrow, label, caption, steps, next } = Astro.props;
 const count = String(steps.length).padStart(2, '0');
 ---
-<section id={id} class="film" aria-label={label} data-sequence={scene} style={`--shots: ${steps.length}`}>
+<section id={id} class="film" aria-label={label} aria-describedby={id + '-caption'} data-sequence={scene} style={`--shots: ${steps.length}`}>
   <div class="film-stage" data-stage>
     <div class="wrap film-layout">
-      <div class="film-meta"><span class="eyebrow">{eyebrow}</span><span>{label}</span></div>
+      <div class="film-meta">
+        <span class="eyebrow">{eyebrow}</span>
+        <button class="link film-mode" type="button" data-reading-toggle aria-pressed="false" hidden>Leer todas las etapas</button>
+      </div>
       <div class="film-text">
         {steps.map((step, index) => (
           <div data-shot data-start={step.at}>
@@ -32,7 +35,7 @@ const count = String(steps.length).padStart(2, '0');
           {scene === 'tesis' && <span class="target" aria-hidden="true"></span>}
           <span class="film-label" aria-hidden="true">{steps[0].label}</span>
         </div>
-        <figcaption>{caption}</figcaption>
+        <figcaption id={id + '-caption'}>{caption}</figcaption>
       </figure>
       <div class="film-footer">
         <a href={next.href} class="link">{next.label}</a>

@@ -88,6 +88,14 @@ p {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .wrap {
   width: min(calc(100% - var(--gutter) * 2), 1510px);
   margin-inline: auto;
@@ -157,7 +165,7 @@ footer,
 }
 .brand svg,
 .signal,
-.intro h1 span,
+.hero-name span,
 .link {
   color: var(--accent);
 }
@@ -329,10 +337,13 @@ nav a[aria-current]:after {
 h1 {
   font-size: clamp(3.2rem, 7vw, 8rem);
 }
-.intro h1 {
+.hero-name {
+  color: var(--text);
+  font-family: var(--display);
   font-size: clamp(6rem, min(10.8vw, 16.6svh), 12.8rem);
   font-weight: 700;
   letter-spacing: -0.038em;
+  text-wrap: balance;
   line-height: 0.954;
   margin: 0.195em 0 0.22em -0.045em;
 }
@@ -405,6 +416,9 @@ footer {
   .bar .compact {
     display: flex;
   }
+  .bar > [data-menu] {
+    margin-inline-start: auto;
+  }
   .brand {
     font-size: 1.1rem;
   }
@@ -437,7 +451,7 @@ footer {
   .intro {
     width: 50%;
   }
-  .intro h1 {
+  .hero-name {
     font-size: 11.9vw;
   }
   .intro .btn {
@@ -470,7 +484,7 @@ footer {
   .signal {
     font-size: 0.7rem;
   }
-  .intro h1 {
+  .hero-name {
     font-size: min(18vw, 11svh);
     margin: 0.22em 0 0.26em;
   }
@@ -826,26 +840,29 @@ details p {
 }
 
 @media (max-width: 960px) {
-  html:not(.js) .top nav {
+  .top:not(.menu-ready) nav {
     display: flex;
     position: static;
     flex-wrap: wrap;
     gap: 12px;
+    max-height: none;
+    padding: 0;
+    border: 0;
   }
-  html:not(.js) .top {
+  .top:not(.menu-ready) {
     position: static;
   }
-  html:not(.js) .top .bar {
+  .top:not(.menu-ready) .bar {
     height: auto;
     flex-wrap: wrap;
-    padding-top: 1rem;
+    padding-block: 1rem;
   }
-  html:not(.js) .top nav a {
+  .top:not(.menu-ready) nav a {
     font-size: 1rem;
   }
 }
 @media (max-width: 760px) {
-  .intro h1 {
+  .hero-name {
     line-height: 0.97;
     margin: 0.18em 0 0.21em;
   }
@@ -867,7 +884,7 @@ details p {
     padding-block: 95px 84px;
     min-height: 660px;
   }
-  .intro h1 {
+  .hero-name {
     font-size: min(14svh, 10vw);
   }
   .intro-text {

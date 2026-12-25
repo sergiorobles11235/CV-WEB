@@ -11,9 +11,19 @@ export function initChoreography() {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   }
-  toggle.hidden = false;
-  setOpen(false);
-  toggle.onclick = () => setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  menu.addEventListener('click', (event) => {
+    if (!isOpen() || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
   document.addEventListener('click', (e) => {
     if (!toggle.contains(e.target as Node)) setOpen(false);
   });
@@ -21,12 +31,17 @@ export function initChoreography() {
     if (!header.contains(e.target as Node)) setOpen(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (e.key === 'Escape' && isOpen()) {
       setOpen(false);
       toggle.focus();
     }
   });
-  matchMedia('(max-width:960px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(max-width:960px)').addEventListener('change', ({ matches }) => {
+    if (matches && !isOpen() && menu.contains(document.activeElement)) toggle.focus();
+    setOpen(false);
+  });
+  toggle.hidden = false;
+  header.classList.add('menu-ready');
 
   function track() {
     header.classList.toggle('solid', scrollY > 12);

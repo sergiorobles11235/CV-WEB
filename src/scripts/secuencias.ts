@@ -11,18 +11,22 @@ function mount(section: HTMLElement) {
   const scene = scenes[section.dataset.sequence ?? ''];
   const canvas = section.querySelector('canvas');
   const ctx = canvas?.getContext('2d', { alpha: false });
-  if (!scene || !canvas || !ctx) return;
+  const toggle = section.querySelector<HTMLButtonElement>('[data-reading-toggle]');
+  const label = section.querySelector<HTMLElement>('.film-label');
+  if (!scene || !canvas || !ctx || !toggle || !label) return;
   section.dataset.mounted = 'true';
 
   const shots = [...section.querySelectorAll<HTMLElement>('[data-shot]')];
   const starts = shots.map((shot) => Number(shot.dataset.start));
   const markers = [...section.querySelectorAll<HTMLElement>('.film-timeline span')];
-  const label = section.querySelector<HTMLElement>('.film-label')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 460px) and (max-height: 630px), (max-height: 410px)');
   let paint: Draw | undefined;
   let loading = false;
   let failed = false;
   let near = false;
-  let reading = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reading = true;
+  let readingRequested = false;
   let target = 0;
   let displayed = 0;
   let active = -1;
@@ -31,6 +35,19 @@ function mount(section: HTMLElement) {
   function cancel() {
     cancelAnimationFrame(raf);
     raf = 0;
+  }
+
+  function syncReading() {
+    const forced = reduced.matches || compact.matches || failed;
+    reading = forced || readingRequested;
+    toggle!.hidden = forced;
+    toggle!.setAttribute('aria-pressed', String(reading));
+    section.classList.toggle('running', !reading);
+    active = -1;
+    if (reading) {
+      cancel();
+      for (const shot of shots) shot.removeAttribute('aria-hidden');
+    }
   }
 
   function animate() {
@@ -47,7 +64,7 @@ function mount(section: HTMLElement) {
   }
 
   function load() {
-    if (!near || reading || failed || loading || paint) return;
+    if (!near || reading || loading || paint) return;
     loading = true;
     scene(ctx!).then((draw) => {
       paint = draw;
@@ -55,27 +72,14 @@ function mount(section: HTMLElement) {
       schedule();
     }).catch((error: unknown) => {
       failed = true;
-      section.classList.remove('running');
-      for (const shot of shots) shot.removeAttribute('aria-hidden');
+      syncReading();
       console.warn('Se mantiene disponible la secuencia en texto', error);
     });
   }
 
-  section.classList.add('running');
-  section.classList.toggle('reading', reading);
-  recorrido(section, (progress, reduced) => {
-    if (failed) return;
-    if (reading !== reduced) {
-      reading = reduced;
-      section.classList.toggle('reading', reduced);
-      active = -1;
-      if (reduced) {
-        cancel();
-        for (const shot of shots) shot.removeAttribute('aria-hidden');
-        return;
-      }
-    }
-    if (reduced) return;
+  syncReading();
+  const refresh = recorrido(section, (progress) => {
+    if (reading) return;
 
     target = progress;
     const index = Math.max(0, starts.findLastIndex((start) => progress >= start));
@@ -91,6 +95,19 @@ function mount(section: HTMLElement) {
     ));
     load();
     schedule();
+  });
+
+  for (const preference of [reduced, compact]) {
+    preference.addEventListener('change', () => {
+      syncReading();
+      refresh();
+    });
+  }
+  toggle.addEventListener('click', () => {
+    readingRequested = !readingRequested;
+    syncReading();
+    section.scrollIntoView({ behavior: 'instant' });
+    refresh();
   });
 
   new IntersectionObserver(([entry]) => {

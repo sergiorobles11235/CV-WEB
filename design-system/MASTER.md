@@ -11,9 +11,9 @@ La primera pantalla presenta la especialidad, el nombre y dos rutas de lectura j
 
 ## Interacción
 
-- El scroll nativo decide la forma de la nube y permite recorrer las transiciones en ambos sentidos. El tiempo controla el flujo por las trayectorias y la oscilación de la cámara, también cuando el scroll se detiene. Un arrastre horizontal con un dedo gira la figura y se conservan el scroll vertical y el zoom con dos dedos.
-- Hay una vista estática para movimiento reducido o sin WebGL. Three.js se importa de forma dinámica. El movimiento se detiene con la pausa o al ocultar la pestaña.
-- La tesis recorre seis etapas sobre un mismo terreno sintético. Su visor sigue el scroll y se conserva como parte del caso de estudio. Con movimiento reducido, las etapas fluyen en la página sin fijarse a la pantalla.
+- El scroll nativo decide la forma de la nube y permite recorrer las transiciones en ambos sentidos. El tiempo controla el flujo por las trayectorias y la oscilación de la cámara hasta llegar a Proyectos. A partir de ahí el fondo se actualiza con el scroll y se queda quieto durante la lectura. Un arrastre horizontal con un dedo gira la figura y se conservan el scroll vertical y el zoom con dos dedos.
+- Hay una vista estática para movimiento reducido o sin WebGL. La portada muestra primero la silueta estática. Three.js se importa cuando la portada está visible y el navegador tiene tiempo disponible. El movimiento se detiene con la pausa o al ocultar la pestaña.
+- La tesis recorre seis etapas sobre un mismo terreno sintético. Su visor sigue el scroll y se conserva como parte del caso de estudio. Las etapas fluyen en la página al activar «Leer todas las etapas», con movimiento reducido o cuando la ventana tiene poca altura.
 - Las fotos de equipo cierran la trayectoria antes del contacto. Las fotografías se procesan con Astro para entregar versiones WebP adaptadas al ancho. Antes de publicar, confirmar permisos de las personas retratadas.
 - La hoja de impresión selecciona el CV y los datos de contacto. Las fichas de proyectos conservan sus rutas en /CV-WEB/.
 

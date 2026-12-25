@@ -1,7 +1,6 @@
 .film {
   background: var(--sky);
   position: relative;
-  scroll-margin-top: calc(-1 * var(--header));
 }
 .film-stage {
   isolation: isolate;
@@ -12,7 +11,7 @@
   grid-template-columns: 1fr;
   gap: 2rem;
 }
-.film-image,
+.viewfinder,
 .film-timeline {
   display: none;
 }
@@ -27,7 +26,16 @@
   font: 400 0.78rem var(--mono);
   color: var(--muted);
   border-bottom: 1px solid var(--edge);
-  padding-bottom: 1.1rem;
+  padding-bottom: 0.5rem;
+}
+.film-mode {
+  flex-shrink: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.film-mode[aria-pressed='true'] {
+  color: var(--text);
 }
 .film-text h2 {
   font-size: clamp(2.35rem, 4.2vw, 4.7rem);
@@ -42,6 +50,7 @@
 }
 .film.running {
   height: 475svh;
+  scroll-margin-top: calc(-1 * var(--header));
 }
 .film.running .film-stage {
   position: sticky;
@@ -82,7 +91,7 @@
   grid-template-columns: 34% minmax(0, 1fr);
   gap: 5%;
 }
-.running .film-image {
+.running .viewfinder {
   display: block;
 }
 .viewfinder {
@@ -191,7 +200,7 @@
   }
   .running .film-meta {
     font-size: 0.73rem;
-    padding-bottom: 12px;
+    padding-bottom: 0;
   }
   .film-meta .eyebrow {
     font-size: 0.74rem;
@@ -215,7 +224,7 @@
     max-width: 57ch;
   }
   .viewfinder canvas {
-    max-height: 38svh;
+    max-height: 34svh;
   }
   .film-image figcaption {
     margin-top: 8px;
@@ -225,7 +234,7 @@
 }
 @media (max-height: 730px) {
   .running .film-meta {
-    display: none;
+    padding-bottom: 0;
   }
   .running .film-layout {
     row-gap: 2svh;
@@ -251,7 +260,7 @@
     line-height: 1.35;
   }
   .viewfinder canvas {
-    max-height: 46svh;
+    max-height: 40svh;
   }
   .film-image figcaption {
     font-size: 0.7rem;
@@ -270,42 +279,16 @@
   }
 }
 
-/* Keep all six stages in document order with reduced motion. */
-.film.running.reading {
-  height: auto;
-}
-.film.running.reading .film-stage {
-  display: block;
-  position: relative;
-  min-height: 0;
-}
-.film.reading .film-layout,
-.film.reading .film-text {
-  display: block;
-}
-.film.reading .film-text [data-shot] {
-  opacity: 1 !important;
-  transform: none !important;
-  margin-block: 2rem;
-}
-.film.reading .film-image,
-.film.reading .film-timeline {
-  display: none;
-}
-.film.reading .film-footer {
-  display: block;
-}
-
 @media (max-width: 850px) {
-  .film.running:not(.reading) {
+  .film.running {
     height: 505svh;
   }
 }
 
-.film[data-sequence]:not([data-sequence='tesis']).running:not(.reading) {
+.film[data-sequence]:not([data-sequence='tesis']).running {
   height: 409svh;
 }
-.film.running:not(.reading) [data-shot][aria-hidden='true'] {
+.film.running [data-shot][aria-hidden='true'] {
   opacity: 0;
   visibility: hidden;
 }

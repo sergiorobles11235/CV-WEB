@@ -25,7 +25,6 @@ const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.inva
     {canonical && <link rel="canonical" href={canonical}/>}
     <link rel="icon" href={url('favicon.svg')}/>
     <script is:inline>
-      document.documentElement.classList.add('js');
       try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
     </script>
   </head>
@@ -33,15 +32,15 @@ const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.inva
     {fondo && <canvas class="fondo" data-fondo aria-hidden="true"></canvas>}
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <Navegacion/>
-    <main id="contenido"><slot/></main>
+    <main id="contenido" tabindex="-1"><slot/></main>
     <footer class="wrap"><span>{perfil.nombreCompleto}</span><span>{perfil.ubicacion}</span><a href={url('#inicio')}>Volver al inicio ↑</a></footer>
     <script>
       import { initAtmosferaToggle } from '../scripts/atmosfera';
       import { initChoreography } from '../scripts/choreography';
       import { initFondo } from '../scripts/fondo';
-      initFondo();
-      initAtmosferaToggle();
       initChoreography();
+      initAtmosferaToggle();
+      initFondo();
     </script>
   </body>
 </html>

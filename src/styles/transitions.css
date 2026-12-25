@@ -42,10 +42,10 @@ html[data-vt-kind='atmosfera']::view-transition-new(root) {
   html {
     scroll-behavior: smooth;
   }
-  .intro > * {
+  .intro > :not(.visually-hidden) {
     animation: arrive 0.9s cubic-bezier(0.2, 0.68, 0.16, 1) backwards;
   }
-  .intro h1 {
+  .intro .hero-name {
     animation-delay: 0.08s;
   }
   .intro-text {
@@ -214,7 +214,7 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   .opening-track .intro-text {
     font-size: clamp(0.91rem, 1.96svh, 1.07rem);
   }
-  .opening-track .intro h1 {
+  .opening-track .intro .hero-name {
     font-size: min(18vw, 10svh);
   }
   .opening-track .hero-bottom {
@@ -222,14 +222,14 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   }
 }
 @media (max-height: 700px) and (max-width: 760px) {
-  .opening-track .intro h1 {
+  .opening-track .intro .hero-name {
     font-size: clamp(2.5rem, 8.8svh, 3.8rem);
     margin: 0.22em 0;
   }
-  .intro h1 br {
+  .intro .hero-name br {
     display: none;
   }
-  .intro h1 {
+  .intro .hero-name {
     word-spacing: -0.03em;
   }
   .passage .chapter-title {
@@ -268,7 +268,7 @@ html[data-vt-kind='atmosfera'] :is(.project h3, .case h1) {
   .opening-track .signal {
     display: none;
   }
-  .opening-track .intro h1,
+  .opening-track .intro .hero-name,
   .passage .chapter-title {
     font-size: 6.5vw;
     line-height: 1.04;
