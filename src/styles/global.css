@@ -152,10 +152,19 @@ footer,
 }
 .brand {
   gap: 0.65rem;
-  font: 700 1.27rem var(--display);
+  font: 400 1.35rem var(--display);
   letter-spacing: -0.02em;
 }
-.brand svg,
+.brand svg {
+  --brand-disc: #07130f;
+  --brand-mint: #91f2ab;
+}
+[data-atmosfera='day'] .brand {
+  color: var(--text);
+}
+[data-atmosfera='night'] .brand svg {
+  --brand-disc: var(--panel);
+}
 .signal,
 .intro h1 span,
 .link {
@@ -409,7 +418,8 @@ footer {
     font-size: 1.1rem;
   }
   .brand svg {
-    width: 32px;
+    width: 34px;
+    height: 34px;
   }
   .contact-link {
     display: none;

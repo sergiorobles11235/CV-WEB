@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none" stroke="#64e8ed" stroke-width="2"><ellipse cx="21" cy="21" rx="20" ry="8" transform="rotate(-35 21 21)"/><ellipse cx="21" cy="21" rx="20" ry="8" transform="rotate(35 21 21)"/><ellipse cx="21" cy="21" rx="20" ry="8" transform="rotate(90 21 21)"/><circle cx="21" cy="21" r="2" fill="#64e8ed"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Sergio Robles</title>
+  <g id="aleph">
+    <circle cx="50" cy="50" r="46" fill="var(--brand-disc, #07130F)"/>
+    <circle cx="50" cy="50" r="38.3" fill="none" stroke="var(--brand-mint, #91F2AB)" stroke-width="3"/>
+    <path fill="var(--brand-mint, #91F2AB)" d="M524 317 641 192Q667 164 678.5 143.0Q690 122 690 91Q690 23 623 -34H598Q601 -26 601 -8Q601 17 509 109L204 396Q186 367 186 344Q186 320 202.5 296.5Q219 273 242.5 252.5Q266 232 289.0 210.0Q312 188 328.5 160.5Q345 133 345 103Q345 62 311.0 31.0Q277 0 215 0H78V25Q170 29 170 71Q170 86 160.5 100.5Q151 115 137.0 129.5Q123 144 109.0 160.5Q95 177 85.5 202.5Q76 228 76 259Q76 351 177 419L114 487Q82 522 82 569Q82 643 146 694H171Q167 687 167 671Q167 646 257 562L489 342L523 456Q433 510 433 580Q433 641 496 694H521Q518 679 518 663Q518 631 545 609Q561 597 588.5 577.0Q616 557 629.0 546.5Q642 536 657.5 520.5Q673 505 679.5 490.0Q686 475 686 457Q686 436 675.0 405.5Q664 375 643 351H618Q621 360 621 376Q621 399 556 439Z" transform="translate(25.2734 71.3049) scale(0.064560 -0.064560)"/>
+  </g>
+</svg>

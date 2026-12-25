@@ -7,9 +7,8 @@ const links = [['inicio','Inicio'],['perfil','Sobre mí'],['percepcion','Tesis']
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href={url('#inicio')} aria-label="Sergio Robles, inicio">
-      <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-        {[-35,35,90].map(a => <ellipse cx="21" cy="21" rx="20" ry="8.5" transform={`rotate(${a} 21 21)`}/>)}
-        <circle cx="21" cy="21" r="2.2" fill="currentColor"/>
+      <svg viewBox="0 0 100 100" width="42" height="42" aria-hidden="true" focusable="false">
+        <use href={url('favicon.svg') + '#aleph'}/>
       </svg>
       Sergio Robles
     </a>
