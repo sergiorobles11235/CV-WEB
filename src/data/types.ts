@@ -90,10 +90,9 @@ export interface PaginaWeb {
   rol: string;
   resumen: string;
   tecnologias: string[];
-  href?: string;
-  detalleRuta?: string;
-  estado: string;
-  principal?: boolean;
+  href: string;
+  previewKey: 'tensoria' | 'portafolio' | string;
+  mostrarEnGaleriaWeb?: boolean;
 }
 
 export interface ProyectoPrincipal {
@@ -101,6 +100,5 @@ export interface ProyectoPrincipal {
   rol: string;
   resumen: string;
   area: string;
-  href?: string;
-  estado: string;
+  href: string;
 }

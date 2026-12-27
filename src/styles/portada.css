@@ -1,10 +1,10 @@
 .portada {
   position: relative;
   background: radial-gradient(
-      circle at 72% 45%,
+      ellipse 56% 64% at 72% 48%,
       rgba(53, 183, 121, 0.14),
-      rgba(38, 130, 142, 0.08) 34%,
-      transparent 66%
+      rgba(38, 130, 142, 0.08) 38%,
+      transparent 72%
     ),
     var(--bg);
 }
@@ -12,11 +12,11 @@
 .portada-stage {
   display: flex;
   align-items: center;
-  padding-block: calc(var(--header) + 28px) 36px;
+  padding-block: calc(var(--header) + 18px) 24px;
 }
 
 .portada.running {
-  height: 220svh;
+  height: 200svh;
 }
 
 .portada.running .portada-stage {
@@ -28,12 +28,14 @@
 
 .portada-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(24px, 4.5vw, 64px);
+  gap: clamp(16px, 3vw, 48px);
 }
 
 .portada-copy {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -53,14 +55,14 @@
 }
 
 .portada-copy .actions {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .stage-steps {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .stage-pill {
@@ -106,24 +108,25 @@
   color: var(--muted);
 }
 
-/* Marco de retrato y capas */
+/* Retrato a media pantalla, completamente sin recuadro */
 .portada-media {
   margin: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
 }
 
 .retrato-frame {
   position: relative;
-  width: min(100%, 490px, 68svh);
+  width: min(100%, 48vw, 76svh);
   aspect-ratio: 1 / 1;
-  border-radius: 18px;
-  overflow: hidden;
-  border: 1px solid var(--edge);
-  background: var(--surface);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
   --depth-reveal: 0;
   --cloud-reveal: 0;
 }
@@ -138,6 +141,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.retrato-rgb,
+.retrato-depth-layer {
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 54%, transparent 97%);
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 54%, transparent 97%);
 }
 
 .retrato-rgb {
@@ -160,6 +169,7 @@
   display: block;
   opacity: var(--cloud-reveal, 0);
   pointer-events: none;
+  background: transparent;
 }
 
 .retrato-static-pair {
@@ -171,6 +181,7 @@
   color: var(--muted);
   text-align: center;
   max-width: 44ch;
+  opacity: 0.85;
 }
 
 /* Respaldo limpio sin JS, sin WebGL o con movimiento reducido */
@@ -192,8 +203,8 @@
 .portada.reading .retrato-static-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  width: min(100%, 520px);
+  gap: 12px;
+  width: min(100%, 540px);
 }
 
 .portada:not(.running) .retrato-static-pair > img,
@@ -203,13 +214,13 @@
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 12px;
-  border: 1px solid var(--edge);
+  border: 0;
 }
 
 .retrato-static-depth {
   position: relative;
   overflow: hidden;
-  background: var(--surface);
+  background: transparent;
 }
 
 .retrato-static-depth img {
@@ -226,12 +237,12 @@
   }
 
   .portada-stage {
-    padding-block: calc(var(--header) + 14px) 18px;
+    padding-block: calc(var(--header) + 12px) 16px;
   }
 
   .portada-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
     justify-items: center;
     text-align: center;
   }
@@ -242,8 +253,7 @@
   }
 
   .retrato-frame {
-    width: min(82vw, 39svh, 330px);
-    border-radius: 14px;
+    width: min(92vw, 42svh, 360px);
   }
 
   .retrato-meta {
@@ -290,8 +300,8 @@
   .portada.running .retrato-static-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    width: min(100%, 480px);
+    gap: 12px;
+    width: min(100%, 540px);
   }
 }
 

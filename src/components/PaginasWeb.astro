@@ -1,9 +1,18 @@
 ---
-import { paginasWeb } from '../data/paginasWeb';
+import type { ImageMetadata } from 'astro';
+import previewPortafolio from '../assets/preview-portafolio.webp';
+import previewTensoria from '../assets/preview-tensoria.webp';
+import { paginasWeb, proyectoPrincipal } from '../data/paginasWeb';
 import { perfil } from '../data/perfil';
-import { url } from '../lib/urls';
 import Icono from './Icono.astro';
 import '../styles/secciones.css';
+
+const previews: Record<string, ImageMetadata> = {
+  portafolio: previewPortafolio,
+  tensoria: previewTensoria,
+};
+
+const galeria = paginasWeb.filter((sitio) => sitio.mostrarEnGaleriaWeb !== false);
 
 const webMailHref = `mailto:${perfil.correoAutorizado}?subject=${encodeURIComponent(
   'Consulta sobre página web',
@@ -14,45 +23,67 @@ const webMailHref = `mailto:${perfil.correoAutorizado}?subject=${encodeURICompon
     <p class="eyebrow">Páginas web</p>
     <h2 id="web-titulo">Sitios propios</h2>
     <p>
-      Desarrollo páginas estáticas rápidas y claras, con gráficos interactivos cuando ayudan a
-      explicar el proyecto.
+      Además de{' '}
+      <a
+        class="inline-link"
+        href={proyectoPrincipal.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Grupo TensorIA
+      </a>
+      , diseño y desarrollo páginas rápidas en Astro con lectura limpia en móvil y gráficos 3D
+      cuando aportan claridad.
     </p>
   </div>
 
-  <div class="web-grid">
-    {paginasWeb.map((sitio) => (
-      <article class:list={['web-card', { 'is-main': sitio.principal }]}>
-        <div class="web-card-top">
-          <span>{sitio.estado}</span>
-        </div>
-        <h3>{sitio.titulo}</h3>
-        <div class="web-card-role">{sitio.rol}</div>
-        <p>{sitio.resumen}</p>
-        <div class="tag-row">
-          {sitio.tecnologias.map((tech) => (
-            <span class="tag">{tech}</span>
-          ))}
-        </div>
-        <div class="web-card-link">
-          {sitio.href ? (
+  <div class="showcase-list">
+    {galeria.map((sitio) => {
+      const shot = previews[sitio.previewKey];
+      return (
+        <article class="site-showcase is-reverse">
+          {shot && (
             <a
-              class="link"
+              class="site-preview"
               href={sitio.href}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={`Abrir ${sitio.titulo} en una pestaña nueva`}
             >
-              Visitar sitio <Icono name="external" size={16} />
+              <img
+                class="site-preview-img"
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                alt={`Captura del sitio ${sitio.titulo}`}
+                loading="lazy"
+                decoding="async"
+              />
             </a>
-          ) : sitio.detalleRuta ? (
-            <a class="link" href={url(sitio.detalleRuta)}>
-              Ver detalles <Icono name="arrow" size={16} />
-            </a>
-          ) : (
-            <span class="status-chip">Enlace por confirmar</span>
           )}
-        </div>
-      </article>
-    ))}
+          <div class="site-copy">
+            <p class="featured-meta">{sitio.rol}</p>
+            <h3>{sitio.titulo}</h3>
+            <p>{sitio.resumen}</p>
+            <div class="tag-row">
+              {sitio.tecnologias.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+            <div class="actions">
+              <a
+                class="btn secondary"
+                href={sitio.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir sitio <Icono name="external" size={16} />
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
   </div>
 
   <div class="web-cta">

@@ -32,7 +32,7 @@
   --header: 76px;
   --gutter: clamp(20px, 5vw, 72px);
   --max: 1220px;
-  --space: clamp(44px, 5vw, 76px);
+  --space: clamp(36px, 4vw, 58px);
   --radius: 12px;
 }
 

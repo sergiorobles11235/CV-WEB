@@ -1,4 +1,5 @@
 ---
+import previewTensoria from '../assets/preview-tensoria.webp';
 import { proyectoPrincipal } from '../data/paginasWeb';
 import { url } from '../lib/urls';
 import Icono from './Icono.astro';
@@ -10,37 +11,46 @@ import '../styles/secciones.css';
     <h2 id="proyectos-titulo">Proyecto principal</h2>
   </div>
 
-  <article class="featured-project">
-    <div class="featured-body">
-      <div class="featured-meta">
+  <article class="site-showcase">
+    <a
+      class="site-preview"
+      href={proyectoPrincipal.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Abrir el sitio de ${proyectoPrincipal.titulo} en una pestaña nueva`}
+    >
+      <img
+        class="site-preview-img"
+        src={previewTensoria.src}
+        width={previewTensoria.width}
+        height={previewTensoria.height}
+        alt="Captura del sitio web de Grupo TensorIA"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+
+    <div class="site-copy">
+      <p class="featured-meta">
         <span>{proyectoPrincipal.rol}</span>
         <span>·</span>
         <span>{proyectoPrincipal.area}</span>
-      </div>
+      </p>
       <h3>{proyectoPrincipal.titulo}</h3>
       <p>{proyectoPrincipal.resumen}</p>
-    </div>
-
-    <div class="featured-action">
-      {proyectoPrincipal.href ? (
+      <div class="actions">
         <a
           class="btn primary"
           href={proyectoPrincipal.href}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Sitio del grupo <Icono name="external" size={17} />
+          Visitar Grupo TensorIA <Icono name="external" size={17} />
         </a>
-      ) : (
-        <span class="status-chip">{proyectoPrincipal.estado}</span>
-      )}
+        <a class="link" href={url('proyectos/percepcion-robotica-cimat')}>
+          Leer sobre mi tesis <Icono name="arrow" size={16} />
+        </a>
+      </div>
     </div>
   </article>
-
-  <div class="project-foot-link">
-    <span>Tesis de maestría en curso en el CIMAT Zacatecas.</span>
-    <a class="link" href={url('proyectos/percepcion-robotica-cimat')}>
-      Leer sobre la investigación <Icono name="arrow" size={16} />
-    </a>
-  </div>
 </section>
