@@ -41,6 +41,6 @@ export const proyectos: Proyecto[] = [
       'En los congresos usé pósteres para exponer el razonamiento, las hipótesis y las preguntas abiertas. En el taller combiné coordinación técnica y diseño asistido por computadora. También participé en tres ediciones de Expo-Ciencias LUMAT.',
     limites:
       'Las ponencias corresponden a trabajos de formación. El atractor del fondo ilustra la sensibilidad a las condiciones iniciales de un sistema dinámico.',
-    enlaces: [{ etiqueta: 'Ver la nota sobre el atractor', href: '#laboratorio' }],
+    enlaces: [{ etiqueta: 'Ver trayectoria y ponencias', href: '#trayectoria' }],
   },
 ];

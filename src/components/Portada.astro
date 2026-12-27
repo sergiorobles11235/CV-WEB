@@ -1,0 +1,121 @@
+---
+import sergioRgb from '../assets/sergio-rgb.webp';
+import sergioDepthViridis from '../assets/sergio-depth-viridis.webp';
+import sergioDepthRaw from '../assets/sergio-depth-raw.png';
+import { perfil } from '../data/perfil';
+import { url } from '../lib/urls';
+import '../styles/portada.css';
+---
+<section id="inicio" class="portada" data-portada aria-label="Portada">
+  <div class="portada-stage" data-stage>
+    <div class="wrap portada-grid">
+      <div class="portada-copy">
+        <p class="eyebrow">Visión 3D · Robótica · Desarrollo web</p>
+        <h1>{perfil.nombre}</h1>
+        <p class="portada-lead">
+          Físico y estudiante de la Maestría en Robótica en el CIMAT. Desarrollo sistemas de
+          percepción 3D para drones y sitios web interactivos a medida.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href={url('#proyectos')}>Ver proyectos</a>
+          {perfil.cv && (
+            <a
+              class="btn secondary"
+              href={url(perfil.cv.ruta)}
+              download="CV-Sergio-Robles.pdf"
+            >
+              {perfil.cv.etiqueta}
+            </a>
+          )}
+        </div>
+
+        <div class="stage-steps" aria-live="polite" data-stage-steps>
+          <span class="stage-pill is-active" data-step="0">01 Foto</span>
+          <span class="stage-pill" data-step="1">02 Profundidad</span>
+          <span class="stage-pill" data-step="2">03 Nube 3D</span>
+        </div>
+        <div class="stage-track" aria-hidden="true">
+          <span class="stage-fill" data-stage-fill></span>
+        </div>
+        <p class="stage-caption" data-stage-caption>
+          Desliza para pasar del retrato al mapa de profundidad y la nube de puntos en 3D.
+        </p>
+      </div>
+
+      <figure class="portada-media">
+        <div class="retrato-frame" data-retrato-frame>
+          <img
+            class="retrato-rgb"
+            src={sergioRgb.src}
+            width={sergioRgb.width}
+            height={sergioRgb.height}
+            alt="Retrato de Sergio Robles"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="retrato-depth-layer" aria-hidden="true">
+            <img
+              class="retrato-depth-img"
+              src={sergioDepthViridis.src}
+              width={sergioDepthViridis.width}
+              height={sergioDepthViridis.height}
+              alt="Mapa de profundidad en paleta viridis del retrato de Sergio Robles"
+              decoding="async"
+            />
+            <img
+              class="retrato-detail-img"
+              src={sergioRgb.src}
+              width={sergioRgb.width}
+              height={sergioRgb.height}
+              alt="Contraste facial sobre el mapa de profundidad"
+              decoding="async"
+            />
+          </div>
+          <canvas
+            class="retrato-canvas"
+            data-retrato-canvas
+            data-rgb={sergioRgb.src}
+            data-depth={sergioDepthRaw.src}
+            data-viridis={sergioDepthViridis.src}
+            aria-hidden="true"
+          ></canvas>
+        </div>
+
+        <div class="retrato-static-pair">
+          <img
+            src={sergioRgb.src}
+            width={sergioRgb.width}
+            height={sergioRgb.height}
+            alt="Retrato original de Sergio Robles"
+            decoding="async"
+          />
+          <div class="retrato-static-depth">
+            <img
+              src={sergioDepthViridis.src}
+              width={sergioDepthViridis.width}
+              height={sergioDepthViridis.height}
+              alt="Profundidad relativa en paleta viridis del retrato de Sergio Robles"
+              decoding="async"
+            />
+            <img
+              class="retrato-detail-img"
+              src={sergioRgb.src}
+              width={sergioRgb.width}
+              height={sergioRgb.height}
+              alt="Contraste facial sobre el mapa de profundidad estático"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <figcaption class="retrato-meta">
+          Profundidad relativa estimada fuera del navegador con Depth Anything V2 Small.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRetrato3D } from '../scripts/retrato3d';
+  initRetrato3D();
+</script>

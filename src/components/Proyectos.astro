@@ -1,0 +1,46 @@
+---
+import { proyectoPrincipal } from '../data/paginasWeb';
+import { url } from '../lib/urls';
+import Icono from './Icono.astro';
+import '../styles/secciones.css';
+---
+<section id="proyectos" class="section wrap" aria-labelledby="proyectos-titulo">
+  <div class="sec-head">
+    <p class="eyebrow">Proyectos</p>
+    <h2 id="proyectos-titulo">Proyecto principal</h2>
+  </div>
+
+  <article class="featured-project">
+    <div class="featured-body">
+      <div class="featured-meta">
+        <span>{proyectoPrincipal.rol}</span>
+        <span>·</span>
+        <span>{proyectoPrincipal.area}</span>
+      </div>
+      <h3>{proyectoPrincipal.titulo}</h3>
+      <p>{proyectoPrincipal.resumen}</p>
+    </div>
+
+    <div class="featured-action">
+      {proyectoPrincipal.href ? (
+        <a
+          class="btn primary"
+          href={proyectoPrincipal.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sitio del grupo <Icono name="external" size={17} />
+        </a>
+      ) : (
+        <span class="status-chip">{proyectoPrincipal.estado}</span>
+      )}
+    </div>
+  </article>
+
+  <div class="project-foot-link">
+    <span>Tesis de maestría en curso en el CIMAT Zacatecas.</span>
+    <a class="link" href={url('proyectos/percepcion-robotica-cimat')}>
+      Leer sobre la investigación <Icono name="arrow" size={16} />
+    </a>
+  </div>
+</section>

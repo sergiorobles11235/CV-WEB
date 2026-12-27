@@ -1,0 +1,36 @@
+---
+import { perfil } from '../data/perfil';
+import Icono from './Icono.astro';
+import '../styles/secciones.css';
+
+const generalMailHref = `mailto:${perfil.correoAutorizado}?subject=${encodeURIComponent(
+  'Contacto desde portafolio web',
+)}`;
+---
+<section id="contacto" class="section wrap" aria-labelledby="contacto-titulo">
+  <div class="contact-card">
+    <p class="eyebrow">Contacto</p>
+    <h2 id="contacto-titulo">Hablemos de tu proyecto o investigación</h2>
+    <p>
+      Puedes escribirme para colaborar en visión por computadora, robótica o el diseño de una página
+      web.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href={generalMailHref}>
+        <Icono name="mail" size={18} /> Escribir correo
+      </a>
+      <button type="button" class="btn secondary" data-copy-email={perfil.correoAutorizado}>
+        Copiar correo
+      </button>
+      {perfil.contactos.map((link) => (
+        <a class="btn secondary" href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.etiqueta} <Icono name="external" size={16} />
+        </a>
+      ))}
+    </div>
+    <p class="contact-meta">
+      {perfil.correoAutorizado} · {perfil.ubicacion}
+    </p>
+    <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+  </div>
+</section>

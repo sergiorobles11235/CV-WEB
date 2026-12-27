@@ -1,0 +1,74 @@
+---
+import { perfil } from '../data/perfil';
+import { url } from '../lib/urls';
+import Icono from './Icono.astro';
+import '../styles/secciones.css';
+---
+<section id="trayectoria" class="section wrap curriculum" aria-labelledby="trayectoria-titulo">
+  <div class="sec-head">
+    <p class="eyebrow">Formación, ponencias y habilidades</p>
+    <h2 id="trayectoria-titulo">Trayectoria</h2>
+  </div>
+
+  <div class="trayectoria-grid">
+    <div class="trayectoria-col">
+      <div class="group-card">
+        <h3>Formación</h3>
+        <ul class="compact-list">
+          <li>
+            <strong>Maestría en Ciencias con Orientación en Robótica</strong>, CIMAT Unidad
+            Zacatecas (2025 a 2027, prevista).
+          </li>
+          <li>
+            <strong>Licenciatura en Física</strong>, Universidad Autónoma de Zacatecas (2021 a
+            2025). Titulado por promedio.
+          </li>
+          <li>
+            <strong>Bachillerato Físico-Matemático</strong>, Prepa IV (2019). Mejor promedio de
+            generación.
+          </li>
+        </ul>
+      </div>
+
+      <div class="group-card">
+        <h3>Ponencias, divulgación y liderazgo</h3>
+        <ul class="compact-list">
+          <li>
+            <strong>Congreso Nacional de Física, Chihuahua 2024:</strong> póster "Naturaleza de la
+            Ley de Hubble de Primeros Principios".
+          </li>
+          <li>
+            <strong>Congreso Nacional de Física, Morelia 2023:</strong> póster sobre la anomalía del
+            Pioneer 6.
+          </li>
+          <li>
+            <strong>Líder de equipo, Taller de Introducción a la Cohetería Experimental</strong>{' '}
+            (Zacatecas, 2024).
+          </li>
+          <li>
+            <strong>Expo-Ciencias LUMAT (2022 a 2024):</strong> proyectos científicos y divulgación.
+          </li>
+        </ul>
+        <a class="link" href={url('proyectos/fisica-y-coheteria-experimental')}>
+          Ver nota de divulgación <Icono name="arrow" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="group-card">
+      <h3>Habilidades</h3>
+      <div class="skills-groups">
+        {perfil.habilidades.map((grupo) => (
+          <div class="skill-group">
+            <h4>{grupo.categoria}</h4>
+            <p>{grupo.items.join(', ')}</p>
+          </div>
+        ))}
+        <div class="skill-group">
+          <h4>Idiomas</h4>
+          <p>{perfil.idiomas.join(' · ')}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

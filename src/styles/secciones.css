@@ -1,0 +1,296 @@
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.sec-head p {
+  max-width: 58ch;
+}
+
+/* Proyectos: tarjeta protagonista Grupo TensorIA */
+.featured-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 20px 32px;
+  padding: clamp(24px, 3.2vw, 38px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-top: 3px solid var(--accent);
+}
+
+.featured-body {
+  display: grid;
+  gap: 10px;
+}
+
+.featured-body p {
+  max-width: 56ch;
+}
+
+.featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary);
+  font-size: var(--t5);
+  font-weight: 600;
+}
+
+.featured-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--t5);
+  font-weight: 500;
+}
+
+.project-foot-link {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--t5);
+}
+
+/* Paginas web */
+.web-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.web-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+}
+
+.web-card.is-main {
+  border-color: rgba(181, 222, 43, 0.55);
+}
+
+.web-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--secondary);
+  font-size: var(--t5);
+  font-weight: 600;
+}
+
+.web-card h3 {
+  font-size: var(--t3);
+}
+
+.web-card-role {
+  color: var(--text);
+  font-size: var(--t5);
+  font-weight: 500;
+}
+
+.web-card p {
+  font-size: var(--t4);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: var(--t5);
+}
+
+.web-card-link {
+  padding-top: 4px;
+}
+
+.web-cta {
+  margin-top: 18px;
+  padding: clamp(20px, 2.8vw, 30px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.web-cta-copy {
+  display: grid;
+  gap: 6px;
+  max-width: 58ch;
+}
+
+/* Trayectoria: formacion, ponencias y habilidades */
+.trayectoria-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(20px, 3vw, 36px);
+  align-items: start;
+}
+
+.trayectoria-col {
+  display: grid;
+  gap: 18px;
+}
+
+.group-card {
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  display: grid;
+  gap: 12px;
+}
+
+.group-card h3 {
+  font-size: var(--t3);
+  color: var(--text);
+}
+
+.compact-list {
+  display: grid;
+  gap: 10px;
+}
+
+.compact-list li {
+  padding-left: 14px;
+  border-left: 2px solid var(--teal);
+  font-size: var(--t4);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.compact-list li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.skills-groups {
+  display: grid;
+  gap: 12px;
+}
+
+.skill-group {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge-soft);
+}
+
+.skill-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.skill-group h4 {
+  font-family: var(--font-body);
+  font-size: var(--t5);
+  font-weight: 600;
+  color: var(--secondary);
+  letter-spacing: 0;
+}
+
+.skill-group p {
+  font-size: var(--t5);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Contacto */
+.contact-card {
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.contact-card p {
+  max-width: 52ch;
+}
+
+.contact-card .actions {
+  justify-content: center;
+}
+
+.contact-meta {
+  font-size: var(--t5);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.copy-status {
+  min-height: 1.4em;
+  font-size: var(--t5);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .web-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trayectoria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-project {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-action {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .web-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

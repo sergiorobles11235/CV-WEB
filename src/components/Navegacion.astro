@@ -1,27 +1,68 @@
 ---
 import { url } from '../lib/urls';
-import AtmosferaToggle from './AtmosferaToggle.astro';
+import { perfil } from '../data/perfil';
 import Icono from './Icono.astro';
-const links = [['inicio','Inicio'],['perfil','Sobre mí'],['percepcion','Tesis'],['proyectos','Proyectos'],['cv','Trayectoria']];
+
+const links = [
+  ['percepcion', 'Investigación'],
+  ['proyectos', 'Proyectos'],
+  ['paginas-web', 'Páginas web'],
+  ['trayectoria', 'Trayectoria'],
+  ['contacto', 'Contacto'],
+];
 ---
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href={url('#inicio')} aria-label="Sergio Robles, inicio">
-      <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-        {[-35,35,90].map(a => <ellipse cx="21" cy="21" rx="20" ry="8.5" transform={`rotate(${a} 21 21)`}/>)}
-        <circle cx="21" cy="21" r="2.2" fill="currentColor"/>
-      </svg>
-      Sergio Robles
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="24" height="24" fill="none">
+          <path
+            d="M18 15L46 49"
+            stroke="#B5DE2B"
+            stroke-width="5.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M44 15V23C44 28 40 31 35 33M29 31C24 34 20 38 20 44V49H15"
+            stroke="#B5DE2B"
+            stroke-width="5.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <span>Sergio Robles</span>
     </a>
+
     <nav aria-label="Principal" id="menu">
-      {links.map(([id,title]) => <a href={url('#'+id)} data-nav={id}>{title}</a>)}
-      <a class="compact" href={url('#contacto')}>Contacto</a>
+      {links.map(([id, label]) => (
+        <a href={url('#' + id)} data-nav={id}>{label}</a>
+      ))}
+      {perfil.cv && (
+        <a class="compact" href={url(perfil.cv.ruta)} download="CV-Sergio-Robles.pdf">
+          {perfil.cv.etiqueta}
+        </a>
+      )}
     </nav>
+
     <div class="bar-tools">
-      <AtmosferaToggle/>
-      <button type="button" class="icon-btn fondo-toggle" data-fondo-toggle aria-label="Pausar animación de fondo" hidden><Icono name="pause" size={16}/><Icono name="play" size={16}/></button>
-      <a class="contact-link" href={url('#contacto')}>Contacto <Icono name="external" size={16}/></a>
-      <button type="button" class="icon-btn compact" data-menu aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden><Icono name="menu"/><Icono name="close"/></button>
+      {perfil.cv && (
+        <a class="nav-cv" href={url(perfil.cv.ruta)} download="CV-Sergio-Robles.pdf">
+          {perfil.cv.etiqueta}
+        </a>
+      )}
+      <button
+        type="button"
+        class="icon-btn compact"
+        data-menu
+        aria-controls="menu"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+        hidden
+      >
+        <Icono name="menu" />
+        <Icono name="close" />
+      </button>
     </div>
   </div>
   <span class="scroll-meter" data-scroll-meter aria-hidden="true"></span>

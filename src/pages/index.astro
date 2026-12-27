@@ -1,68 +1,21 @@
 ---
-import { Image } from 'astro:assets';
-import Sergio from '../assets/sergio.jpeg';
-import Cimat from '../assets/cimat.jpeg';
-import Futbot from '../assets/futbot.jpeg';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Icono from '../components/Icono.astro';
-import Tarjeta from '../components/Tarjeta.astro';
-import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
+import Portada from '../components/Portada.astro';
 import VisorPercepcion from '../components/VisorPercepcion.astro';
-import SecuenciaCientifica from '../components/SecuenciaCientifica.astro';
-import { red } from '../data/secuencias';
+import Proyectos from '../components/Proyectos.astro';
+import PaginasWeb from '../components/PaginasWeb.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Contacto from '../components/Contacto.astro';
 import { perfil } from '../data/perfil';
-import { proyectos } from '../data/proyectos';
 ---
-<Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular} fondo>
-  <Hero/>
-  <section id="perfil" class="wrap section split profile">
-    <figure class="portrait">
-      <Image src={Sergio} widths={[480,820,1100]} sizes="(max-width:760px) 90vw, 36vw" alt="Sergio Robles" format="webp"/>
-      <figcaption><Icono name="pin" size={16}/> {perfil.ubicacion}</figcaption>
-    </figure>
-    <div class="copy" data-enter="profile">
-      <p class="eyebrow">Sobre mí</p>
-      <h2>De la física a la inteligencia artificial</h2>
-      <p>{perfil.resumen}</p>
-      <p>Hoy curso la Maestría en Ciencias con Orientación en Robótica en el CIMAT. En mi tesis investigo cómo un dron puede elegir dónde aterrizar de emergencia a partir de la imagen de una sola cámara.</p>
-      <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
-    </div>
-  </section>
-  <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
-    label="Visión por computadora" caption="Capas de partículas en 3D. Filtro de Sobel y reducción calculados. Detección ilustrativa."
-    steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
-  <VisorPercepcion/>
-  <section id="proyectos" class="section wrap">
-    <div class="head" data-enter><h2>Proyectos</h2></div>
-    <div class="project-grid">
-      {proyectos.map((p,index)=><Tarjeta proyecto={p} index={index}/>)}
-    </div>
-  </section>
-  <TrayectoriaAcademica/>
-  <section class="wrap section" id="maestria">
-    <div class="split team-copy">
-      <div data-enter><p class="eyebrow">Robótica · CIMAT Zacatecas</p><h2>Robótica en equipo</h2></div>
-      <p data-enter>La robótica también se aprende en la cancha. Participé con el equipo de la maestría en la Copa FutBotMX, donde la programación, la mecánica y el trabajo en equipo se encuentran en un mismo juego.</p>
-    </div>
-    <div class="photos">
-      <figure><Image src={Futbot} format="webp" widths={[540,900,1340]} sizes="(max-width:760px) 90vw, 55vw" alt="Equipo de la maestría con la bandera de la Copa FutBotMX"/><figcaption>Copa FutBotMX</figcaption></figure>
-      <figure><Image src={Cimat} format="webp" widths={[440,720,980]} sizes="(max-width:760px) 75vw, 32vw" alt="Integrantes del equipo frente al edificio del CIMAT en Zacatecas"/><figcaption>Maestría en Robótica, CIMAT</figcaption></figure>
-    </div>
-  </section>
-  <section id="contacto" class="section">
-    <div class="wrap copy">
-      <p class="eyebrow">Contacto</p>
-      <h2>Hablemos de IA y robótica.</h2>
-      <p>Me interesa colaborar en investigación, visión por computadora y visualización interactiva.</p>
-      <div class="actions">
-        <a class="btn primary" href={'mailto:'+perfil.correoAutorizado}><Icono name="mail"/>Enviar correo</a>
-        {perfil.contactos.map(link=><a class="btn" href={link.href} target="_blank" rel="noopener noreferrer">{link.etiqueta} <Icono name="external" size={16}/></a>)}
-      </div>
-      <p class="email">{perfil.correoAutorizado}</p>
-    </div>
-  </section>
-  <aside id="laboratorio" class="wrap motion-note">
-    <p><strong>Atractor de Lorenz.</strong> La figura de dos lóbulos que aparece en el fondo surge al resolver tres ecuaciones diferenciales. Trayectorias que parten casi del mismo punto pueden separarse mucho con el tiempo.</p>
-  </aside>
+<Base
+  title="Sergio Robles — Visión 3D, robótica y desarrollo web"
+  description={perfil.titular}
+>
+  <Portada />
+  <VisorPercepcion />
+  <Proyectos />
+  <PaginasWeb />
+  <Trayectoria />
+  <Contacto />
 </Base>

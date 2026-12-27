@@ -83,3 +83,24 @@ export interface Perfil {
   correoAutorizado?: string;
   cv?: PdfPublico;
 }
+
+export interface PaginaWeb {
+  slug: string;
+  titulo: string;
+  rol: string;
+  resumen: string;
+  tecnologias: string[];
+  href?: string;
+  detalleRuta?: string;
+  estado: string;
+  principal?: boolean;
+}
+
+export interface ProyectoPrincipal {
+  titulo: string;
+  rol: string;
+  resumen: string;
+  area: string;
+  href?: string;
+  estado: string;
+}

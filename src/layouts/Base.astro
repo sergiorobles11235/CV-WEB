@@ -1,48 +1,77 @@
 ---
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/tinos/latin-400.css';
-import '@fontsource/tinos/latin-700.css';
+import '@fontsource/bricolage-grotesque/600.css';
+import '@fontsource/bricolage-grotesque/700.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import '../styles/transitions.css';
 import '../styles/print.css';
-import '../styles/fondo.css';
 import Navegacion from '../components/Navegacion.astro';
 import { url, absoluteUrl } from '../lib/urls';
 import { perfil } from '../data/perfil';
-interface Props {title:string;description:string;canonicalSegment?:string;fondo?:boolean;noindex?:boolean}
-const {title,description,canonicalSegment='',fondo=false,noindex=false} = Astro.props;
-const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.invalid') ? absoluteUrl(canonicalSegment, Astro.site) : undefined;
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalSegment?: string;
+  noindex?: boolean;
+}
+
+const { title, description, canonicalSegment = '', noindex = false } = Astro.props;
+const canonical =
+  !noindex && Astro.site && !Astro.site.hostname.endsWith('.invalid')
+    ? absoluteUrl(canonicalSegment, Astro.site)
+    : undefined;
 ---
 <!doctype html>
-<html lang="es" data-atmosfera="night">
+<html lang="es">
   <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#120A1F" />
     <title>{title}</title>
-    <meta name="description" content={description}/>
-    {noindex && <meta name="robots" content="noindex"/>}
-    {canonical && <link rel="canonical" href={canonical}/>}
-    <link rel="icon" href={url('favicon.svg')}/>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
     <script is:inline>
       document.documentElement.classList.add('js');
-      try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
     </script>
   </head>
-  <body class:list={{ 'with-fondo': fondo }} style={fondo ? { '--lorenz-poster': 'url(' + url('visores/lorenz.webp') + ')' } : undefined}>
-    {fondo && <canvas class="fondo" data-fondo aria-hidden="true"></canvas>}
+  <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Navegacion/>
-    <main id="contenido"><slot/></main>
-    <footer class="wrap"><span>{perfil.nombreCompleto}</span><span>{perfil.ubicacion}</span><a href={url('#inicio')}>Volver al inicio ↑</a></footer>
+    <Navegacion />
+    <main id="contenido"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span class="footer-brand">
+          <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+            <path
+              d="M18 15L46 49"
+              fill="none"
+              stroke="#B5DE2B"
+              stroke-width="5.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M44 15V23C44 28 40 31 35 33M29 31C24 34 20 38 20 44V49H15"
+              fill="none"
+              stroke="#B5DE2B"
+              stroke-width="5.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {perfil.nombreCompleto}
+        </span>
+        <span>{perfil.ubicacion}</span>
+        <a class="footer-top" href={url('#inicio')}>Volver arriba ↑</a>
+      </div>
+    </footer>
     <script>
-      import { initAtmosferaToggle } from '../scripts/atmosfera';
       import { initChoreography } from '../scripts/choreography';
-      import { initFondo } from '../scripts/fondo';
-      initFondo();
-      initAtmosferaToggle();
       initChoreography();
     </script>
   </body>
 </html>
-

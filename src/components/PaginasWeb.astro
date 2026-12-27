@@ -1,0 +1,72 @@
+---
+import { paginasWeb } from '../data/paginasWeb';
+import { perfil } from '../data/perfil';
+import { url } from '../lib/urls';
+import Icono from './Icono.astro';
+import '../styles/secciones.css';
+
+const webMailHref = `mailto:${perfil.correoAutorizado}?subject=${encodeURIComponent(
+  'Consulta sobre página web',
+)}`;
+---
+<section id="paginas-web" class="section wrap" aria-labelledby="web-titulo">
+  <div class="sec-head">
+    <p class="eyebrow">Páginas web</p>
+    <h2 id="web-titulo">Sitios propios</h2>
+    <p>
+      Desarrollo páginas estáticas rápidas y claras, con gráficos interactivos cuando ayudan a
+      explicar el proyecto.
+    </p>
+  </div>
+
+  <div class="web-grid">
+    {paginasWeb.map((sitio) => (
+      <article class:list={['web-card', { 'is-main': sitio.principal }]}>
+        <div class="web-card-top">
+          <span>{sitio.estado}</span>
+        </div>
+        <h3>{sitio.titulo}</h3>
+        <div class="web-card-role">{sitio.rol}</div>
+        <p>{sitio.resumen}</p>
+        <div class="tag-row">
+          {sitio.tecnologias.map((tech) => (
+            <span class="tag">{tech}</span>
+          ))}
+        </div>
+        <div class="web-card-link">
+          {sitio.href ? (
+            <a
+              class="link"
+              href={sitio.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar sitio <Icono name="external" size={16} />
+            </a>
+          ) : sitio.detalleRuta ? (
+            <a class="link" href={url(sitio.detalleRuta)}>
+              Ver detalles <Icono name="arrow" size={16} />
+            </a>
+          ) : (
+            <span class="status-chip">Enlace por confirmar</span>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="web-cta">
+    <div class="web-cta-copy">
+      <h3>¿Quieres una página? Escríbeme</h3>
+      <p>Cuéntame qué necesitas mostrar y te respondo con una propuesta de alcance.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href={webMailHref}>
+        <Icono name="mail" size={18} /> Enviar correo
+      </a>
+      <button type="button" class="btn secondary" data-copy-email={perfil.correoAutorizado}>
+        Copiar correo
+      </button>
+    </div>
+  </div>
+</section>

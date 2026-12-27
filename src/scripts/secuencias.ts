@@ -36,7 +36,10 @@ function mount(section: HTMLElement) {
   function animate() {
     raf = 0;
     const distance = target - displayed;
-    displayed = Math.abs(distance) < 0.0006 ? target : displayed + distance * 0.29;
+    displayed =
+      Math.abs(distance) < 0.0006 || (target >= 0.96 && displayed >= 0.95)
+        ? target
+        : displayed + distance * 0.29;
     paint?.(displayed);
     if (displayed !== target) schedule();
   }
@@ -100,7 +103,7 @@ function mount(section: HTMLElement) {
       load();
       schedule();
     } else cancel();
-  }, { rootMargin: '500px' }).observe(section);
+  }, { rootMargin: '60px' }).observe(section);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancel();
     else schedule();
