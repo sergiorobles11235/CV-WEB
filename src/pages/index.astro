@@ -3,15 +3,19 @@ import '../styles/inmersion.css';
 import titulo from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
 import cuerpo from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { url } from '../lib/urls';
-import { paradas } from '../data/paradas';
+import { habilidades, paradas } from '../data/paradas';
 import { proyectos } from '../data/proyectos';
 import Figura from '../components/Figura.astro';
-import VisorPercepcion from '../components/VisorPercepcion.astro';
 import sitio from '../assets/preview-tensoria.webp';
 import { perfil } from '../data/perfil';
 import Icono from '../components/Icono.astro';
 const correo = 'mailto:' + perfil.correoAutorizado;
 const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
+const segmentos = (texto: string) =>
+  texto
+    .split(/\*\*(.+?)\*\*/g)
+    .map((parte, idx) => ({ texto: parte, clave: idx % 2 === 1 }))
+    .filter((parte) => parte.texto.length > 0);
 ---
 <!doctype html>
 <html lang="es">
@@ -27,7 +31,7 @@ const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
       }
     </script>
     <meta name="theme-color" content="#F5FBFA"/>
-    <title>Sergio Robles — Física, datos y visión por computadora</title>
+    <title>Sergio Robles — Física, Robótica, CAD y Visión 3D</title>
     <meta name="description" content={paradas[0].frase}/>
     <link rel="icon" href={url('favicon.svg')}/>
     <link rel="canonical" href={new URL(url(), Astro.site)}/>
@@ -45,7 +49,7 @@ const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
           {proyectos.map(p => <a href={url('proyectos/'+p.slug)}>{p.titulo}<Icono name="arrow" size={17}/></a>)}
         </div>
       </details>
-      <button type="button" data-pausa hidden>
+      <button type="button" data-pausa aria-pressed="false" hidden>
         <Icono name="pause"/><Icono name="play"/><span>Pausar</span>
       </button>
     </header>
@@ -54,7 +58,7 @@ const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
       {[0,1,2].map(()=> <g visibility="hidden"><path/><circle r="11"/><circle r="5"/></g>)}
     </svg>
     <main>
-      {paradas.map(({id, titulo, frase, fondo, notas}, i) => (
+      {paradas.map(({id, titulo, frase, fondo, cintas, notas}, i) => (
         <section id={id} aria-labelledby={'titulo-'+id} class:list={['parada', { activa: i === 0 }]}>
           <div class="vista">
             <div class="palabra" aria-hidden="true">{fondo}</div>
@@ -62,7 +66,7 @@ const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
               {i === 0 ? <h1 id={'titulo-'+id}>{titulo}</h1> : <h2 id={'titulo-'+id}>{titulo}</h2>}
               <p>{frase}</p>
             </div>
-            {(i < 3 || id === 'contacto') && <div class="figura" aria-hidden="true"><Figura index={i}/></div>}
+            {(i < 4 || id === 'contacto') && <div class="figura" aria-hidden={i === 1 || i === 2 ? undefined : "true"}><Figura index={i}/></div>}
             {id === 'web' && (
               <figure class="medio sitio">
                 <div class="barra-sitio" aria-hidden="true"><i></i><i></i><i></i>Grupo TensorIA</div>
@@ -70,21 +74,73 @@ const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
                   alt="Captura de la página de Grupo TensorIA, laboratorio y consultoría de inteligencia artificial."/>
               </figure>
             )}
-            {id === 'investigacion' && <VisorPercepcion inmersiva/>}
-            {notas.length > 0 && <dl>{notas.map(([etiqueta, texto])=>(
-              <div class="nota">
-                <dt>{etiqueta}</dt>
-                <dd>{texto}</dd>
-              </div>
-            ))}</dl>}
-            {i >= 3 && <div class="acciones">
-              {id === 'web' && <a href={grupo}>Visitar Grupo TensorIA <Icono name="external"/></a>}
-              {id === 'investigacion' && <a href={url('proyectos/percepcion-robotica-cimat')}>Leer sobre mi tesis <Icono name="arrow"/></a>}
-              {id === 'trayectoria' && perfil.cv && <a href={url(perfil.cv.ruta)} download>{perfil.cv.etiqueta} <Icono name="down"/></a>}
+            {notas.length > 0 && <div class="notas">{notas.map(({etiqueta, skill, texto, chips, periodo}, k)=>(
+              <article class="nota" data-nota={k}>
+                {id === 'convergencia' ? (
+                  <div class="nota-cabeza">
+                    <span class="nota-top">
+                      <span class="nota-id">
+                        <span class="nota-num">{String(k + 1).padStart(2, '0')}</span>
+                        <span class="nota-sep" aria-hidden="true">·</span>
+                        <span class="nota-cat">{etiqueta}</span>
+                      </span>
+                      <span class="nota-meta">
+                        {periodo && <span class="nota-periodo">{periodo}</span>}
+                        <span class="nota-paso">{k + 1}/{notas.length}</span>
+                      </span>
+                    </span>
+                    <span class="nota-skill">{skill}</span>
+                  </div>
+                ) : (
+                  <button type="button" class="nota-cabeza" aria-expanded={k === 0 ? 'true' : 'false'} aria-controls={`nota-cuerpo-${id}-${k}`}>
+                    <span class="nota-top">
+                      <span class="nota-id">
+                        <span class="nota-num">{String(k + 1).padStart(2, '0')}</span>
+                        <span class="nota-sep" aria-hidden="true">·</span>
+                        <span class="nota-cat">{etiqueta}</span>
+                      </span>
+                      <span class="nota-toggle" aria-hidden="true">+</span>
+                    </span>
+                    <span class="nota-skill">{skill}</span>
+                  </button>
+                )}
+                <div class="nota-cuerpo" id={id === 'convergencia' ? undefined : `nota-cuerpo-${id}-${k}`}>
+                  <div class="nota-contenido">
+                    <p class="nota-texto">
+                      {segmentos(texto).map(s => s.clave ? <strong class="clave">{s.texto}</strong> : s.texto)}
+                    </p>
+                    {chips.length > 0 && (
+                      <ul class="nota-chips" aria-label={`Tecnologías e hitos de ${skill}`}>
+                        {chips.map(chip => <li>{chip}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}</div>}
+            <div class="cintas">
+              {[
+                habilidades[0], habilidades[1], cintas[0], habilidades[2],
+                cintas[1], habilidades[3], cintas[2], habilidades[4],
+              ].map((fila) => (
+                <div class="cinta" aria-hidden={i !== 0 && !cintas.includes(fila)}>
+                  {[0, 1].map((copia) => (
+                    <span class="bloque" aria-hidden={copia === 1}>
+                      {fila.map((item) => <span class="habilidad">{item}</span>)}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+            {(id === 'nube' || id === 'web' || id === 'convergencia' || id === 'contacto') && <div class="acciones">
+              {id === 'nube' && <a href={url('proyectos/percepcion-robotica-cimat')}>Explorar visor de tesis <Icono name="arrow"/></a>}
+              {id === 'web' && <a href={grupo} target="_blank" rel="noopener noreferrer">Visitar Grupo TensorIA <Icono name="external"/></a>}
+              {id === 'convergencia' && perfil.cv && <a href={url(perfil.cv.ruta)} download>{perfil.cv.etiqueta} <Icono name="down"/></a>}
               {id === 'contacto' && <>
-                <a href={correo + '?subject=' + encodeURIComponent('Quiero una página web')}>Pedir una página <Icono name="arrow"/></a>
+                <a href={correo + '?subject=' + encodeURIComponent('Quiero colaborar en un proyecto')}>Hablemos <Icono name="arrow"/></a>
                 <a href={correo}><Icono name="mail"/> Correo</a>
-                {perfil.contactos.map(({ href, etiqueta }) => <a href={href}>{etiqueta} <Icono name="external" size={16}/></a>)}
+                {perfil.contactos.map(({ href, etiqueta }) => <a href={href} target="_blank" rel="noopener noreferrer">{etiqueta} <Icono name="external" size={16}/></a>)}
+                {perfil.cv && <a href={url(perfil.cv.ruta)} download>CV <Icono name="down" size={16}/></a>}
               </>}
             </div>}
           </div>

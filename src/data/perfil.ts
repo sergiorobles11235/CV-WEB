@@ -68,11 +68,17 @@ export const perfil: Perfil = {
     },
     {
       categoria: 'Diseño y herramientas',
-      items: ['SolidWorks', 'GeoGebra', 'Microsoft Office'],
+      items: ['SolidWorks', 'Análisis CAD', 'Conexiones MCP', 'GeoGebra', 'Microsoft Office'],
     },
     {
       categoria: 'Competencias complementarias',
-      items: ['Redacción técnica', 'Comunicación científica', 'Coordinación de equipos'],
+      items: [
+        'Participación en hackatones',
+        'Talleres técnicos y científicos',
+        'Redacción técnica',
+        'Comunicación científica',
+        'Coordinación de equipos',
+      ],
     },
   ],
   idiomas: ['Español (nativo)', 'Inglés (B2)'],

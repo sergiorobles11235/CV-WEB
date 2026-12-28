@@ -38,8 +38,9 @@ const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.inva
     <script>
       import { initAtmosferaToggle } from '../scripts/atmosfera';
       import { initChoreography } from '../scripts/choreography';
-      import { initFondo } from '../scripts/fondo';
-      initFondo();
+      if (document.querySelector('[data-fondo]')) {
+        import('../scripts/fondo').then(({ initFondo }) => initFondo());
+      }
       initAtmosferaToggle();
       initChoreography();
     </script>

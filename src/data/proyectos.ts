@@ -22,9 +22,9 @@ export const proyectos: Proyecto[] = [
     contexto: 'Frontend · Gráficos interactivos',
     pregunta: '¿Cómo transformar una nube de partículas sin interrumpir la lectura del currículum?',
     aporte:
-      'Construí este portafolio con Astro y TypeScript. La misma nube de puntos dibuja un cerebro, el atractor de Lorenz y una red neuronal a medida que se recorre el portafolio.',
+      'Construí este portafolio con Astro y TypeScript. La misma nube de partículas se transforma en un cerebro, un cohete experimental, un dron cuadricóptero, una nube de puntos del terreno y finalmente converge de regreso al cerebro.',
     metodo:
-      'El shader de vértices de Three.js transforma las partículas con el scroll y las mantiene en movimiento entre secciones. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles las partículas se apartan del dedo. Las explicaciones se muestran de una en una cuando el espacio es limitado. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
+      'Un shader de vértices en Three.js transforma 65 000 partículas con el scroll y anima en tiempo real la estela del cohete, los cuatro rotores y el cono de visión del dron, el barrido sobre la nube de puntos 3D y la convergencia final al cerebro. Las cápsulas flotantes se expanden según el recorrido o al interactuar con ellas y mantienen conectores en codo anclados a cada pieza 3D. La animación se detiene con la pausa o al ocultar la pestaña.',
     limites:
       'El modelo cerebral es una interpretación artística. Los dispositivos sin WebGL conservan una ilustración vectorial y el contenido curricular en HTML.',
     enlaces: [{ etiqueta: 'Volver a la escena', href: '#inicio' }],
