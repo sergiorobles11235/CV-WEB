@@ -160,7 +160,7 @@ const segmentos = (texto: string) =>
       ))}
     </main>
     <nav id="paradas" aria-label="Secciones" tabindex="-1">
-      {paradas.map(({id,menu})=><a href={'#'+id}>{menu}</a>)}
+      {paradas.map(({id,menu})=><a href={'#'+id}><span class="nav-punto" aria-hidden="true"></span><span class="nav-etiqueta">{menu}</span></a>)}
     </nav>
     <script>
       import { iniciar } from '../scripts/inmersion';
