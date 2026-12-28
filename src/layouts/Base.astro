@@ -1,7 +1,7 @@
 ---
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/tinos/latin-400.css';
-import '@fontsource/tinos/latin-700.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/unbounded';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/transitions.css';
@@ -19,6 +19,7 @@ const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.inva
   <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#070b0b"/>
     <title>{title}</title>
     <meta name="description" content={description}/>
     {noindex && <meta name="robots" content="noindex"/>}
@@ -26,7 +27,12 @@ const canonical = !noindex && Astro.site && !Astro.site.hostname.endsWith('.inva
     <link rel="icon" href={url('favicon.svg')}/>
     <script is:inline>
       document.documentElement.classList.add('js');
-      try { if (localStorage.getItem('cv-atmosfera') === 'day') document.documentElement.dataset.atmosfera = 'day' } catch {}
+      try {
+        if (localStorage.getItem('cv-atmosfera') === 'day') {
+          document.documentElement.dataset.atmosfera = 'day';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F5FBFA');
+        }
+      } catch {}
     </script>
   </head>
   <body class:list={{ 'with-fondo': fondo }} style={fondo ? { '--lorenz-poster': 'url(' + url('visores/lorenz.webp') + ')' } : undefined}>

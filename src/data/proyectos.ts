@@ -14,6 +14,13 @@ export const proyectos: Proyecto[] = [
     limites:
       'La investigación está en curso. El visor usa un terreno sintético con alturas y clases programadas para explicar el método. Las capas ilustrativas no son predicciones del modelo ni mediciones de precisión.',
     destacado: true,
+    fondo: 'DRONES',
+    chips: ['Depth Anything', 'U-Net', 'TensorRT FP16', 'Open3D', 'PyTorch', 'ViVa-SAFELAND'],
+    hitos: [
+      { etiqueta: 'Institución', valor: 'CIMAT · Maestría en Robótica' },
+      { etiqueta: 'Entrada', valor: 'Cámara RGB monocular' },
+      { etiqueta: 'Criterio', valor: 'Geometría 3D + semántica' },
+    ],
     enlaces: [{ etiqueta: 'Explorar el visor', href: '#percepcion' }],
   },
   {
@@ -27,6 +34,13 @@ export const proyectos: Proyecto[] = [
       'Un shader de vértices en Three.js transforma 65 000 partículas con el scroll y anima en tiempo real la estela del cohete, los cuatro rotores y el cono de visión del dron, el barrido sobre la nube de puntos 3D y la convergencia final al cerebro. Las cápsulas flotantes se expanden según el recorrido o al interactuar con ellas y mantienen conectores en codo anclados a cada pieza 3D. La animación se detiene con la pausa o al ocultar la pestaña.',
     limites:
       'El modelo cerebral es una interpretación artística. Los dispositivos sin WebGL conservan una ilustración vectorial y el contenido curricular en HTML.',
+    fondo: 'WEB 3D',
+    chips: ['Astro', 'TypeScript', 'Three.js', 'WebGL 2', 'GLSL', 'Accesibilidad AA'],
+    hitos: [
+      { etiqueta: 'Escena', valor: '7 paradas · 65 000 partículas' },
+      { etiqueta: 'Atmósfera', valor: 'Cortina Claro ↔ Negro OLED' },
+      { etiqueta: 'Respaldo', valor: 'Impresión A4 y modo sin WebGL' },
+    ],
     enlaces: [{ etiqueta: 'Volver a la escena', href: '#inicio' }],
   },
   {
@@ -41,6 +55,13 @@ export const proyectos: Proyecto[] = [
       'En los congresos usé pósteres para exponer el razonamiento, las hipótesis y las preguntas abiertas. En el taller combiné coordinación técnica y diseño asistido por computadora. También participé en tres ediciones de Expo-Ciencias LUMAT.',
     limites:
       'Las ponencias corresponden a trabajos de formación.',
+    fondo: 'FÍSICA',
+    chips: ['SolidWorks', 'Python y NumPy', 'Cohetería Experimental', 'LaTeX', 'Congreso Nacional de Física', 'LUMAT'],
+    hitos: [
+      { etiqueta: 'Liderazgo', valor: 'Líder de equipo · Cohetería 2024' },
+      { etiqueta: 'Ponencias', valor: 'CNF Morelia 2023 y Chihuahua 2024' },
+      { etiqueta: 'Divulgación', valor: 'Expo-Ciencias LUMAT (2022–2024)' },
+    ],
     enlaces: [{ etiqueta: 'Ver mis habilidades en física', href: '#laboratorio' }],
   },
 ];

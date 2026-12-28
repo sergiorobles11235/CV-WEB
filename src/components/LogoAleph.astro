@@ -1,0 +1,59 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 34, class: className = '' } = Astro.props;
+---
+<svg
+  viewBox="0 0 64 64"
+  width={size}
+  height={size}
+  class={className || undefined}
+  aria-hidden="true"
+  fill="none"
+>
+  <!-- Brazo superior derecho (doblez trasero) -->
+  <polygon points="36.5,18.5 54.5,26.5 46,38.5 38.5,31" fill="#06201f"/>
+  <polygon points="44.5,22 54.5,26.5 46.5,36.5 41.5,31" fill="#0d4a47"/>
+  <!-- Borde magenta inferior del brazo superior -->
+  <polygon points="36.5,18.5 54.5,26.5 53.6,28.1 35.8,20" fill="#d6156c"/>
+  <polygon points="54.5,26.5 45.8,38.6 44.6,37.5 53.3,25.8" fill="#ff2a85"/>
+  <!-- Cara frontal biselada del brazo superior -->
+  <polygon points="40,7 54,13.5 54.5,26.5 36.5,18.5" fill="#008f89"/>
+  <polygon points="40,7 54,13.5 54.5,26.5 44.5,16.5" fill="#28f2e8"/>
+  <polygon points="40,7 44.5,16.5 36.5,18.5" fill="#00b5ad"/>
+  <line x1="40" y1="7" x2="54.5" y2="26.5" stroke="#b9fffb" stroke-opacity=".55" stroke-width=".7"/>
+
+  <!-- Brazo inferior izquierdo (doblez trasero) -->
+  <polygon points="9.5,57 23.2,57 16.5,50.5" fill="#06201f"/>
+  <polygon points="10.2,39 23.5,24.5 29.5,32.5 18.8,44" fill="#06201f"/>
+  <polygon points="14.5,36.5 23.5,24.5 27.5,30.5 19.8,39.5" fill="#0d4a47"/>
+  <!-- Borde magenta del doblez inferior izquierdo -->
+  <polygon points="10.2,39 23.5,24.5 24.4,25.6 11.4,40" fill="#ff2a85"/>
+  <polygon points="10.2,39 28.2,47.5 27.4,48.9 9.7,40.4" fill="#d6156c"/>
+  <!-- Cara frontal biselada del brazo inferior -->
+  <polygon points="10.2,39 28.2,47.5 23.2,57 9.5,50.5" fill="#008f89"/>
+  <polygon points="10.2,39 23.2,57 9.5,50.5" fill="#28f2e8"/>
+  <polygon points="10.2,39 28.2,47.5 23.2,57" fill="#00a89f"/>
+  <line x1="10.2" y1="39" x2="23.2" y2="57" stroke="#b9fffb" stroke-opacity=".55" stroke-width=".7"/>
+
+  <!-- Barra diagonal principal (prisma 3D frontal) -->
+  <!-- Borde magenta inferior a lo largo del cruce -->
+  <polygon points="9.8,16.8 19.2,18.4 45.8,45.2 39.8,49.2" fill="#e01b74" opacity=".95"/>
+  <!-- Faceta izquierda oscura de la barra -->
+  <polygon points="9.5,16.5 18.8,18.2 46,45 40,49" fill="#073230"/>
+  <!-- Faceta central media teal -->
+  <polygon points="18.8,18.2 21.8,14.8 55.2,47.2 46,45" fill="#008f89"/>
+  <!-- Faceta superior derecha iluminada cian -->
+  <polygon points="18.8,18.2 21.8,14.8 55.2,47.2 48.5,43.5" fill="#28f2e8"/>
+  <!-- Remate superior piramidal -->
+  <polygon points="17.5,7 9.5,16.5 18.8,18.2" fill="#00b5ad"/>
+  <polygon points="17.5,7 21.8,14.8 18.8,18.2" fill="#28f2e8"/>
+  <!-- Remate inferior piramidal oscuro -->
+  <polygon points="40,49 46,45 48,57" fill="#093634"/>
+  <polygon points="55.2,47.2 46,45 48,57" fill="#06201f"/>
+  <!-- Arista especular principal -->
+  <line x1="18.8" y1="18.2" x2="46" y2="45" stroke="#c8fffc" stroke-opacity=".7" stroke-width=".8"/>
+  <line x1="17.5" y1="7" x2="18.8" y2="18.2" stroke="#c8fffc" stroke-opacity=".55" stroke-width=".65"/>
+</svg>

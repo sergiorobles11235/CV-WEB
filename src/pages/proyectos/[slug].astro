@@ -4,36 +4,101 @@ import ProcesoIA from '../../components/ProcesoIA.astro';
 import VisorPercepcion from '../../components/VisorPercepcion.astro';
 import { proyectos } from '../../data/proyectos';
 import { url } from '../../lib/urls';
-import type {Proyecto} from '../../data/types';
-export function getStaticPaths(){return proyectos.map(proyecto=>({params:{slug:proyecto.slug},props:{proyecto}}))}
-interface Props {proyecto:Proyecto}
-const {proyecto:p}=Astro.props;
-const next=proyectos[(proyectos.findIndex(item=>item.slug===p.slug)+1)%proyectos.length];
+import type { Proyecto } from '../../data/types';
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({ params: { slug: proyecto.slug }, props: { proyecto } }));
+}
+interface Props { proyecto: Proyecto }
+const { proyecto: p } = Astro.props;
+const next = proyectos[(proyectos.findIndex((item) => item.slug === p.slug) + 1) % proyectos.length];
 ---
-<Base title={p.titulo+' — Sergio Robles'} description={p.pregunta} canonicalSegment={'proyectos/'+p.slug}>
+<Base title={p.titulo + ' — Sergio Robles'} description={p.pregunta} canonicalSegment={'proyectos/' + p.slug}>
   <article class="case wrap">
-    <a href={url('#proyectos')} class="link">← Todos los proyectos</a>
-    <p class="eyebrow">{p.contexto}</p><h1 style={`view-transition-name:caso-${p.slug}`}>{p.titulo}</h1>
-    <h2>{p.pregunta}</h2>
-    <p>{p.aporte}</p>
-    <h3>Método</h3><p>{p.metodo}</p>
-    <h3>Alcance</h3><p>{p.limites}</p>
-    {p.slug==='arquitectura-cv-ia' && <ProcesoIA/>}
-    {p.slug==='fisica-y-coheteria-experimental' && <section class="process"><h3>Congreso Nacional de Física</h3><p>Chihuahua, 2024 · Naturaleza de la Ley de Hubble de Primeros Principios.</p><p>Morelia, 2023 · Anomalía del Pioneer 6.</p></section>}
-    <div class="actions">{p.enlaces.map(l => {
-      const inPage = Boolean(p.destacado && l.href === '#percepcion');
-      return (
-        <a
-          class="btn primary"
-          href={inPage ? l.href : url(l.href)}
-          target={l.externo ? '_blank' : undefined}
-          rel={l.externo ? 'noopener noreferrer' : undefined}
-        >
-          {l.etiqueta} {inPage ? '↓' : '↗'}
-        </a>
-      );
-    })}</div>
+    <header class="case-hero">
+      <div class="case-fondo" aria-hidden="true">{p.fondo ?? 'PROYECTO'}</div>
+      <a href={url('#proyectos')} class="case-back">← Volver al recorrido</a>
+      <p class="case-badge"><span class="case-dot" aria-hidden="true"></span>{p.contexto}</p>
+      <h1 style={`view-transition-name:caso-${p.slug}`}>
+        <span class="titulo-mascara"><span class="titulo-linea">{p.titulo}</span></span>
+      </h1>
+      <p class="case-lead">{p.pregunta}</p>
+      {p.chips && p.chips.length > 0 && (
+        <ul class="case-chips" aria-label="Tecnologías y temas">
+          {p.chips.map((chip) => <li>{chip}</li>)}
+        </ul>
+      )}
+      <div class="actions">
+        {p.enlaces.map((l) => {
+          const inPage = Boolean(p.destacado && l.href === '#percepcion');
+          return (
+            <a
+              class="btn primary"
+              href={inPage ? l.href : url(l.href)}
+              target={l.externo ? '_blank' : undefined}
+              rel={l.externo ? 'noopener noreferrer' : undefined}
+            >
+              {l.etiqueta} {inPage ? '↓' : '↗'}
+            </a>
+          );
+        })}
+        <a class="btn" href={url('#inicio')}>Ir a portada</a>
+      </div>
+    </header>
+
+    {p.hitos && p.hitos.length > 0 && (
+      <section class="case-hitos" aria-label="Datos clave del proyecto">
+        {p.hitos.map((hito) => (
+          <div class="hud-card hud-compact">
+            <span class="hud-cat">{hito.etiqueta}</span>
+            <p class="hud-value">{hito.valor}</p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <section class="case-grid" aria-label="Resumen técnico del proyecto">
+      <div class="hud-card">
+        <p class="hud-kicker"><span class="hud-num">01</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">Aporte</span></p>
+        <h2>Qué construí</h2>
+        <p>{p.aporte}</p>
+      </div>
+      <div class="hud-card">
+        <p class="hud-kicker"><span class="hud-num">02</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">Método</span></p>
+        <h2>Cómo funciona</h2>
+        <p>{p.metodo}</p>
+      </div>
+      <div class="hud-card">
+        <p class="hud-kicker"><span class="hud-num">03</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">Alcance</span></p>
+        <h2>Límites y estado</h2>
+        <p>{p.limites}</p>
+      </div>
+    </section>
+
+    {p.slug === 'arquitectura-cv-ia' && <ProcesoIA/>}
+
+    {p.slug === 'fisica-y-coheteria-experimental' && (
+      <section class="case-process" aria-labelledby="cnf-titulo">
+        <div class="hud-card">
+          <p class="hud-kicker"><span class="hud-num">04</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">Ponencias</span></p>
+          <h2 id="cnf-titulo">Congreso Nacional de Física</h2>
+          <ul class="case-ponencias">
+            <li><strong>Chihuahua, 2024</strong> · Naturaleza de la Ley de Hubble de Primeros Principios.</li>
+            <li><strong>Morelia, 2023</strong> · Anomalía del Pioneer 6 (explicación por fricción gravitacional).</li>
+          </ul>
+        </div>
+      </section>
+    )}
   </article>
+
   {p.destacado && <VisorPercepcion detalle/>}
-  <div class="wrap next"><a class="link" href={url('proyectos/'+next.slug)}>Siguiente proyecto · {next.titulo} →</a></div>
+
+  <div class="wrap next">
+    <a class="hud-card case-next" href={url('proyectos/' + next.slug)}>
+      <span>
+        <span class="hud-kicker"><span class="hud-num">SIGUIENTE</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">{next.contexto}</span></span>
+        <strong class="case-next-title">{next.titulo}</strong>
+      </span>
+      <span class="case-next-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
 </Base>

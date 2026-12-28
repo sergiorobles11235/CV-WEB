@@ -3,15 +3,13 @@ import { perfil } from '../data/perfil';
 import { url } from '../lib/urls';
 import AtmosferaToggle from './AtmosferaToggle.astro';
 import Icono from './Icono.astro';
+import LogoAleph from './LogoAleph.astro';
 const links = [['inicio','Inicio'],['laboratorio','CAD y Física'],['dron','Drones'],['nube','Nube 3D'],['proyectos','Proyectos']];
 ---
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href={url('#inicio')} aria-label="Sergio Robles, inicio">
-      <svg viewBox="0 0 42 42" width="39" height="39" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
-        {[-35,35,90].map(a => <ellipse cx="21" cy="21" rx="20" ry="8.5" transform={`rotate(${a} 21 21)`}/>)}
-        <circle cx="21" cy="21" r="2.2" fill="currentColor"/>
-      </svg>
+      <LogoAleph size={34}/>
       Sergio Robles
     </a>
     <nav aria-label="Principal" id="menu">

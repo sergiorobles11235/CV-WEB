@@ -48,6 +48,9 @@ export interface Proyecto {
   escena?: Escena;
   resultados?: Medicion[];
   destacado?: boolean;
+  fondo?: string;
+  chips?: string[];
+  hitos?: { etiqueta: string; valor: string }[];
 }
 
 export interface ProcesoPaso {

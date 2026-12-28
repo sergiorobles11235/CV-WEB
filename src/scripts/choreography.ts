@@ -98,6 +98,33 @@ export function initChoreography() {
         card.style.transform = '';
       });
     }
+    // Foco radial direccional en tarjetas HUD y tracción magnética en botones/siguiente proyecto
+    for (const card of document.querySelectorAll<HTMLElement>('.hud-card')) {
+      card.addEventListener('pointermove', (e) => {
+        if (reduced.matches) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+      });
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('.case .btn, .case-next')) {
+      el.addEventListener('pointermove', (e) => {
+        if (reduced.matches) return;
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        el.style.setProperty('--mag-x', `${((nx - 0.5) * 6).toFixed(1)}px`);
+        el.style.setProperty('--mag-y', `${((ny - 0.5) * 6).toFixed(1)}px`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      });
+    }
   }
 
   const print = document.querySelector<HTMLButtonElement>('[data-print]');

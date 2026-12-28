@@ -7,6 +7,7 @@ export function initAtmosferaToggle() {
     const title = day ? 'Activar modo oscuro' : 'Activar modo claro';
     button!.title = title;
     button!.setAttribute('aria-label', title);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', day ? '#F5FBFA' : '#070b0b');
   }
   sync();
   button.hidden = false;

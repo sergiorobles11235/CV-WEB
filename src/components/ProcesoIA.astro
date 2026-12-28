@@ -1,7 +1,16 @@
 ---
-import {procesoPasos} from '../data/proceso';
+import { procesoPasos } from '../data/proceso';
 ---
-<section id="proceso-ia" class="process">
-  <h2>Decisiones de diseño</h2>
-  {procesoPasos.map(p=><div><h3>{p.titulo}</h3><p>{p.decision} {p.evidencia}</p></div>)}
+<section id="proceso-ia" class="case-process" aria-labelledby="proceso-titulo">
+  <p class="hud-kicker"><span class="hud-num">04</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">Arquitectura</span></p>
+  <h2 id="proceso-titulo" class="case-subtitle">Decisiones de diseño</h2>
+  <div class="case-grid">
+    {procesoPasos.map((p, k) => (
+      <div class="hud-card">
+        <p class="hud-kicker"><span class="hud-num">{String(k + 1).padStart(2, '0')}</span><span class="hud-sep" aria-hidden="true">·</span><span class="hud-cat">{p.fase}</span></p>
+        <h3>{p.titulo}</h3>
+        <p>{p.decision} {p.evidencia}</p>
+      </div>
+    ))}
+  </div>
 </section>

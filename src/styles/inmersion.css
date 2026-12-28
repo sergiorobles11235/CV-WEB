@@ -52,6 +52,27 @@ button, summary, a { color: inherit; font: inherit; cursor: pointer; text-decora
   pointer-events: none;
 }
 .herramientas > * { pointer-events: auto; }
+.herramientas-izq {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.herramientas .marca {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: 0 .95rem 0 .65rem;
+  border-radius: 100px;
+  border: 1px solid var(--borde);
+  background: var(--papel);
+  font-family: Unbounded, sans-serif;
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.herramientas .marca svg { flex: none; }
 .herramientas summary, .herramientas button, nav a {
   display: inline-flex;
   justify-content: center;
@@ -101,7 +122,7 @@ nav {
   width: max-content;
 }
 nav a { padding-inline: clamp(.72rem, 1.6vw, 1.45rem); white-space: nowrap; }
-nav a:hover, .herramientas button:hover, .herramientas summary:hover { background: var(--tinta); color: white; }
+nav a:hover, .herramientas .marca:hover, .herramientas button:hover, .herramientas summary:hover { background: var(--tinta); color: white; }
 nav a[aria-current] { background: var(--rosa); color: white; }
 .encabezado { text-align: center; text-wrap: balance; }
 h1, h2 {
@@ -797,6 +818,7 @@ html.inmersivo[data-tema="oscuro"] .nota.expandida .nota-toggle {
 html.inmersivo[data-tema="oscuro"] #enlaces path { stroke: #ff3d94; }
 html.inmersivo[data-tema="oscuro"] #enlaces circle { fill: #ff3d94; }
 html.inmersivo[data-tema="oscuro"] nav,
+html.inmersivo[data-tema="oscuro"] .herramientas .marca,
 html.inmersivo[data-tema="oscuro"] .herramientas summary,
 html.inmersivo[data-tema="oscuro"] .herramientas button,
 html.inmersivo[data-tema="oscuro"] details[open] > div {
@@ -808,6 +830,7 @@ html.inmersivo[data-tema="oscuro"] .herramientas summary svg { color: #5ef2e6; }
 html.inmersivo[data-tema="oscuro"] details a + a { border-top-color: rgba(255, 255, 255, .12); }
 html.inmersivo[data-tema="oscuro"] details a:hover { color: #ff8ac0; }
 html.inmersivo[data-tema="oscuro"] nav a:hover,
+html.inmersivo[data-tema="oscuro"] .herramientas .marca:hover,
 html.inmersivo[data-tema="oscuro"] .herramientas button:hover,
 html.inmersivo[data-tema="oscuro"] .herramientas summary:hover {
   background: #f2faf9;
@@ -908,6 +931,8 @@ html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
 }
 @media (max-width: 680px) {
   :root { --menu: 100px; }
+  .herramientas .marca span { display: none; }
+  .herramientas .marca { padding: 0; width: 44px; justify-content: center; }
   html:not(.inmersivo) :is(h1,h2) { font-size: min(8.4vw, 2.4rem); }
   nav { flex-wrap: wrap; justify-content: center; width: min(96%, 26rem); border-radius: 26px; }
   nav a { flex: 1 0 24%; font-size: clamp(.78rem, 3.7vw, .91rem); padding: 0 .16rem; }

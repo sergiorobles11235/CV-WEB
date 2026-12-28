@@ -4,8 +4,15 @@ import { url } from '../lib/urls';
 ---
 <Base title="Página no encontrada — Sergio Robles" description="Esta página no existe." noindex>
   <section class="case wrap">
-    <p class="eyebrow">Error 404</p>
-    <h1>Página no encontrada</h1>
-    <div class="actions"><a class="btn primary" href={url('')}>Ir al inicio</a><a class="btn" href={url('#proyectos')}>Ver proyectos</a></div>
+    <header class="case-hero">
+      <div class="case-fondo" aria-hidden="true">404</div>
+      <p class="case-badge"><span class="case-dot" aria-hidden="true"></span>Error 404</p>
+      <h1><span class="titulo-mascara"><span class="titulo-linea">Página no encontrada</span></span></h1>
+      <p class="case-lead">La ruta que buscas no existe o fue movida.</p>
+      <div class="actions">
+        <a class="btn primary" href={url('')}>Ir al inicio</a>
+        <a class="btn" href={url('#proyectos')}>Ver proyectos</a>
+      </div>
+    </header>
   </section>
 </Base>

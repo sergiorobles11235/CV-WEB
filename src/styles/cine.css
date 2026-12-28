@@ -166,12 +166,12 @@
   background: var(--edge);
 }
 .film-timeline span:after {
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--rosa-glow));
   transform-origin: left;
   transform: scaleX(var(--fill, 0));
 }
 .film-timeline span.active {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 @media (max-width: 1120px) {
   .running .film-timeline {
