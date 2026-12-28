@@ -6,6 +6,7 @@ const expectedSlugs = [
   'arquitectura-cv-ia',
   'percepcion-robotica-cimat',
   'fisica-y-coheteria-experimental',
+  'plantilla-marca-personal',
 ];
 
 const errors = [];
@@ -85,6 +86,9 @@ if (indexHtml) validateHtml('index.html', indexHtml);
 const notFoundHtml = checkExists('404.html');
 if (notFoundHtml) validateHtml('404.html', notFoundHtml);
 
+const demoHtml = checkExists(path.join('demos', 'marca-personal', 'index.html'));
+if (demoHtml) validateHtml(path.join('demos', 'marca-personal', 'index.html'), demoHtml);
+
 checkExists('favicon.svg');
 
 for (const slug of expectedSlugs) {
@@ -102,5 +106,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Validación OK: ${2 + expectedSlugs.length} páginas HTML y ${verified} referencias locales verificadas bajo /CV-WEB/.`,
+  `Validación OK: ${3 + expectedSlugs.length} páginas HTML y ${verified} referencias locales verificadas bajo /CV-WEB/.`,
 );

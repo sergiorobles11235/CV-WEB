@@ -64,4 +64,25 @@ export const proyectos: Proyecto[] = [
     ],
     enlaces: [{ etiqueta: 'Ver mis habilidades en física', href: '#laboratorio' }],
   },
+  {
+    slug: 'plantilla-marca-personal',
+    titulo: 'Sitio web base para marca personal',
+    contexto: 'Diseño web · Plantilla económica',
+    pregunta:
+      '¿Cómo tener una página profesional, rápida y lista para compartir sin pagar un desarrollo complejo desde cero?',
+    aporte:
+      'Adapté la arquitectura de la primera versión de mi portafolio en un boceto genérico de marca personal pensado para profesionistas, consultores y perfiles independientes que buscan presencia web clara a bajo costo.',
+    metodo:
+      'Sitio estático en Astro con seis secciones modulares (portada, sobre mí, servicios, proyectos, trayectoria y contacto), modo claro y oscuro, fondo interactivo opcional de partículas y diseño adaptable a celular. Se publica gratis en GitHub Pages o Netlify sin servidor ni mensualidades.',
+    limites:
+      'El boceto usa un perfil ficticio (“Alex Vega”) para mostrar la estructura, el ritmo de lectura y las secciones incluidas; al personalizarlo se sustituyen textos, colores, logotipo, enlaces y fotografía.',
+    fondo: 'PLANTILLA',
+    chips: ['Astro', 'Diseño responsivo', 'Modo claro / oscuro', 'SEO básico', 'Hosting gratuito', 'Bajo costo'],
+    hitos: [
+      { etiqueta: 'Formato', valor: 'Marca personal modular (6 secciones)' },
+      { etiqueta: 'Infraestructura', valor: 'Estático · sin servidor ni mensualidades' },
+      { etiqueta: 'Personalización', valor: 'Textos, paleta, logo y foto editables' },
+    ],
+    enlaces: [{ etiqueta: 'Abrir boceto en vivo', href: 'demos/marca-personal/' }],
+  },
 ];

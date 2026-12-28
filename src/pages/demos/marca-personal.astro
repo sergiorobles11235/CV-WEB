@@ -1,0 +1,640 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/unbounded';
+import '../../styles/tokens.css';
+import '../../styles/global.css';
+import '../../styles/transitions.css';
+import AtmosferaToggle from '../../components/AtmosferaToggle.astro';
+import Icono from '../../components/Icono.astro';
+import { url } from '../../lib/urls';
+
+const servicios = [
+  {
+    num: '01',
+    categoria: 'Consultoría',
+    titulo: 'Diagnóstico y estrategia',
+    texto:
+      'Revisamos tus objetivos, tu audiencia y tus herramientas actuales para definir una ruta clara antes de invertir en desarrollo.',
+    chips: ['Auditoría', 'Planeación', 'Prioridades'],
+  },
+  {
+    num: '02',
+    categoria: 'Implementación',
+    titulo: 'Construcción de soluciones',
+    texto:
+      'Desarrollo de entregables funcionales y bien documentados: sitios web base, automatizaciones ligeras o tableros de seguimiento.',
+    chips: ['Web estática', 'Automatización', 'Documentación'],
+  },
+  {
+    num: '03',
+    categoria: 'Acompañamiento',
+    titulo: 'Capacitación y soporte',
+    texto:
+      'Te entrego el proyecto listo para operar con guía de edición, sesiones breves de traspaso y soporte puntual cuando lo necesites.',
+    chips: ['Guía editable', 'Capacitación', 'Soporte'],
+  },
+];
+
+const proyectosDemo = [
+  {
+    num: '01',
+    categoria: 'Presencia digital',
+    titulo: 'Rediseño de identidad y presencia digital',
+    texto:
+      'Sitio informativo en una sola página para ordenar servicios, presentar casos de éxito y facilitar el contacto desde celular.',
+    chips: ['Identidad', 'Responsivo', 'SEO básico'],
+  },
+  {
+    num: '02',
+    categoria: 'Operación',
+    titulo: 'Automatización de reportes operativos',
+    texto:
+      'Flujo reproducible para consolidar hojas de cálculo semanales y generar resúmenes visuales listos para compartir con dirección.',
+    chips: ['Plantillas', 'Flujo semanal', 'Ahorro de tiempo'],
+  },
+  {
+    num: '03',
+    categoria: 'Formación',
+    titulo: 'Taller y documentación técnica',
+    texto:
+      'Material práctico y guía paso a paso para estandarizar procesos internos y acelerar la incorporación de nuevos integrantes.',
+    chips: ['Taller práctico', 'Manuales', 'Estándares'],
+  },
+];
+
+const trayectoria = [
+  {
+    periodo: '2024 — Actual',
+    rol: 'Consultor independiente',
+    org: 'Proyectos de marca personal y operación digital',
+    resumen:
+      'Acompañamiento a profesionistas y equipos pequeños en diseño de presencia web, orden documental y optimización de flujos.',
+  },
+  {
+    periodo: '2022 — 2024',
+    rol: 'Especialista de proyectos',
+    org: 'Estudio Creativo Norte · Modalidad híbrida',
+    resumen:
+      'Coordinación de entregables, comunicación con clientes y desarrollo de plantillas reutilizables para lanzamientos rápidos.',
+  },
+  {
+    periodo: '2019 — 2022',
+    rol: 'Licenciatura / Formación profesional',
+    org: 'Universidad Pública · Ciudad, País',
+    resumen:
+      'Base analítica, redacción técnica y participación en proyectos colaborativos y talleres de divulgación.',
+  },
+];
+---
+<!doctype html>
+<html lang="es" data-atmosfera="night">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#070b0b"/>
+    <title>Alex Vega — Boceto de marca personal (Plantilla base)</title>
+    <meta
+      name="description"
+      content="Boceto editable de sitio web económico para marca personal: portada, perfil, servicios, proyectos, trayectoria y contacto."
+    />
+    <meta name="robots" content="noindex"/>
+    <link rel="icon" href={url('favicon.svg')}/>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('cv-atmosfera') === 'day') {
+          document.documentElement.dataset.atmosfera = 'day';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F5FBFA');
+        }
+      } catch {}
+    </script>
+  </head>
+  <body class="demo-page">
+    <canvas class="demo-canvas" data-demo-canvas aria-hidden="true"></canvas>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <div class="demo-bar" role="region" aria-label="Aviso de plantilla editable">
+      <div class="wrap demo-bar-inner">
+        <span class="demo-bar-label">
+          <span class="demo-bar-dot" aria-hidden="true"></span>
+          <span class="demo-bar-full">Boceto editable · Plantilla económica de marca personal</span>
+          <span class="demo-bar-short">Boceto · Marca personal</span>
+        </span>
+        <a class="demo-bar-back" href={url('proyectos/plantilla-marca-personal')}>← Volver al proyecto</a>
+      </div>
+    </div>
+
+    <header class="top demo-top">
+      <div class="wrap bar">
+        <a class="brand" href="#inicio" aria-label="Alex Vega, inicio">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 25L18 11L25 25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="21" r="2.2" fill="currentColor"/>
+          </svg>
+          Alex Vega
+        </a>
+        <nav aria-label="Principal" id="menu">
+          <a href="#sobre-mi" data-nav="sobre-mi">Sobre mí</a>
+          <a href="#servicios" data-nav="servicios">Servicios</a>
+          <a href="#proyectos" data-nav="proyectos">Proyectos</a>
+          <a href="#trayectoria" data-nav="trayectoria">Trayectoria</a>
+          <a class="compact" href="#contacto">Contacto</a>
+        </nav>
+        <div class="bar-tools">
+          <AtmosferaToggle/>
+          <button
+            type="button"
+            class="icon-btn demo-toggle"
+            data-demo-toggle
+            aria-label="Pausar animación de fondo"
+            aria-pressed="false"
+          >
+            <Icono name="pause" size={16}/>
+            <Icono name="play" size={16}/>
+          </button>
+          <a class="contact-link" href="#contacto">Contacto <Icono name="external" size={16}/></a>
+          <button
+            type="button"
+            class="icon-btn compact"
+            data-menu
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+            hidden
+          >
+            <Icono name="menu"/>
+            <Icono name="close"/>
+          </button>
+        </div>
+      </div>
+      <span class="scroll-meter" data-scroll-meter aria-hidden="true"></span>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="wrap demo-hero" aria-labelledby="demo-titulo">
+        <p class="eyebrow">Marca personal · Sitio base personalizable</p>
+        <h1 id="demo-titulo">Tu especialidad y valor profesional en una sola página.</h1>
+        <p class="demo-lead">
+          Espacio diseñado para presentarse con claridad, mostrar tus servicios o proyectos y recibir
+          mensajes directos sin complicaciones técnicas ni pagos mensuales de servidor.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">Ver proyectos <Icono name="down" size={16}/></a>
+          <a class="btn" href="#contacto">Contactar</a>
+        </div>
+        <ul class="demo-kpis" aria-label="Características incluidas">
+          <li>Carga rápida</li>
+          <li>Adaptable a móvil</li>
+          <li>Modo claro y oscuro</li>
+        </ul>
+      </section>
+
+      <section id="sobre-mi" class="wrap section split profile" aria-labelledby="sobre-titulo">
+        <figure class="portrait demo-portrait">
+          <div class="demo-portrait-frame" aria-hidden="true">
+            <svg viewBox="0 0 240 280" width="240" height="280" fill="none">
+              <defs>
+                <pattern id="grid-demo" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="240" height="280" fill="url(#grid-demo)"/>
+              <circle cx="120" cy="108" r="38" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+              <path
+                d="M52 246c8-46 34-70 68-70s60 24 68 70"
+                stroke="currentColor"
+                stroke-opacity=".45"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="demo-portrait-tag">Tu fotografía aquí</span>
+          </div>
+          <figcaption><Icono name="pin" size={16}/> Espacio para tu fotografía · Ciudad, País · Remoto</figcaption>
+        </figure>
+        <div class="copy" data-enter="profile">
+          <p class="eyebrow">Sobre mí</p>
+          <h2 id="sobre-titulo">Presentación clara y directa para tus clientes</h2>
+          <p>
+            Soy Alex Vega, profesionista independiente enfocado en convertir problemas complejos en
+            entregables claros, útiles y fáciles de mantener. Este párrafo se reemplaza en minutos
+            por tu perfil, especialidad y el tipo de colaboración que buscas.
+          </p>
+          <p>
+            Trabajo con metodología ordenada: definimos alcance desde el inicio, comparto avances
+            verificables y entrego documentación breve para que puedas administrar tu proyecto con
+            autonomía.
+          </p>
+          <a class="link" href="#servicios">Ver servicios <Icono name="down"/></a>
+        </div>
+      </section>
+
+      <section id="servicios" class="wrap section" aria-labelledby="servicios-titulo">
+        <div class="head" data-enter>
+          <p class="eyebrow">Qué ofrezco</p>
+          <h2 id="servicios-titulo">Servicios</h2>
+        </div>
+        <div class="demo-grid">
+          {servicios.map((item) => (
+            <article class="hud-card demo-card">
+              <p class="hud-kicker">
+                <span class="hud-num">{item.num}</span>
+                <span class="hud-sep" aria-hidden="true">·</span>
+                <span class="hud-cat">{item.categoria}</span>
+              </p>
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
+              <ul class="case-chips" aria-label={`Incluye ${item.titulo}`}>
+                {item.chips.map((chip) => <li>{chip}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="proyectos" class="wrap section" aria-labelledby="proyectos-titulo">
+        <div class="head" data-enter>
+          <p class="eyebrow">Portafolio de ejemplo</p>
+          <h2 id="proyectos-titulo">Proyectos destacados</h2>
+        </div>
+        <div class="demo-grid">
+          {proyectosDemo.map((item) => (
+            <article class="hud-card demo-card">
+              <p class="hud-kicker">
+                <span class="hud-num">{item.num}</span>
+                <span class="hud-sep" aria-hidden="true">·</span>
+                <span class="hud-cat">{item.categoria}</span>
+              </p>
+              <h3>{item.titulo}</h3>
+              <p>{item.texto}</p>
+              <ul class="case-chips" aria-label={`Etiquetas de ${item.titulo}`}>
+                {item.chips.map((chip) => <li>{chip}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="trayectoria" class="wrap section" aria-labelledby="trayectoria-titulo">
+        <div class="head" data-enter>
+          <p class="eyebrow">Experiencia y formación</p>
+          <h2 id="trayectoria-titulo">Trayectoria</h2>
+        </div>
+        <ol class="demo-timeline">
+          {trayectoria.map((item) => (
+            <li class="hud-card demo-step">
+              <span class="demo-period">{item.periodo}</span>
+              <div class="demo-step-body">
+                <h3>{item.rol}</h3>
+                <p class="demo-org">{item.org}</p>
+                <p>{item.resumen}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="contacto" class="section demo-contact" aria-labelledby="contacto-titulo">
+        <div class="wrap copy">
+          <p class="eyebrow">Contacto</p>
+          <h2 id="contacto-titulo">Hablemos de tu próximo proyecto.</h2>
+          <p>
+            Reemplaza este correo y estos botones por tu WhatsApp, LinkedIn, calendario o formulario
+            de contacto para empezar a recibir consultas.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:hola@tunombre.mx">
+              <Icono name="mail"/>Enviar correo
+            </a>
+            <a class="btn" href={url('proyectos/plantilla-marca-personal')}>
+              Solicitar una página como esta
+            </a>
+          </div>
+          <p class="email">hola@tunombre.mx</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>Alex Vega · Boceto de marca personal</span>
+      <span>Plantilla base diseñada por Sergio Robles</span>
+      <a href={url('proyectos/plantilla-marca-personal')}>Volver al portafolio ↑</a>
+    </footer>
+
+    <script>
+      import { initAtmosferaToggle } from '../../scripts/atmosfera';
+      import { initChoreography } from '../../scripts/choreography';
+
+      initAtmosferaToggle();
+      initChoreography();
+
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-demo-canvas]');
+      const toggle = document.querySelector<HTMLButtonElement>('[data-demo-toggle]');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (canvas && toggle) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          let w = 0;
+          let h = 0;
+          let raf = 0;
+          let paused = reduced.matches;
+          const pts = Array.from({ length: 48 }, (_, i) => ({
+            x: ((i * 73) % 100) / 100,
+            y: ((i * 41 + 17) % 100) / 100,
+            vx: (Math.sin(i * 1.7) * 0.00018),
+            vy: (Math.cos(i * 2.3) * 0.00016),
+            r: 1.2 + (i % 3) * 0.55,
+          }));
+          const syncBtn = () => {
+            toggle.classList.toggle('is-paused', paused);
+            toggle.setAttribute('aria-pressed', String(paused));
+            toggle.setAttribute('aria-label', paused ? 'Reanudar animación de fondo' : 'Pausar animación de fondo');
+          };
+          const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          const draw = () => {
+            const isDay = document.documentElement.dataset.atmosfera === 'day';
+            ctx.clearRect(0, 0, w, h);
+            const dot = isDay ? 'rgba(0, 143, 137, 0.24)' : 'rgba(40, 242, 232, 0.28)';
+            const line = isDay ? 'rgba(0, 143, 137, 0.10)' : 'rgba(40, 242, 232, 0.12)';
+            for (const p of pts) {
+              if (!paused) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > 1) p.vx *= -1;
+                if (p.y < 0 || p.y > 1) p.vy *= -1;
+              }
+            }
+            ctx.strokeStyle = line;
+            ctx.lineWidth = 1;
+            for (let i = 0; i < pts.length; i++) {
+              const ax = pts[i].x * w;
+              const ay = pts[i].y * h;
+              for (let j = i + 1; j < pts.length; j++) {
+                const bx = pts[j].x * w;
+                const by = pts[j].y * h;
+                if (Math.hypot(ax - bx, ay - by) < 150) {
+                  ctx.beginPath();
+                  ctx.moveTo(ax, ay);
+                  ctx.lineTo(bx, by);
+                  ctx.stroke();
+                }
+              }
+            }
+            ctx.fillStyle = dot;
+            for (const p of pts) {
+              ctx.beginPath();
+              ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            if (!paused && !document.hidden) raf = requestAnimationFrame(draw);
+          };
+          resize();
+          syncBtn();
+          draw();
+          toggle.addEventListener('click', () => {
+            paused = !paused;
+            syncBtn();
+            cancelAnimationFrame(raf);
+            draw();
+          });
+          window.addEventListener('resize', () => { resize(); if (paused) draw(); }, { passive: true });
+          document.addEventListener('visibilitychange', () => {
+            cancelAnimationFrame(raf);
+            if (!document.hidden && !paused) draw();
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html:has(.demo-page)) {
+    scroll-padding-top: calc(var(--header) + 46px);
+  }
+  .demo-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    visibility: visible;
+  }
+  .demo-page main,
+  .demo-page footer {
+    position: relative;
+    z-index: 1;
+  }
+  .demo-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 25;
+    min-height: 38px;
+    background: var(--rosa);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .demo-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 38px;
+    padding-block: 0.35rem;
+  }
+  .demo-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .demo-bar-short {
+    display: none;
+  }
+  .demo-bar-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #fff;
+    flex: none;
+  }
+  .demo-bar-back {
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .demo-top {
+    top: 38px;
+  }
+  .demo-toggle :global(svg) {
+    display: block;
+  }
+  .demo-toggle.is-paused :global(svg:first-of-type),
+  .demo-toggle:not(.is-paused) :global(svg:last-of-type) {
+    display: none;
+  }
+  .demo-hero {
+    min-height: min(86svh, 760px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: calc(var(--header) + 6.5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .demo-hero h1 {
+    font-size: clamp(2.15rem, 5.2vw, 4.65rem);
+    max-width: 17ch;
+    margin-top: 0.5rem;
+  }
+  .demo-lead {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.32rem);
+  }
+  .demo-hero .actions {
+    margin-top: 1.8rem;
+  }
+  .demo-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.8rem;
+  }
+  .demo-kpis li {
+    border: 1px solid var(--edge);
+    background: var(--panel);
+    color: var(--accent-text);
+    border-radius: 999px;
+    padding: 0.36rem 0.82rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .demo-portrait-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 6 / 7;
+    border-radius: 20px;
+    border: 1.5px dashed var(--edge);
+    background: var(--panel);
+    color: var(--accent-text);
+    overflow: hidden;
+  }
+  .demo-portrait-frame svg {
+    width: 100%;
+    height: 100%;
+  }
+  .demo-portrait-tag {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--panel-solid);
+    border: 1px solid var(--edge);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.45rem 1.5rem;
+  }
+  .demo-card h3 {
+    font-size: clamp(1.22rem, 1.7vw, 1.55rem);
+    line-height: 1.18;
+  }
+  .demo-card p {
+    font-size: 0.98rem;
+  }
+  .demo-card .case-chips {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .demo-timeline {
+    display: grid;
+    gap: 1rem;
+  }
+  .demo-step {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 1.2rem;
+    align-items: start;
+    padding: 1.35rem 1.5rem;
+  }
+  .demo-period {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    color: var(--accent-text);
+    font-weight: 500;
+    padding-top: 0.25rem;
+  }
+  .demo-step-body h3 {
+    font-size: clamp(1.18rem, 1.6vw, 1.45rem);
+  }
+  .demo-org {
+    margin-top: 0.25rem;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  .demo-step-body p:last-child {
+    margin-top: 0.45rem;
+    font-size: 0.98rem;
+  }
+  .demo-contact .copy {
+    max-width: 44rem;
+  }
+  .demo-contact .actions {
+    margin-top: 1.4rem;
+  }
+  .demo-contact .email {
+    margin-top: 1rem;
+    font-family: var(--mono);
+    color: var(--accent-text);
+    font-size: 0.96rem;
+  }
+  @media (max-width: 960px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+    .demo-step {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+  @media (max-width: 680px) {
+    .demo-bar-full {
+      display: none;
+    }
+    .demo-bar-short {
+      display: inline;
+    }
+    .demo-bar-inner {
+      font-size: 0.78rem;
+    }
+    .demo-hero {
+      padding-top: calc(var(--header) + 6rem);
+    }
+  }
+</style>
