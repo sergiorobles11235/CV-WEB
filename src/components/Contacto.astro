@@ -6,6 +6,7 @@ import Icono from './Icono.astro';
 interface Props { titulo: string; frase: string }
 const { titulo, frase } = Astro.props;
 const correo = perfil.correoAutorizado;
+const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198 299 230 252';
 ---
 <div class="vista cierre">
   <div class="firma">
@@ -20,6 +21,9 @@ const correo = perfil.correoAutorizado;
         <pattern id="puntos" width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="8" cy="8" r="1.25" fill="#008f89" opacity=".24"/>
         </pattern>
+        <mask id="revelar-vuelo" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="470">
+          <path data-ruta-vuelo d={ruta} pathLength="1" stroke="white" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 1"/>
+        </mask>
       </defs>
       <circle cx="257" cy="230" r="201" fill="url(#puntos)" />
       <g stroke="#008f89" stroke-opacity=".36">
@@ -28,17 +32,20 @@ const correo = perfil.correoAutorizado;
         <path d="M257 11v438M38 230h438" stroke-dasharray="9 6 1 6"/>
         <path d="M245 29h24M245 431h24M56 218v24M458 218v24" stroke-width="2"/>
       </g>
-      <path d="M14 363C155 462 321 376 227 344C161 321 116 416 217 283" stroke="#d6156c" stroke-dasharray="6 7" stroke-linecap="round" stroke-width="3"/>
-      <circle cx="14" cy="363" r="6" fill="#d6156c"/>
-      <circle cx="14" cy="363" r="12" stroke="#d6156c" opacity=".4"/>
-      <g stroke="#075653" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M83 194 444 78 183 238Z" fill="url(#ala)"/>
-        <path d="M183 238 444 78 206 302Z" fill="url(#pliegue)"/>
-        <path d="M206 302 231 253 296 280Z" fill="#073c3b"/>
-        <path d="M231 253 444 78 356 341Z" fill="url(#ala)"/>
+      <path d={ruta} stroke="#d6156c" stroke-opacity=".15" stroke-width="2"/>
+      <path d={ruta} mask="url(#revelar-vuelo)" stroke="#d6156c" stroke-dasharray="6 7" stroke-linecap="round" stroke-width="3"/>
+      <circle cx="32" cy="362" r="6" fill="#d6156c"/>
+      <circle cx="32" cy="362" r="12" stroke="#d6156c" opacity=".4"/>
+      <g data-avion>
+        <g stroke="#075653" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M83 194 444 78 183 238Z" fill="url(#ala)"/>
+          <path d="M183 238 444 78 206 302Z" fill="url(#pliegue)"/>
+          <path d="M206 302 231 253 296 280Z" fill="#073c3b"/>
+          <path d="M231 253 444 78 356 341Z" fill="url(#ala)"/>
+        </g>
+        <path d="M237 252 437 86 354 335" stroke="#edfffc" stroke-width="2"/>
+        <path d="M96 194 425 86" stroke="#edfffc" stroke-width="2"/>
       </g>
-      <path d="M237 252 437 86 354 335" stroke="#edfffc" stroke-width="2"/>
-      <path d="M96 194 425 86" stroke="#edfffc" stroke-width="2"/>
     </svg>
     <div class="datos">
       <div class="fin">

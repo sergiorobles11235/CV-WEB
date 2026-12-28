@@ -323,8 +323,8 @@ html:not(.inmersivo) .habilidad {
 .inmersivo .herramientas { position: fixed; }
 .inmersivo .parada { height: 235svh; }
 .inmersivo #convergencia { height: 360svh; }
-.inmersivo #contacto { height: 100dvh; }
-.inmersivo.final :is(#escenario, #enlaces, [data-pausa]) { visibility: hidden; }
+.inmersivo #contacto { height: 190dvh; }
+.inmersivo.final :is(#escenario, #enlaces) { visibility: hidden; }
 .inmersivo #cortina {
   position: fixed;
   inset: 0;

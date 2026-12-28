@@ -10,6 +10,14 @@ export function iniciar() {
   const bar = document.querySelector<HTMLElement>('.avance')!;
   const menu = document.querySelector<HTMLDetailsElement>('#proyectos')!;
   const pause = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
+  const flightPath = document.querySelector<SVGPathElement>('[data-ruta-vuelo]')!;
+  const plane = document.querySelector<SVGGElement>('[data-avion]')!;
+  const flightLength = flightPath.getTotalLength();
+  const flightEnd = flightPath.getPointAtLength(flightLength);
+  const flightApproach = flightPath.getPointAtLength(flightLength - 1);
+  const endAngle = Math.atan2(flightEnd.y - flightApproach.y, flightEnd.x - flightApproach.x);
+  let flightProgress = -1;
+  const closingTransition = 0.90;
   const stops = [...document.querySelectorAll<HTMLElement>('.parada')].map(section => ({
     section,
     dark: section.dataset.tema === 'oscuro',
@@ -137,13 +145,27 @@ export function iniciar() {
     invalidate();
   }
 
+  function renderFlight(progress: number) {
+    if (progress === flightProgress) return;
+    flightProgress = progress;
+    const distance = progress * flightLength;
+    const point = flightPath.getPointAtLength(distance);
+    const before = flightPath.getPointAtLength(Math.max(0, distance - 1));
+    const after = flightPath.getPointAtLength(Math.min(flightLength, distance + 1));
+    const angle = (Math.atan2(after.y - before.y, after.x - before.x) - endAngle) * 180 / Math.PI;
+    const scale = 0.24 + 0.76 * progress;
+    plane.setAttribute('transform', progress === 1 ? '' :
+      `translate(${point.x} ${point.y}) rotate(${angle}) scale(${scale}) translate(${-flightEnd.x} ${-flightEnd.y})`);
+    flightPath.setAttribute('stroke-dashoffset', String(1 - progress));
+  }
+
   function compose() {
     const y = scrollY;
     const index = Math.max(0, stops.findLastIndex((_, i) => starts[i] <= y + 0.5));
     const local = limitar((y - starts[index]) / (starts[index + 1] - starts[index]));
     const final = index === stops.length - 1;
     const closing = index === stops.length - 2;
-    const transition = closing ? 0.90 : 0.68;
+    const transition = closing ? closingTransition : 0.68;
     const mix = final ? 0 : tramo(transition, 1, local);
     journey = index + mix;
     const current = mix > 0.5 ? index + 1 : index;
@@ -159,11 +181,15 @@ export function iniciar() {
       root.classList.toggle('final', active === stops.length - 1);
       themeMeta?.setAttribute('content', stops[active].dark ? '#070b0b' : '#F5FBFA');
     }
-    // El contacto es una vista de lectura. No necesita el lienzo ni los conectores.
+    bar.style.transform = 'scaleX(' + limitar(y / starts.at(-1)!) + ')';
+    // El SVG se actualiza con el scroll sin reactivar WebGL.
     if (active === stops.length - 1) {
       root.dataset.tema = root.dataset.base = 'claro';
       curtain.style.opacity = '0';
-      bar.style.transform = 'scaleX(1)';
+      const contactTop = starts.at(-2)!;
+      const previousTop = starts.at(-3)!;
+      const takeoff = previousTop + (contactTop - previousTop) * ((1 + closingTransition) / 2);
+      renderFlight(paused ? 1 : tramo(takeoff, starts.at(-1)!, y));
       return;
     }
     canvas.style.opacity = closing ? String(1 - tramo(0, 0.5, mix)) : '1';
@@ -186,7 +212,6 @@ export function iniciar() {
       curtain.style.opacity = '0';
       curtain.style.transform = 'translate3d(0,100%,0)';
     }
-    bar.style.transform = 'scaleX(' + limitar(y / starts.at(-1)!) + ')';
     const stop = stops[active];
     const progress = Math.min(local / transition, 1);
     tilt = (progress - 0.45) * (1 - mix) - 0.45 * mix;
@@ -248,7 +273,8 @@ export function iniciar() {
       note.classList.toggle('secundaria', show && !single && !featured);
       const btn = note.querySelector('.nota-cabeza');
       if (btn instanceof HTMLButtonElement) {
-        btn.setAttribute('aria-expanded', String(mobile ? true : expanded));
+        const expandedState = String(mobile || expanded);
+        if (btn.getAttribute('aria-expanded') !== expandedState) btn.setAttribute('aria-expanded', expandedState);
       }
       const offset = mobile ? 0 : (drift - 0.42) * (isConvergence ? -30 : (parallaxScales[k] ?? -52)) * parallaxFactor;
       note.style.setProperty('--paralaje', offset.toFixed(1) + 'px');
@@ -334,6 +360,9 @@ export function iniciar() {
     }
     lastScroll = scrollY;
 
+    // Leer todos los anclajes antes de escribir estilos y atributos SVG.
+    const noteRects = links.map(link => link?.note.getBoundingClientRect());
+
     // Dos bloques idénticos por fila. Al recorrer la mitad, el segundo ocupa el lugar del primero.
     const ribbons = stops[active].ribbons;
     const travel = time / 105 + phase * 0.28 + active * 0.11;
@@ -345,11 +374,11 @@ export function iniciar() {
       ribbon.style.transform = 'translate3d(' + (-50 * (offset - Math.floor(offset))) + '%,0,0)';
     });
     try {
-      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse, darkMix);
+      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse, darkMix, paused);
       const isConvergence = stops[active].section.id === 'convergencia';
       links.forEach((link, k) => {
-        if (!link) return;
-        const rect = link.note.getBoundingClientRect();
+        const rect = noteRects[k];
+        if (!link || !rect) return;
         const mobile = narrow.matches;
         const ax = mobile ? rect.left + rect.width / 2 : (link.right ? rect.left : rect.right);
         const ay = mobile ? rect.top : rect.top + rect.height / 2;
@@ -405,6 +434,7 @@ export function iniciar() {
     stop();
     if (!enabled()) {
       root.classList.remove('inmersivo', 'lista', 'final');
+      renderFlight(1);
       delete root.dataset.tema;
       delete root.dataset.base;
       curtain.style.opacity = '0';
@@ -428,7 +458,7 @@ export function iniciar() {
       try {
         const { montar } = await import('./escenario');
         if (!enabled()) return;
-        engine = await montar(canvas, model);
+        engine = await montar(canvas, model, invalidate);
         if (!enabled()) return;
       } catch (error) {
         fallback(error);
@@ -450,7 +480,7 @@ export function iniciar() {
     pause.querySelector('span')!.textContent = paused ? 'Reanudar' : 'Pausar';
     root.classList.toggle('pausa', paused);
     last = 0;
-    schedule();
+    invalidate();
   });
   function point(event: PointerEvent) {
     if (paused || !event.isPrimary || active === stops.length - 1) return;

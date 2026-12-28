@@ -604,7 +604,7 @@ void main() {
   gl_FragColor = vec4(colorDot.rgb, colorDot.a * (1. - smoothstep(.26, .5, r)));
 }`;
 
-export async function montar(canvas: HTMLCanvasElement, model: SVGElement) {
+export async function montar(canvas: HTMLCanvasElement, model: SVGElement, onModelReady: () => void) {
   const pixelRatio = (w: number, h: number) =>
     Math.min(devicePixelRatio, 1.5, Math.sqrt(3_000_000 / Math.max(1, w * h)));
   const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -741,7 +741,8 @@ export async function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     renderer.setDrawingBufferSize(w, h, ratio);
   }
 
-  function paint(time: number, journey: number, tilt: number, span: number, center: number, convergeVal: number, phase: number, impulse: number, darkMix = 0) {
+  let warming = false;
+  function paint(time: number, journey: number, tilt: number, span: number, center: number, convergeVal: number, phase: number, impulse: number, darkMix: number, paused: boolean) {
     const { x: w, y: h } = screen;
     cloud.material = journey === 0 ? intro : material;
     uniforms.progress.value = journey;
@@ -782,7 +783,7 @@ export async function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     camera.position.set(0, 0, (1190 - 120 * tilt - 300 * zoom - 95 * Math.abs(impulse)) * fit);
 
     const solidity = chapter === 1 || chapter === 2
-      ? 1 - tramo(.01, .23, Math.abs(chapter - journey)) : 0;
+      ? models.blend(chapter, paused) * (1 - tramo(.01, .23, Math.abs(chapter - journey))) : 0;
     uniforms.solidity.value = solidity;
     models.root.quaternion.copy(cloud.quaternion);
     models.show(chapter, chapter === 1 ? rocketStart : droneStart, shifts, time, solidity);
@@ -814,6 +815,10 @@ export async function montar(canvas: HTMLCanvasElement, model: SVGElement) {
       prepared = true;
       cloud.material = material;
       renderer.compile(cloud, camera, scene);
+    }
+    if (!warming) {
+      warming = true;
+      models.warmup(mesh => renderer.compile(mesh, camera, scene), onModelReady);
     }
   }
 

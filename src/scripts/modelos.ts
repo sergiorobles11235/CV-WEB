@@ -129,7 +129,7 @@ const studio = () => new ShaderMaterial({
     }`,
 });
 
-function rocketParts() {
+function* rocketParts() {
   const parts = Array.from({length: 9}, () => new Part());
   const [nose, payload, middle, aft] = parts;
   const motor = parts[8];
@@ -155,6 +155,7 @@ function rocketParts() {
   nose.drum(120, 2.8, r+.05, teal);
   nose.drum(109, 6, 20, machined);
   nose.drum(106, 1.2, 18, rubber);
+  yield;
 
   // Módulos con encastres concéntricos, bandas de orientación y registro lateral.
   for (const [part,lo,hi] of [[payload,35,112],[middle,-68,35],[aft,-168,-68]] as const) {
@@ -169,8 +170,10 @@ function rocketParts() {
     for (const angle of [0,Math.PI]) {
       part.box([0,(lo+hi)/2,Math.cos(angle)*r],[3.2,hi-lo-6,1.7],enamel,.65);
     }
+    yield;
   }
   payload.drum(103, 13, r+.25, graphite);
+  yield;
   payload.drum(95, 2, r+.25, teal);
   for (let i = 0; i < 8; i++) {
     const a = Math.PI * i / 4;
@@ -185,6 +188,7 @@ function rocketParts() {
       payload.box([25*s,54 + 2.6*j,25*c],[7,1,.5],graphite,0,angle);
   }
   middle.drum(18, 18, r+.16, teal);
+  yield;
   middle.drum(5, 2.8, r+.18, graphite);
   middle.drum(-51, 1, r+.15, machined);
   for (const a of [0,Math.PI/2,Math.PI,3*Math.PI/2]) {
@@ -193,6 +197,7 @@ function rocketParts() {
     middle.box([25*s,-5,25*c],[4,4,.9],amber,0,a);
   }
   aft.drum(-79,12,r+.1,graphite);
+  yield;
   aft.drum(-88,2,r+.1,teal);
   aft.drum(-158,12,r+.1,machined);
   // Cuatro superficies barridas con refuerzo de raíz y bandas en las puntas.
@@ -207,6 +212,7 @@ function rocketParts() {
       fin.plate([[25,y],[27,y],[27,y+2],[25,y+2]],5.8,alloy,a);
   }
   motor.drum(-176,16,19,machined,21);
+  yield;
   motor.drum(-181,9,17,graphite);
   motor.turn([[18,-214],[18,-212],[14,-204],[10,-194],[9,-189],[13,-184]],machined);
   motor.drum(-213,2.4,18.5,alloy);
@@ -219,7 +225,7 @@ function rocketParts() {
   return parts;
 }
 
-function droneParts(centers: [number,number][]) {
+function* droneParts(centers: [number,number][]) {
   const parts = Array.from({length: 10}, () => new Part());
   const [body, gimbal] = parts;
   // Bastidor, carenado de magnesio, tapas de batería y placa de sensores.
@@ -257,6 +263,7 @@ function droneParts(centers: [number,number][]) {
     body.drum(37,16,2,machined,2,side*31,46);
     body.drum(45,6,9,ceramic,8,side*31,46);
     body.drum(42,1.2,9,rubber,9,side*31,46);
+    yield;
   }
   // Suspensión de tres ejes y objetivo con montura, aros y reflejos ópticos.
   gimbal.box([0,-7,43],[48,6,37],carbon,2);
@@ -275,8 +282,9 @@ function droneParts(centers: [number,number][]) {
   ] as const) gimbal.rod([0,-43,z],[0,-43,z+l],r,coat);
   gimbal.add(new SphereGeometry(9,24,14).scale(1,1,.42),glass,[0,-43,85]);
   gimbal.add(new SphereGeometry(1.7,10,8),led,[-3,-40,88]);
+  yield;
 
-  centers.forEach(([x,z],i) => {
+  for (const [i,[x,z]] of centers.entries()) {
     const arm = parts[i+2], rotor = parts[i+6];
     const at = (t:number):Punto3D => [x*t, 13 + t*14, z*t];
     arm.rod(at(.22),at(1),6.6,carbon);
@@ -323,7 +331,8 @@ function droneParts(centers: [number,number][]) {
       section(.9,.95,enamel);
       section(.95,1,graphite);
     }
-  });
+    yield;
+  }
   return parts;
 }
 
@@ -332,17 +341,64 @@ export function modelos(centers: [number,number][], tilt: number, pitch: number)
   const root = new Group();
   const material = studio();
   const assemblies = new Map<number, Mesh[]>();
+  const readyAt = new Map<number, number>();
+  let disposed = false;
+
+  function* prepare(compile: (mesh: Mesh) => void, onReady: () => void) {
+    for (const section of [1, 2]) {
+      const parts = section === 1 ? yield* rocketParts() : yield* droneParts(centers);
+      const meshes: Mesh[] = [];
+      for (const part of parts) {
+        const geometry = part.geometry();
+        geometry.computeBoundingSphere();
+        const mesh = new Mesh(geometry, material);
+        mesh.visible = false;
+        root.add(mesh);
+        meshes.push(mesh);
+        if (section === 1 && meshes.length === 1) compile(mesh);
+        yield;
+      }
+      assemblies.set(section, meshes);
+      readyAt.set(section, performance.now());
+      onReady();
+    }
+  }
+
+  function warmup(compile: (mesh: Mesh) => void, onReady: () => void) {
+    const work = prepare(compile, onReady);
+    const queue = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 120 });
+      } else {
+        window.setTimeout(run, 16);
+      }
+    };
+    function run(deadline?: IdleDeadline) {
+      if (disposed) return;
+      const end = performance.now() + 5;
+      try {
+        do {
+          if (work.next().done) return;
+        } while (performance.now() < end && (deadline?.timeRemaining() ?? 0) > 2);
+        queue();
+      } catch (error) {
+        console.warn('Se conserva la figura de partículas.', error);
+      }
+    }
+    queue();
+  }
+
+  function blend(section: number, paused: boolean) {
+    const start = readyAt.get(section);
+    if (start === undefined) return 0;
+    return paused ? 1 : Math.min(1, (performance.now() - start) / 120);
+  }
+
   function show(section: number, start: number, shifts: Vector4[], time: number, solidity: number) {
     root.visible = solidity > 0;
     if (!root.visible) return;
     material.uniforms.solidity.value = solidity;
     const rocket = section === 1;
-    if (!assemblies.has(section)) {
-      const parts = rocket ? rocketParts() : droneParts(centers);
-      const meshes = parts.map(part => new Mesh(part.geometry(),material));
-      assemblies.set(section,meshes);
-      root.add(...meshes);
-    }
     for (const [id,meshes] of assemblies) {
       meshes.forEach((mesh,i) => {
         mesh.visible = id === section;
@@ -385,8 +441,9 @@ export function modelos(centers: [number,number][], tilt: number, pitch: number)
     return Math.min(span, 270 * Math.min(width * .95, span * .93) / Math.max(1,maxX));
   }
   function dispose() {
-    for (const parts of assemblies.values()) for (const mesh of parts) mesh.geometry.dispose();
+    disposed = true;
+    for (const mesh of root.children as Mesh[]) mesh.geometry.dispose();
     material.dispose();
   }
-  return { root, show, rotorSpan, dispose };
+  return { root, warmup, blend, show, rotorSpan, dispose };
 }
