@@ -96,10 +96,14 @@ function terrainHeight(u: number, v: number): { h: number; tag: number } {
   return { h: Math.max(0, (ridge + Math.max(0, ripple)) * smoothPad), tag: 0.2 };
 }
 
-function particles(model: SVGElement, count: number) {
+function particleGeometry(count: number) {
+  const positions = new BufferAttribute(new Float32Array(count * 3), 3);
+  return new BufferGeometry().setAttribute('position', positions);
+}
+
+function fillParticles(model: SVGElement, geometry: BufferGeometry) {
   const field = cortex(model);
-  const geometry = new BufferGeometry();
-  const brain = new Float32Array(count * 3);
+  const { array: brain, count } = geometry.attributes.position;
   const rocket = new Float32Array(count * 4);
   const drone = new Float32Array(count * 4);
   const terrain = new Float32Array(count * 4);
@@ -130,7 +134,9 @@ function particles(model: SVGElement, count: number) {
     const bx = u + 4 * Math.sin(y * 0.086 + x * 0.044) + 1.4 * Math.sin(y * 0.25) + haze * (random() - 0.5);
     const by = 242 - y + 5 * Math.sin(x * 0.066 - y * 0.056) + 2 * Math.sin(x * 0.17 + y * 0.067) + haze * (random() - 0.5);
     const bz = (rear ? -1 : 1) * (depth * 100 + Math.sqrt(d) * 39 + random() * 8);
-    brain.set([bx, by, bz], i * 3);
+    brain[i * 3] = bx;
+    brain[i * 3 + 1] = by;
+    brain[i * 3 + 2] = bz;
     parts[i * 3] = region(u, 242 - y);
 
     // 1) Cohete Experimental 3D (CAD + análisis + cohetería)
@@ -203,7 +209,10 @@ function particles(model: SVGElement, count: number) {
     }
     parts[i * 3 + 1] = rocketStart + piece;
     const rt = tiltZ(rPt, ROCKET_TILT);
-    rocket.set([rt[0], rt[1], rt[2], rTag], i * 4);
+    rocket[i * 4] = rt[0];
+    rocket[i * 4 + 1] = rt[1];
+    rocket[i * 4 + 2] = rt[2];
+    rocket[i * 4 + 3] = rTag;
 
     // 2) Dron Cuadricóptero 3D (CAD + 4 rotores giratorios + cono de cámara)
     const dPick = random();
@@ -279,7 +288,10 @@ function particles(model: SVGElement, count: number) {
     }
     parts[i * 3 + 2] = droneStart + dronePart;
     const dp = pitchX(dPt, DRONE_PITCH);
-    drone.set([dp[0], dp[1], dp[2], dTag], i * 4);
+    drone[i * 4] = dp[0];
+    drone[i * 4 + 1] = dp[1];
+    drone[i * 4 + 2] = dp[2];
+    drone[i * 4 + 3] = dTag;
 
     // 3) Nube de Puntos 3D del Terreno (LiDAR + zona segura de aterrizaje)
     const tPick = random();
@@ -306,7 +318,10 @@ function particles(model: SVGElement, count: number) {
       tTag = tag;
     }
     const tp = pitchX(tPt, TERRAIN_PITCH);
-    terrain.set([tp[0], tp[1], tp[2], tTag], i * 4);
+    terrain[i * 4] = tp[0];
+    terrain[i * 4 + 1] = tp[1];
+    terrain[i * 4 + 2] = tp[2];
+    terrain[i * 4 + 3] = tTag;
 
     // 5) Gran Convergencia: 6 corrientes de conocimiento entrando al Cerebro 3D
     const branch = i % 6;
@@ -316,19 +331,23 @@ function particles(model: SVGElement, count: number) {
     const ox = Math.cos(bAng) * bDist;
     const oz = Math.sin(bAng) * bDist * 0.85;
     const delay = (branch / 6) * 0.58 + random() * 0.18;
-    stream.set([ox, bY, oz, delay], i * 4);
+    stream[i * 4] = ox;
+    stream[i * 4 + 1] = bY;
+    stream[i * 4 + 2] = oz;
+    stream[i * 4 + 3] = delay;
 
-    seeds.set([random(), random(), random(), tone], i * 4);
+    seeds[i * 4] = random();
+    seeds[i * 4 + 1] = random();
+    seeds[i * 4 + 2] = random();
+    seeds[i * 4 + 3] = tone;
   }
 
-  geometry.setAttribute('position', new BufferAttribute(brain, 3));
   geometry.setAttribute('rocket', new BufferAttribute(rocket, 4));
   geometry.setAttribute('drone', new BufferAttribute(drone, 4));
   geometry.setAttribute('terrain', new BufferAttribute(terrain, 4));
   geometry.setAttribute('stream', new BufferAttribute(stream, 4));
   geometry.setAttribute('parts', new BufferAttribute(parts, 3));
   geometry.setAttribute('seed', new BufferAttribute(seeds, 4));
-  return geometry;
 }
 
 const vertexShader = `
@@ -341,6 +360,14 @@ uniform vec2 screen;
 uniform vec3 cursor;
 varying vec4 colorDot;
 
+vec4 brainState(out float accent) {
+  float wave = sin(clockTime * 1.3 + position.x * .014 - position.y * .022);
+  vec4 piece = shifts[int(parts.x)];
+  accent = piece.w * .24;
+  return vec4(position * (1. + wave * .008) + piece.xyz, seed.w * (.92 + .08 * wave));
+}
+
+#ifndef INTRO
 // Las guías del despiece se convierten en aros al terminar el montaje.
 vec4 rocketState(out float accent) {
   vec4 piece = shifts[int(parts.y)];
@@ -420,10 +447,7 @@ vec4 state(float k, out float accent) {
   accent = 0.;
   // 0: Cerebro 3D inicial
   if (k < .5) {
-    float wave = sin(clockTime * 1.3 + position.x * .014 - position.y * .022);
-    vec4 piece = shifts[int(parts.x)];
-    accent = piece.w * .24;
-    result = vec4(position * (1. + wave * .008) + piece.xyz, seed.w * (.92 + .08 * wave));
+    result = brainState(accent);
   } else if (k < 1.5) {
     result = rocketState(accent);
   } else if (k < 2.5) {
@@ -478,12 +502,17 @@ vec4 state(float k, out float accent) {
   }
   return result;
 }
+#endif
 
 void main() {
   float chapter = floor(progress);
   float t = fract(progress);
   float warp = sin(t * 3.14159265);
   float f = smoothstep(seed.z * .14, .86 + seed.z * .14, t - trail * warp);
+  #ifdef INTRO
+  float accent;
+  vec4 point = brainState(accent);
+  #else
   float accA = 0., accB = 0.;
   vec4 point = state(chapter, accA);
   float accent = accA;
@@ -497,6 +526,7 @@ void main() {
   vec2 outwards = point.xy + (seed.xy - .5) * 340.;
   point.xy += burst * outwards * (1.1 + 1.35 * seed.z);
   point.z += burst * (seed.z - .34) * 760.;
+  #endif
   vec4 eye = modelViewMatrix * vec4(point.xyz, 1.);
   vec4 clip = projectionMatrix * eye;
   vec2 pixel = (.5 + .5 * clip.xy / clip.w) * screen;
@@ -555,11 +585,13 @@ void main() {
   vec3 magenta = mix(magLight, magDark, dark);
   vec3 baseCol = mix(turquoise, ink, step(.76, seed.z));
   vec3 finalCol = mix(baseCol, magenta, clamp(accent, 0., 1.));
+  #ifndef INTRO
   if (rocket.w > .8 && solidity > 0. && progress < 1.5) {
     float heat = 1. - smoothstep(1., 14., length(cross(rocket.xyz, vec3(-sin(ROCKET_TILT),cos(ROCKET_TILT),0.))));
     vec3 flame = mix(vec3(1.,.37,.095), vec3(1.,.94,.68), heat);
     finalCol = mix(finalCol, flame, solidity * (1. - light));
   }
+  #endif
   float alpha = point.w * (trail > 0. ? .38 * warp : 1.);
   colorDot = vec4(finalCol, alpha);
 }`;
@@ -572,7 +604,13 @@ void main() {
   gl_FragColor = vec4(colorDot.rgb, colorDot.a * (1. - smoothstep(.26, .5, r)));
 }`;
 
-export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
+export async function montar(canvas: HTMLCanvasElement, model: SVGElement) {
+  const pixelRatio = (w: number, h: number) =>
+    Math.min(devicePixelRatio, 1.5, Math.sqrt(3_000_000 / Math.max(1, w * h)));
+  const width = canvas.clientWidth, height = canvas.clientHeight;
+  const ratio = pixelRatio(width, height);
+  canvas.width = Math.floor(width * ratio);
+  canvas.height = Math.floor(height * ratio);
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
   if (!context) throw new Error('WebGL 2 no disponible');
   const renderer = new WebGLRenderer({ canvas, context, alpha: true });
@@ -582,7 +620,7 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(42, 1, 5, 4000);
   const cursor = new Vector3();
-  const screen = new Vector2();
+  const screen = new Vector2(width, height);
   const wake = new Vector2();
   const shifts = offsets.map(() => new Vector4(0, 0, 0, 0));
   const uniforms = {
@@ -598,7 +636,7 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     solidity: { value: 0 },
     dark: { value: 0 },
   };
-  const material = new ShaderMaterial({
+  const shader = {
     uniforms,
     defines: { PART_COUNT: offsets.length, ROCKET_START: rocketStart, ROCKET_TILT },
     transparent: true,
@@ -606,15 +644,26 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     depthTest: false,
     vertexShader,
     fragmentShader,
-  });
+  };
+  const material = new ShaderMaterial(shader);
+  const intro = new ShaderMaterial({ ...shader, defines: { ...shader.defines, INTRO: 1 } });
   const small = () => innerWidth < 760 || matchMedia('(pointer: coarse)').matches;
   let compact = small();
   let count = compact ? 18500 : 65000;
-  const cloud = new Points(particles(model, count), material);
+  const cloud = new Points(particleGeometry(count), scrollY === 0 ? intro : material);
+  let prepared = cloud.material === material;
   cloud.frustumCulled = false;
-  const models = modelos(rotorCenters, ROCKET_TILT, DRONE_PITCH);
-  scene.add(cloud, models.root);
+  scene.add(cloud);
+  resize(canvas.clientWidth, canvas.clientHeight);
 
+  // Three.js incluye la presencia de position en la clave del programa.
+  // Con el atributo ya reservado, la GPU puede compilar mientras la CPU genera la nube.
+  renderer.compile(scene, camera);
+  context.flush();
+  await new Promise<void>(resolve => setTimeout(resolve, 0));
+  fillParticles(model, cloud.geometry);
+  const models = modelos(rotorCenters, ROCKET_TILT, DRONE_PITCH);
+  scene.add(models.root);
 
   // Coordenadas 3D reales de cada pieza para anclar los conectores en codo.
   const markers: Punto3D[][] = [
@@ -682,17 +731,19 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     count = compact ? 18500 : 65000;
     if (cloud.geometry.getAttribute('position').count < count) {
       cloud.geometry.dispose();
-      cloud.geometry = particles(model, count);
+      cloud.geometry = particleGeometry(count);
+      fillParticles(model, cloud.geometry);
     }
     cloud.geometry.setDrawRange(0, count);
+    const ratio = pixelRatio(w, h);
+    if (screen.x === w && screen.y === h && renderer.getPixelRatio() === ratio) return;
     screen.set(w, h);
-    const pixelBudget = Math.sqrt(3_000_000 / Math.max(1, w * h));
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5, pixelBudget));
-    renderer.setSize(w, h, false);
+    renderer.setDrawingBufferSize(w, h, ratio);
   }
 
   function paint(time: number, journey: number, tilt: number, span: number, center: number, convergeVal: number, phase: number, impulse: number, darkMix = 0) {
     const { x: w, y: h } = screen;
+    cloud.material = journey === 0 ? intro : material;
     uniforms.progress.value = journey;
     uniforms.clockTime.value = time;
     uniforms.converge.value = convergeVal;
@@ -757,11 +808,19 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     }
     uniforms.trail.value = 0;
     renderer.render(scene, camera);
+
+    // Enviar el programa de las transiciones después del primer dibujo del cerebro.
+    if (!prepared) {
+      prepared = true;
+      cloud.material = material;
+      renderer.compile(cloud, camera, scene);
+    }
   }
 
   function dispose() {
     cloud.geometry.dispose();
     models.dispose();
+    intro.dispose();
     material.dispose();
     renderer.dispose();
   }

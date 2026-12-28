@@ -34,7 +34,7 @@ export function iniciar() {
   const narrow = matchMedia('(max-width: 960px), (max-aspect-ratio: 1/1)');
   const compact = matchMedia('(max-height: 570px), (max-width: 680px) and (max-height: 610px)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  let engine: ReturnType<typeof montar> | undefined;
+  let engine: Awaited<ReturnType<typeof montar>> | undefined;
   let loading = false, failed = false, paused = false;
   let raf = 0, time = 0, last = 0, dirty = true;
   let interactiveUntil = 0;
@@ -428,7 +428,8 @@ export function iniciar() {
       try {
         const { montar } = await import('./escenario');
         if (!enabled()) return;
-        engine = montar(canvas, model);
+        engine = await montar(canvas, model);
+        if (!enabled()) return;
       } catch (error) {
         fallback(error);
         return;
