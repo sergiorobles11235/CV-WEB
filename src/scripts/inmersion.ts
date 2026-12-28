@@ -3,6 +3,8 @@ import type { montar } from './escenario';
 
 export function iniciar() {
   const root = document.documentElement;
+  const curtain = document.querySelector<HTMLElement>('#cortina')!;
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const canvas = document.querySelector<HTMLCanvasElement>('#escenario')!;
   const model = document.querySelector<SVGElement>('.model')!;
   const bar = document.querySelector<HTMLElement>('.avance')!;
@@ -10,6 +12,9 @@ export function iniciar() {
   const pause = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
   const stops = [...document.querySelectorAll<HTMLElement>('.parada')].map(section => ({
     section,
+    dark: section.dataset.tema === 'oscuro',
+    teleFill: section.querySelector<HTMLElement>('.tele-relleno'),
+    teleVal: section.querySelector<HTMLElement>('.tele-valor'),
     actions: section.querySelector<HTMLElement>('.acciones'),
     media: section.querySelector<HTMLElement>('.medio'),
     word: section.querySelector<HTMLElement>('.palabra')!,
@@ -28,10 +33,12 @@ export function iniciar() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 960px), (max-aspect-ratio: 1/1)');
   const compact = matchMedia('(max-height: 570px), (max-width: 680px) and (max-height: 610px)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   let engine: ReturnType<typeof montar> | undefined;
   let loading = false, failed = false, paused = false;
   let raf = 0, time = 0, last = 0, dirty = true;
-  let active = -1, tilt = 0, journey = 0, converge = 0;
+  let interactiveUntil = 0;
+  let active = -1, tilt = 0, journey = 0, converge = 0, darkMix = 0;
   let milestone = 0, phase = 0, impulse = 0;
   // Desfase inicial de cada fila en fracciones de un bloque.
   const ribbonStarts = [-0.025, 0, 0.27, 0.41, 0.55, 0.69, 0.82, -0.25];
@@ -74,6 +81,32 @@ export function iniciar() {
         pinnedNote = pinnedNote === note ? null : note;
         invalidate();
       });
+      if (finePointer.matches) {
+        note.addEventListener('pointermove', event => {
+          const rect = note.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          note.style.setProperty('--mx', (((event.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
+          note.style.setProperty('--my', (((event.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+        });
+      }
+    }
+    if (finePointer.matches && s.actions) {
+      for (const link of s.actions.querySelectorAll('a')) {
+        link.addEventListener('pointermove', event => {
+          const rect = link.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (event.clientX - rect.left) / rect.width;
+          const ny = (event.clientY - rect.top) / rect.height;
+          link.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
+          link.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+          link.style.setProperty('--mag-x', ((nx - 0.5) * 7).toFixed(1) + 'px');
+          link.style.setProperty('--mag-y', ((ny - 0.5) * 7).toFixed(1) + 'px');
+        });
+        link.addEventListener('pointerleave', () => {
+          link.style.setProperty('--mag-x', '0px');
+          link.style.setProperty('--mag-y', '0px');
+        });
+      }
     }
   }
 
@@ -109,7 +142,9 @@ export function iniciar() {
     const index = Math.max(0, stops.findLastIndex((_, i) => starts[i] <= y + 0.5));
     const local = limitar((y - starts[index]) / (starts[index + 1] - starts[index]));
     const final = index === stops.length - 1;
-    const mix = final ? 0 : tramo(0.68, 1, local);
+    const closing = index === stops.length - 2;
+    const transition = closing ? 0.90 : 0.68;
+    const mix = final ? 0 : tramo(transition, 1, local);
     journey = index + mix;
     const current = mix > 0.5 ? index + 1 : index;
     if (current !== active) {
@@ -121,10 +156,39 @@ export function iniciar() {
         else s.link.removeAttribute('aria-current');
       });
       active = current;
+      root.classList.toggle('final', active === stops.length - 1);
+      themeMeta?.setAttribute('content', stops[active].dark ? '#070b0b' : '#F5FBFA');
+    }
+    // El contacto es una vista de lectura. No necesita el lienzo ni los conectores.
+    if (active === stops.length - 1) {
+      root.dataset.tema = root.dataset.base = 'claro';
+      curtain.style.opacity = '0';
+      bar.style.transform = 'scaleX(1)';
+      return;
+    }
+    canvas.style.opacity = closing ? String(1 - tramo(0, 0.5, mix)) : '1';
+    const fromDark = stops[index].dark;
+    const toDark = stops[Math.min(stops.length - 1, index + 1)].dark;
+    darkMix = (fromDark ? 1 : 0) * (1 - mix) + (toDark ? 1 : 0) * mix;
+    const activeTheme = stops[active].dark ? 'oscuro' : 'claro';
+    const sweeping = fromDark !== toDark && mix > 0.002 && mix < 0.998;
+    if (sweeping) {
+      root.dataset.base = fromDark ? 'oscuro' : 'claro';
+      // La cortina sube desde abajo: mantener el tema del encabezado hasta que el borde alcance la zona superior.
+      const headerDark = mix > 0.78 ? toDark : fromDark;
+      root.dataset.tema = headerDark ? 'oscuro' : 'claro';
+      curtain.dataset.hacia = toDark ? 'oscuro' : 'claro';
+      curtain.style.opacity = '1';
+      curtain.style.transform = 'translate3d(0,' + ((1 - mix) * 100).toFixed(2) + '%,0)';
+    } else {
+      root.dataset.tema = activeTheme;
+      root.dataset.base = activeTheme;
+      curtain.style.opacity = '0';
+      curtain.style.transform = 'translate3d(0,100%,0)';
     }
     bar.style.transform = 'scaleX(' + limitar(y / starts.at(-1)!) + ')';
     const stop = stops[active];
-    const progress = final ? local : Math.min(local / 0.68, 1);
+    const progress = Math.min(local / transition, 1);
     tilt = (progress - 0.45) * (1 - mix) - 0.45 * mix;
     const mobile = narrow.matches;
     const connected = mix < 0.08 || mix > 0.92;
@@ -145,6 +209,10 @@ export function iniciar() {
     } else {
       converge = active > 5 ? 1 : 0;
     }
+    const telePct = isConvergence ? converge : phase;
+    stop.teleFill?.style.setProperty('--tele', telePct.toFixed(3));
+    const percentage = String(Math.round(telePct * 100)).padStart(2, '0') + '%';
+    if (stop.teleVal && stop.teleVal.textContent !== percentage) stop.teleVal.textContent = percentage;
 
     // Visibilidad progresiva + cápsula activa expandida (por scroll, hover o clic)
     // Aplicar clases y paralaje antes de medir bottom y dimensionar .medio.
@@ -234,7 +302,23 @@ export function iniciar() {
   function frame(now: number) {
     raf = 0;
     if (!engine || document.hidden) return;
-    if (dirty) { compose(); dirty = false; }
+    if (dirty) {
+      compose();
+      dirty = false;
+      interactiveUntil = now + 800;
+    }
+    if (active === stops.length - 1) {
+      last = impulse = radius = 0;
+      lastScroll = scrollY;
+      engine.cursor.set(0, 0, 0);
+      root.classList.add('lista');
+      return;
+    }
+    // En reposo basta con 30 fps. El scroll y el puntero recuperan la frecuencia de pantalla.
+    if (!paused && now > interactiveUntil && now - last < 1000 / 30 - 2) {
+      schedule();
+      return;
+    }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
     if (!paused) {
@@ -261,7 +345,7 @@ export function iniciar() {
       ribbon.style.transform = 'translate3d(' + (-50 * (offset - Math.floor(offset))) + '%,0,0)';
     });
     try {
-      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse);
+      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse, darkMix);
       const isConvergence = stops[active].section.id === 'convergencia';
       links.forEach((link, k) => {
         if (!link) return;
@@ -320,7 +404,10 @@ export function iniciar() {
   async function sync() {
     stop();
     if (!enabled()) {
-      root.classList.remove('inmersivo', 'lista');
+      root.classList.remove('inmersivo', 'lista', 'final');
+      delete root.dataset.tema;
+      delete root.dataset.base;
+      curtain.style.opacity = '0';
       pause.hidden = true;
       stops.forEach(({ media, notes }) => {
         media?.style.removeProperty('width');
@@ -365,7 +452,8 @@ export function iniciar() {
     schedule();
   });
   function point(event: PointerEvent) {
-    if (paused || !event.isPrimary) return;
+    if (paused || !event.isPrimary || active === stops.length - 1) return;
+    interactiveUntil = performance.now() + 800;
     if (event.target instanceof Element && event.target.closest('button, a, summary, .nota')) {
       radius = 0;
       return;

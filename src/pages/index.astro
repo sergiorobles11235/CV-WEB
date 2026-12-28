@@ -9,7 +9,7 @@ import Figura from '../components/Figura.astro';
 import sitio from '../assets/preview-tensoria.webp';
 import { perfil } from '../data/perfil';
 import Icono from '../components/Icono.astro';
-const correo = 'mailto:' + perfil.correoAutorizado;
+import Contacto from '../components/Contacto.astro';
 const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
 const segmentos = (texto: string) =>
   texto
@@ -53,20 +53,31 @@ const segmentos = (texto: string) =>
         <Icono name="pause"/><Icono name="play"/><span>Pausar</span>
       </button>
     </header>
+    <div id="cortina" aria-hidden="true"></div>
     <canvas id="escenario" aria-hidden="true"></canvas>
     <svg id="enlaces" aria-hidden="true">
       {[0,1,2].map(()=> <g visibility="hidden"><path/><circle r="11"/><circle r="5"/></g>)}
     </svg>
     <main>
-      {paradas.map(({id, titulo, frase, fondo, cintas, notas}, i) => (
-        <section id={id} aria-labelledby={'titulo-'+id} class:list={['parada', { activa: i === 0 }]}>
-          <div class="vista">
+      {paradas.map(({id, titulo, frase, fondo, cintas, notas, oscuro, telemetria}, i) => (
+        <section id={id} data-tema={oscuro ? 'oscuro' : 'claro'} aria-labelledby={'titulo-'+id} class:list={['parada', { activa: i === 0 }]}>
+          {id === 'contacto' ? <Contacto {titulo} {frase}/> : <div class="vista">
             <div class="palabra" aria-hidden="true">{fondo}</div>
             <div class="encabezado">
-              {i === 0 ? <h1 id={'titulo-'+id}>{titulo}</h1> : <h2 id={'titulo-'+id}>{titulo}</h2>}
+              {i === 0
+                ? <h1 id={'titulo-'+id}><span class="titulo-mascara"><span class="titulo-linea">{titulo}</span></span></h1>
+                : <h2 id={'titulo-'+id}><span class="titulo-mascara"><span class="titulo-linea">{titulo}</span></span></h2>}
               <p>{frase}</p>
+              {telemetria && (
+                <div class="telemetria" aria-hidden="true">
+                  <span class="tele-pulso"></span>
+                  <span class="tele-etiqueta">{telemetria}</span>
+                  <span class="tele-barra"><i class="tele-relleno"></i></span>
+                  <span class="tele-valor">00%</span>
+                </div>
+              )}
             </div>
-            {(i < 4 || id === 'contacto') && <div class="figura" aria-hidden={i === 1 || i === 2 ? undefined : "true"}><Figura index={i}/></div>}
+            {i < 4 && <div class="figura" aria-hidden={i === 1 || i === 2 ? undefined : "true"}><Figura index={i}/></div>}
             {id === 'web' && (
               <figure class="medio sitio">
                 <div class="barra-sitio" aria-hidden="true"><i></i><i></i><i></i>Grupo TensorIA</div>
@@ -132,18 +143,12 @@ const segmentos = (texto: string) =>
                 </div>
               ))}
             </div>
-            {(id === 'nube' || id === 'web' || id === 'convergencia' || id === 'contacto') && <div class="acciones">
+            {(id === 'nube' || id === 'web' || id === 'convergencia') && <div class="acciones">
               {id === 'nube' && <a href={url('proyectos/percepcion-robotica-cimat')}>Explorar visor de tesis <Icono name="arrow"/></a>}
               {id === 'web' && <a href={grupo} target="_blank" rel="noopener noreferrer">Visitar Grupo TensorIA <Icono name="external"/></a>}
               {id === 'convergencia' && perfil.cv && <a href={url(perfil.cv.ruta)} download>{perfil.cv.etiqueta} <Icono name="down"/></a>}
-              {id === 'contacto' && <>
-                <a href={correo + '?subject=' + encodeURIComponent('Quiero colaborar en un proyecto')}>Hablemos <Icono name="arrow"/></a>
-                <a href={correo}><Icono name="mail"/> Correo</a>
-                {perfil.contactos.map(({ href, etiqueta }) => <a href={href} target="_blank" rel="noopener noreferrer">{etiqueta} <Icono name="external" size={16}/></a>)}
-                {perfil.cv && <a href={url(perfil.cv.ruta)} download>CV <Icono name="down" size={16}/></a>}
-              </>}
             </div>}
-          </div>
+          </div>}
         </section>
       ))}
     </main>

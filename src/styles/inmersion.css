@@ -48,7 +48,7 @@ button, summary, a { color: inherit; font: inherit; cursor: pointer; text-decora
   justify-content: space-between;
   position: absolute;
   inset: calc(1.5rem + env(safe-area-inset-top)) var(--margen) auto;
-  z-index: 6;
+  z-index: 7;
   pointer-events: none;
 }
 .herramientas > * { pointer-events: auto; }
@@ -86,7 +86,7 @@ details a + a { border-top: 1px solid var(--borde); }
 details a:hover { color: var(--rosa); }
 nav {
   position: fixed;
-  z-index: 5;
+  z-index: 6;
   bottom: var(--pie);
   left: 50%;
   transform: translateX(-50%);
@@ -254,7 +254,7 @@ h1, h2 {
 
 .figura { color: var(--agua); }
 .figura svg { width: 100%; display: block; stroke-linejoin: round; }
-#escenario, #enlaces, .palabra { display: none; }
+#cortina, #escenario, #enlaces, .palabra, .telemetria { display: none; }
 
 /* Modo no inmersivo (movimiento reducido o respaldo sin WebGL) */
 html:not(.inmersivo) body { display: grid; grid-template-rows: auto minmax(0,1fr) auto; height: 100dvh; }
@@ -301,7 +301,32 @@ html:not(.inmersivo) .habilidad {
 .inmersivo .herramientas { position: fixed; }
 .inmersivo .parada { height: 235svh; }
 .inmersivo #convergencia { height: 360svh; }
-.inmersivo #contacto { height: 135svh; }
+.inmersivo #contacto { height: 100dvh; }
+.inmersivo.final :is(#escenario, #enlaces, [data-pausa]) { visibility: hidden; }
+.inmersivo #cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform, opacity;
+}
+.inmersivo #cortina[data-hacia="oscuro"] {
+  background: radial-gradient(ellipse 68% 58% at 50% 54%, rgba(0, 224, 214, .08), transparent 72%), #070b0b;
+}
+.inmersivo #cortina[data-hacia="claro"] {
+  background: var(--papel);
+}
+.inmersivo #cortina::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 3%, #18e6dc 26%, #ff3392 74%, transparent 97%);
+  box-shadow: 0 0 16px rgba(24, 230, 220, .7), 0 0 28px rgba(255, 51, 146, .45);
+}
 .inmersivo #escenario, .inmersivo #enlaces {
   position: fixed;
   inset: 0;
@@ -310,8 +335,8 @@ html:not(.inmersivo) .habilidad {
   display: block;
   pointer-events: none;
 }
-.inmersivo #escenario { z-index: 1; }
-.inmersivo #enlaces { z-index: 2; overflow: hidden; }
+.inmersivo #escenario { z-index: 2; }
+.inmersivo #enlaces { z-index: 3; overflow: hidden; }
 #enlaces g { opacity: .62; transition: opacity .22s ease; }
 #enlaces g.destacado { opacity: 1; }
 #enlaces path {
@@ -326,11 +351,13 @@ html:not(.inmersivo) .habilidad {
 #enlaces circle { fill: var(--rosa); }
 #enlaces circle:first-of-type { fill-opacity: .16; transition: fill-opacity .2s ease; }
 #enlaces g.destacado circle:first-of-type { fill-opacity: .28; }
-.inmersivo .parada:not(.activa) .vista { visibility: hidden; }
-.inmersivo .parada:not(.activa) .vista > * { opacity: 0 !important; }
+@media screen {
+  .inmersivo .parada:not(.activa) .vista { display: none; }
+}
 .inmersivo .vista { pointer-events: none; }
 .inmersivo .palabra {
   position: fixed;
+  z-index: 1;
   display: block;
   width: max-content;
   top: 54%;
@@ -345,7 +372,7 @@ html:not(.inmersivo) .habilidad {
 .inmersivo .cintas {
   position: fixed;
   inset-inline: 0;
-  z-index: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -406,18 +433,70 @@ html:not(.inmersivo) .habilidad {
 }
 .inmersivo .encabezado {
   position: fixed;
-  z-index: 3;
+  z-index: 4;
   top: max(4.8rem, 7.6svh);
   inset-inline: 3%;
   text-shadow: 0 0 10px var(--papel), 0 0 24px var(--papel);
 }
 .inmersivo .encabezado :is(h1,h2) { font-size: clamp(2rem, min(6.2vw, 9.6svh), 6.6rem); }
 .inmersivo .encabezado p { margin-top: clamp(.45rem, 1.4svh, 1rem); }
+.titulo-mascara {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: .04em .08em .1em;
+}
+.titulo-linea { display: inline-block; }
+.inmersivo .telemetria {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .5rem;
+  padding: .24rem .68rem;
+  border-radius: 99px;
+  font: 700 .66rem/1 Unbounded, sans-serif;
+  letter-spacing: .07em;
+  border: 1px solid rgba(6, 32, 31, .14);
+  background: rgba(255, 255, 255, .76);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #064d4a;
+  text-shadow: none;
+}
+.tele-pulso {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rosa);
+  box-shadow: 0 0 0 3px rgba(214, 21, 108, .22);
+  flex-shrink: 0;
+}
+.tele-barra {
+  display: inline-block;
+  width: 54px;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(6, 32, 31, .14);
+  overflow: hidden;
+}
+.tele-relleno {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--tele, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--agua), var(--rosa));
+}
+.tele-valor {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.1ch;
+  text-align: right;
+}
 
 /* Posicionamiento, expansión suave y paralaje de las cápsulas */
 .inmersivo .nota {
   position: fixed;
-  z-index: 3;
+  z-index: 4;
   left: var(--margen);
   width: clamp(14.5rem, 21.5vw, 21.5rem);
   opacity: 0;
@@ -427,6 +506,7 @@ html:not(.inmersivo) .habilidad {
   --hover-y: 0px;
   --escala: .965;
   transform: translateX(var(--entrada-x)) translateY(var(--hover-y)) scale(var(--escala));
+  background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 143, 137, calc(.14 * var(--brillo, 0))), transparent 65%);
   transition:
     opacity .28s ease,
     visibility 0s linear .28s,
@@ -498,6 +578,7 @@ html:not(.inmersivo) .habilidad {
 .inmersivo .activa .nota.visible:focus-within {
   opacity: 1;
   --hover-y: -2px;
+  --brillo: 1;
   border-color: rgba(214, 21, 108, .4);
   box-shadow: 0 16px 38px rgba(6, 32, 31, .13), inset 0 1px 0 rgba(255, 255, 255, .88);
 }
@@ -539,6 +620,8 @@ html:not(.inmersivo) .habilidad {
   margin-top: 1.5rem;
 }
 .acciones a {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -548,10 +631,18 @@ html:not(.inmersivo) .habilidad {
   border: 1px solid var(--borde);
   border-radius: 99px;
   background: white;
+  background-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 143, 137, calc(.18 * var(--brillo, 0))), transparent 70%);
   font-weight: 700;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.acciones a:first-child { background: var(--rosa); color: white; border-color: transparent; }
-.acciones a:hover { color: white; background: var(--tinta); }
+.acciones a:first-child {
+  background-color: var(--rosa);
+  background-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, calc(.26 * var(--brillo, 0))), transparent 70%);
+  color: white;
+  border-color: transparent;
+}
+.acciones a:hover { --brillo: 1; color: white; background-color: var(--tinta); }
 .medio { width: min(100%, 44rem); margin: 1.5rem auto; }
 .sitio {
   display: flex;
@@ -579,7 +670,7 @@ html:not(.inmersivo) .habilidad {
 .barra-sitio i:last-child { opacity: .35; margin-right: .65rem; }
 .inmersivo .acciones {
   position: fixed;
-  z-index: 4;
+  z-index: 5;
   margin: 0;
   bottom: calc(var(--menu) + var(--pie) + var(--separacion));
   inset-inline: 3%;
@@ -593,14 +684,167 @@ html:not(.inmersivo) .habilidad {
   position: fixed;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 2;
+  z-index: 3;
   margin: 0;
+}
+
+/* Atmósfera Negro OLED para paradas oscuras (Drones, Nube 3D y Convergencia) */
+html.inmersivo[data-base="oscuro"],
+html.inmersivo[data-base="oscuro"] body {
+  background: radial-gradient(ellipse 68% 58% at 50% 54%, rgba(0, 224, 214, .08), transparent 72%), #070b0b;
+}
+html.inmersivo[data-base="claro"],
+html.inmersivo[data-base="claro"] body {
+  background: var(--papel);
+}
+html.inmersivo[data-tema="oscuro"] {
+  color: #f2faf9;
+}
+html.inmersivo[data-tema="oscuro"] :focus-visible {
+  outline-color: #5ef2e6;
+}
+html.inmersivo[data-tema="oscuro"] .encabezado {
+  text-shadow: none;
+}
+html.inmersivo[data-tema="oscuro"] .palabra {
+  color: #28f2e8;
+  opacity: .075;
+}
+html.inmersivo[data-tema="oscuro"] .cinta {
+  color: rgba(40, 242, 232, .30);
+}
+html.inmersivo[data-tema="oscuro"] .cinta:nth-child(even) {
+  color: rgba(232, 248, 246, .24);
+}
+html.inmersivo[data-tema="oscuro"] .cinta:first-child,
+html.inmersivo[data-tema="oscuro"] .cinta:last-child {
+  color: rgba(76, 245, 236, .52);
+}
+html.inmersivo[data-tema="oscuro"] .cinta:nth-child(2) {
+  color: rgba(232, 248, 246, .42);
+}
+html.inmersivo[data-tema="oscuro"] .habilidad::before {
+  background: rgba(255, 51, 146, .52);
+}
+html.inmersivo[data-tema="oscuro"] .telemetria {
+  background: rgba(11, 18, 18, .78);
+  border-color: rgba(40, 242, 232, .26);
+  color: #bdfaf5;
+}
+html.inmersivo[data-tema="oscuro"] .tele-pulso {
+  background: #ff3d94;
+  box-shadow: 0 0 0 3px rgba(255, 61, 148, .28), 0 0 10px rgba(255, 61, 148, .55);
+}
+html.inmersivo[data-tema="oscuro"] .tele-barra {
+  background: rgba(255, 255, 255, .16);
+}
+html.inmersivo[data-tema="oscuro"] .tele-relleno {
+  background: linear-gradient(90deg, #28f2e8, #ff3d94);
+}
+html.inmersivo[data-tema="oscuro"] .nota {
+  background-color: rgba(11, 18, 18, .82);
+  background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(40, 242, 232, calc(.18 * var(--brillo, 0))), transparent 65%);
+  border-color: rgba(40, 242, 232, .24);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+html.inmersivo[data-tema="oscuro"] .activa .nota.visible.secundaria {
+  background-color: rgba(11, 18, 18, .72);
+}
+html.inmersivo[data-tema="oscuro"] .activa .nota.visible.expandida {
+  background-color: rgba(13, 22, 22, .88);
+  border-color: rgba(255, 51, 146, .46);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html.inmersivo[data-tema="oscuro"] .activa .nota.visible:hover,
+html.inmersivo[data-tema="oscuro"] .activa .nota.visible:focus-within {
+  border-color: rgba(40, 242, 232, .52);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+html.inmersivo[data-tema="oscuro"] .nota::before {
+  background: linear-gradient(180deg, #28f2e8, rgba(40, 242, 232, .3));
+}
+html.inmersivo[data-tema="oscuro"] .nota::after {
+  background: #ff3392;
+  border-color: #070b0b;
+  box-shadow: 0 0 0 3px rgba(255, 51, 146, .24);
+}
+html.inmersivo[data-tema="oscuro"] .nota-skill { color: #f2faf9; }
+html.inmersivo[data-tema="oscuro"] .nota-num,
+html.inmersivo[data-tema="oscuro"] .nota-toggle,
+html.inmersivo[data-tema="oscuro"] .nota .clave { color: #5ef2e6; }
+html.inmersivo[data-tema="oscuro"] .nota-cat,
+html.inmersivo[data-tema="oscuro"] .nota-paso { color: rgba(242, 250, 249, .78); }
+html.inmersivo[data-tema="oscuro"] .nota-texto {
+  color: rgba(242, 250, 249, .90);
+  border-top-color: rgba(255, 255, 255, .12);
+}
+html.inmersivo[data-tema="oscuro"] .nota-periodo {
+  background: rgba(255, 51, 146, .22);
+  color: #ff8ac0;
+}
+html.inmersivo[data-tema="oscuro"] .nota-chips li {
+  background: rgba(40, 242, 232, .12);
+  border-color: rgba(40, 242, 232, .32);
+  color: #bdfaf5;
+}
+html.inmersivo[data-tema="oscuro"] .nota-toggle {
+  background: rgba(40, 242, 232, .14);
+}
+html.inmersivo[data-tema="oscuro"] .nota.expandida .nota-toggle {
+  background: rgba(255, 51, 146, .22);
+  color: #ff8ac0;
+}
+html.inmersivo[data-tema="oscuro"] #enlaces path { stroke: #ff3d94; }
+html.inmersivo[data-tema="oscuro"] #enlaces circle { fill: #ff3d94; }
+html.inmersivo[data-tema="oscuro"] nav,
+html.inmersivo[data-tema="oscuro"] .herramientas summary,
+html.inmersivo[data-tema="oscuro"] .herramientas button,
+html.inmersivo[data-tema="oscuro"] details[open] > div {
+  background: rgba(12, 19, 19, .90);
+  border-color: rgba(255, 255, 255, .18);
+  color: #f2faf9;
+}
+html.inmersivo[data-tema="oscuro"] .herramientas summary svg { color: #5ef2e6; }
+html.inmersivo[data-tema="oscuro"] details a + a { border-top-color: rgba(255, 255, 255, .12); }
+html.inmersivo[data-tema="oscuro"] details a:hover { color: #ff8ac0; }
+html.inmersivo[data-tema="oscuro"] nav a:hover,
+html.inmersivo[data-tema="oscuro"] .herramientas button:hover,
+html.inmersivo[data-tema="oscuro"] .herramientas summary:hover {
+  background: #f2faf9;
+  color: #070b0b;
+}
+html.inmersivo[data-tema="oscuro"] nav a[aria-current] {
+  background: var(--rosa);
+  color: white;
+}
+html.inmersivo[data-tema="oscuro"] .acciones a:not(:first-child) {
+  background-color: rgba(12, 19, 19, .90);
+  background-image: radial-gradient(140px circle at var(--mx, 50%) var(--my, 50%), rgba(40, 242, 232, calc(.22 * var(--brillo, 0))), transparent 70%);
+  border-color: rgba(255, 255, 255, .20);
+  color: #f2faf9;
+}
+html.inmersivo[data-tema="oscuro"] .acciones a:hover {
+  background-color: #f2faf9;
+  color: #070b0b;
+}
+html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
+  background-color: #ff3392;
+  color: white;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html.inmersivo:not(.pausa) { scroll-behavior: smooth; }
-  .inmersivo:not(.pausa) .activa .encabezado { animation: entrada .36s ease-out; }
-  @keyframes entrada { from { transform: translateY(9px); } }
+  .inmersivo:not(.pausa) .activa .titulo-linea {
+    animation: revelar-titulo .52s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .inmersivo:not(.pausa) .activa .encabezado p {
+    animation: revelar-linea .44s .07s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .inmersivo:not(.pausa) .activa .telemetria {
+    animation: revelar-linea .42s .13s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes revelar-titulo { from { transform: translateY(108%); opacity: 0; } }
+  @keyframes revelar-linea { from { transform: translateY(12px); opacity: 0; } }
 }
 .pausa .nota, .pausa .nota::after, .pausa .nota-cuerpo, .pausa .nota-toggle, .pausa #enlaces g, .pausa #enlaces path {
   transition: none;
@@ -664,14 +908,11 @@ html:not(.inmersivo) .habilidad {
 }
 @media (max-width: 680px) {
   :root { --menu: 100px; }
-  #contacto .acciones { width: 94%; }
   html:not(.inmersivo) :is(h1,h2) { font-size: min(8.4vw, 2.4rem); }
   nav { flex-wrap: wrap; justify-content: center; width: min(96%, 26rem); border-radius: 26px; }
   nav a { flex: 1 0 24%; font-size: clamp(.78rem, 3.7vw, .91rem); padding: 0 .16rem; }
   nav a:nth-child(n+5) { flex-basis: 30%; }
   .acciones { gap: .4rem; }
-  #contacto .acciones a:first-child { margin-inline: 18%; white-space: nowrap; }
-  #contacto .acciones a:not(:first-child) { padding-inline: .58rem; font-size: .86rem; gap: .24rem; }
   .inmersivo .nota { padding: .6rem .8rem .66rem .92rem; font-size: .89rem; }
   .nota-skill { font-size: .88rem; }
 }
@@ -682,6 +923,7 @@ html:not(.inmersivo) .habilidad {
   .inmersivo .nota { font-size: .87rem; line-height: 1.28; padding: .56rem .78rem .62rem .92rem; }
   .inmersivo .nota:nth-child(1) { top: max(33%, 172px); }
   .nota-chips { margin-top: .38rem; }
+  .inmersivo .telemetria { display: none; }
 }
 
 @media print {
@@ -689,7 +931,7 @@ html:not(.inmersivo) .habilidad {
     size: A4;
     margin: 14mm;
   }
-  .herramientas, nav, .avance, .salto, #escenario, #enlaces, .palabra, .cintas, .figura, .nota-toggle, .acciones {
+  .herramientas, nav, .avance, .salto, #cortina, #escenario, #enlaces, .palabra, .cintas, .figura, .nota-toggle, .acciones, .telemetria {
     display: none !important;
   }
   html, body {

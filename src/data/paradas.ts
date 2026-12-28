@@ -12,6 +12,8 @@ export interface Parada {
   readonly titulo: string;
   readonly fondo: string;
   readonly frase: string;
+  readonly oscuro?: boolean;
+  readonly telemetria?: string;
   readonly cintas: readonly (readonly string[])[];
   readonly notas: readonly NotaParada[];
 }
@@ -28,6 +30,7 @@ export const habilidades = [
 export const paradas: readonly Parada[] = [
   {
     id: 'inicio', menu: 'Inicio', titulo: 'Sergio Robles', fondo: 'MENTE',
+    oscuro: false, telemetria: 'PERFIL ACTIVO',
     frase: 'Físico en maestría de Robótica: diseño sistemas, entreno visión 3D y los llevo a la web.',
     cintas: [
       [
@@ -75,6 +78,7 @@ export const paradas: readonly Parada[] = [
   },
   {
     id: 'laboratorio', menu: 'CAD y Física', titulo: 'Diseño y simulo', fondo: 'COHETE',
+    oscuro: false, telemetria: 'ENSAMBLAJE CAD',
     frase: 'Modelado físico, diseño CAD en SolidWorks y liderazgo en proyectos experimentales.',
     cintas: [
       [
@@ -122,6 +126,7 @@ export const paradas: readonly Parada[] = [
   },
   {
     id: 'dron', menu: 'Drones', titulo: 'Construyo drones', fondo: 'DRON',
+    oscuro: true, telemetria: 'ENSAMBLAJE DRON',
     frase: 'Integro diseño mecánico 3D y percepción aérea para vehículos autónomos.',
     cintas: [
       [
@@ -169,6 +174,7 @@ export const paradas: readonly Parada[] = [
   },
   {
     id: 'nube', menu: 'Nube 3D', titulo: 'Percibo el terreno', fondo: 'TERRENO',
+    oscuro: true, telemetria: 'ESCANEO LIDAR',
     frase: 'El dron convierte la imagen en una nube de puntos 3D para detectar obstáculos y aterrizar.',
     cintas: [
       [
@@ -216,6 +222,7 @@ export const paradas: readonly Parada[] = [
   },
   {
     id: 'web', menu: 'Web 3D', titulo: 'Llevo el 3D a la web', fondo: 'WEB 3D',
+    oscuro: false, telemetria: 'ARQUITECTURA 3D',
     frase: 'Convierto modelos y nubes de puntos en páginas 3D interactivas directo en el navegador.',
     cintas: [
       [
@@ -263,6 +270,7 @@ export const paradas: readonly Parada[] = [
   },
   {
     id: 'convergencia', menu: 'Trayectoria', titulo: 'Todo converge', fondo: 'SÍNTESIS',
+    oscuro: true, telemetria: 'CONVERGENCIA',
     frase: 'Cada proyecto, taller, hackatón e investigación converge en un perfil multifacético.',
     cintas: [
       [
@@ -326,7 +334,8 @@ export const paradas: readonly Parada[] = [
     ],
   },
   {
-    id: 'contacto', menu: 'Contacto', titulo: 'Hablemos', fondo: 'HOLA',
+    id: 'contacto', menu: 'Contacto', titulo: 'Contacto', fondo: 'HOLA',
+    oscuro: false,
     frase: '¿Construimos una web 3D, un modelo de visión o un proyecto de ingeniería?',
     cintas: [
       [

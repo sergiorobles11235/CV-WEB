@@ -336,7 +336,7 @@ attribute vec4 rocket, drone, terrain, stream, seed;
 attribute vec3 parts;
 uniform vec4 shifts[PART_COUNT];
 uniform vec2 wake;
-uniform float clockTime, progress, dotSize, trail, converge, solidity;
+uniform float clockTime, progress, dotSize, trail, converge, solidity, dark;
 uniform vec2 screen;
 uniform vec3 cursor;
 varying vec4 colorDot;
@@ -534,13 +534,25 @@ void main() {
       light = .5;
     }
   }
+  // Evitar rasterizar los puntos invisibles bajo las piezas sólidas.
+  if (point.w <= 0.) {
+    gl_Position = vec4(2., 2., 2., 1.);
+    gl_PointSize = 1.;
+    return;
+  }
   gl_Position = clip;
   float depth = clamp(1150. / max(-eye.z, 1.), .6, 3.);
   float highlight = smoothstep(.968, 1., seed.y);
-  gl_PointSize = dotSize * (1.12 + seed.y * 1.6 + highlight * 1.85 + accent * .65 + light * (.75 + 2.1 * highlight)) * depth;
-  vec3 ink = vec3(6., 32., 31.) / 255.;
-  vec3 turquoise = vec3(0., 143., 137.) / 255.;
-  vec3 magenta = vec3(214., 21., 108.) / 255.;
+  gl_PointSize = dotSize * (1.12 + dark * .18 + seed.y * 1.6 + highlight * 1.85 + accent * .65 + light * (.75 + 2.1 * highlight)) * depth;
+  vec3 inkLight = vec3(6., 32., 31.) / 255.;
+  vec3 turqLight = vec3(0., 143., 137.) / 255.;
+  vec3 magLight = vec3(214., 21., 108.) / 255.;
+  vec3 inkDark = vec3(226., 251., 249.) / 255.;
+  vec3 turqDark = vec3(40., 242., 232.) / 255.;
+  vec3 magDark = vec3(255., 51., 146.) / 255.;
+  vec3 ink = mix(inkLight, inkDark, dark);
+  vec3 turquoise = mix(turqLight, turqDark, dark);
+  vec3 magenta = mix(magLight, magDark, dark);
   vec3 baseCol = mix(turquoise, ink, step(.76, seed.z));
   vec3 finalCol = mix(baseCol, magenta, clamp(accent, 0., 1.));
   if (rocket.w > .8 && solidity > 0. && progress < 1.5) {
@@ -548,7 +560,7 @@ void main() {
     vec3 flame = mix(vec3(1.,.37,.095), vec3(1.,.94,.68), heat);
     finalCol = mix(finalCol, flame, solidity * (1. - light));
   }
-  float alpha = point.w * (trail > 0. ? .22 * warp : 1.);
+  float alpha = point.w * (trail > 0. ? .38 * warp : 1.);
   colorDot = vec4(finalCol, alpha);
 }`;
 
@@ -584,6 +596,7 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     trail: { value: 0 },
     converge: { value: 0 },
     solidity: { value: 0 },
+    dark: { value: 0 },
   };
   const material = new ShaderMaterial({
     uniforms,
@@ -595,7 +608,9 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     fragmentShader,
   });
   const small = () => innerWidth < 760 || matchMedia('(pointer: coarse)').matches;
-  const cloud = new Points(particles(model, small() ? 18500 : 65000), material);
+  let compact = small();
+  let count = compact ? 18500 : 65000;
+  const cloud = new Points(particles(model, count), material);
   cloud.frustumCulled = false;
   const models = modelos(rotorCenters, ROCKET_TILT, DRONE_PITCH);
   scene.add(cloud, models.root);
@@ -663,23 +678,26 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
   }
 
   function resize(w: number, h: number) {
-    const count = small() ? 18500 : 65000;
+    compact = small();
+    count = compact ? 18500 : 65000;
     if (cloud.geometry.getAttribute('position').count < count) {
       cloud.geometry.dispose();
       cloud.geometry = particles(model, count);
     }
     cloud.geometry.setDrawRange(0, count);
     screen.set(w, h);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, small() ? 1.75 : 1.5));
+    const pixelBudget = Math.sqrt(3_000_000 / Math.max(1, w * h));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5, pixelBudget));
     renderer.setSize(w, h, false);
   }
 
-  function paint(time: number, journey: number, tilt: number, span: number, center: number, convergeVal: number, phase: number, impulse: number) {
+  function paint(time: number, journey: number, tilt: number, span: number, center: number, convergeVal: number, phase: number, impulse: number, darkMix = 0) {
     const { x: w, y: h } = screen;
     uniforms.progress.value = journey;
     uniforms.clockTime.value = time;
     uniforms.converge.value = convergeVal;
-    uniforms.dotSize.value = renderer.getPixelRatio() * (small() ? 0.96 : Math.max(0.8, Math.min(1.55, span / 585)));
+    uniforms.dark.value = darkMix;
+    uniforms.dotSize.value = renderer.getPixelRatio() * (compact ? 0.96 : Math.max(0.8, Math.min(1.55, span / 585)));
 
     // Preparar la siguiente figura ya separada, sin saltos al cruzar de sección.
     const chapter = Math.round(journey);
@@ -724,12 +742,18 @@ export function montar(canvas: HTMLCanvasElement, model: SVGElement) {
     camera.setViewOffset(w, h, 0, h * 0.5 - center, w, h);
     renderer.autoClear = true;
     if (zoom > 0.03) {
+      // La distribución es aleatoria. Cada estela usa una muestra distinta del 20 %.
+      const sample = Math.floor(count / 5);
+      let start = 0;
       for (const tail of [0.062, 0.03]) {
+        cloud.geometry.setDrawRange(start, sample);
+        start += sample;
         uniforms.trail.value = tail;
         renderer.render(scene, camera);
         models.root.visible = false;
         renderer.autoClear = false;
       }
+      cloud.geometry.setDrawRange(0, count);
     }
     uniforms.trail.value = 0;
     renderer.render(scene, camera);
