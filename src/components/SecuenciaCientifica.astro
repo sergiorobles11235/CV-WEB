@@ -2,6 +2,7 @@
 import '../styles/cine.css';
 
 interface Props {
+  inmersiva?: boolean;
   id: string;
   scene: 'red' | 'tesis';
   eyebrow: string;
@@ -10,9 +11,20 @@ interface Props {
   steps: { label: string; title: string; text: string; at: number }[];
   next: { href: string; label: string };
 }
-const { id, scene, eyebrow, label, caption, steps, next } = Astro.props;
+const { inmersiva, id, scene, eyebrow, label, caption, steps, next } = Astro.props;
 const count = String(steps.length).padStart(2, '0');
 ---
+{inmersiva ? (
+  <figure class="medio estudio">
+    <div class="monitor">
+      <canvas width="1080" height="720" role="img" aria-label={label}></canvas>
+      <div class="paso" aria-hidden="true">
+        {steps.map(step => <span data-at={step.at} hidden>{step.label}</span>)}
+      </div>
+    </div>
+    <figcaption>{caption}</figcaption>
+  </figure>
+) : (
 <section id={id} class="film" aria-label={label} data-sequence={scene} style={`--shots: ${steps.length}`}>
   <div class="film-stage" data-stage>
     <div class="wrap film-layout">
@@ -43,6 +55,7 @@ const count = String(steps.length).padStart(2, '0');
     </div>
   </div>
 </section>
+)}
 <script>
   import { initSecuencias } from '../scripts/secuencias';
   initSecuencias();

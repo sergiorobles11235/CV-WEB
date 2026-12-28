@@ -5,14 +5,14 @@ export const procesoPasos: ProcesoPaso[] = [
     titulo: 'Densidad adaptable',
     decision: 'El tamaño de pantalla determina el presupuesto de partículas.',
     evidencia:
-      'Al iniciar, la portada usa 24 000 puntos en pantallas compactas o táctiles y 62 000 en pantallas amplias.',
+      'Al iniciar, la portada usa 18 500 puntos en pantallas de menos de 760 píxeles de ancho o con un puntero de baja precisión, y 65 000 en las demás.',
   },
   {
     fase: 'Movimiento',
     titulo: 'Control de la animación',
     decision: 'El desplazamiento se mantiene bajo el control del navegador.',
     evidencia:
-      'Con movimiento reducido, la escena abre en pausa y los cambios de figura son inmediatos.',
+      'Con movimiento reducido, las figuras se muestran como ilustraciones fijas y todas las explicaciones están disponibles en orden.',
   },
   {
     fase: 'Validación',

@@ -181,7 +181,7 @@ export function createFilm(ctx: CanvasRenderingContext2D) {
   }
   function project(p: number, tilt: number) {
     pixels.fill(ink);
-    const yaw = (p - 0.426) * 5.4 * tilt;
+    const yaw = (p - 0.426) * 8.4 * tilt;
     const s = Math.sin(yaw),
       c = Math.cos(yaw),
       pitch = tilt * 1.04;

@@ -1,68 +1,102 @@
 ---
-import { Image } from 'astro:assets';
-import Sergio from '../assets/sergio.jpeg';
-import Cimat from '../assets/cimat.jpeg';
-import Futbot from '../assets/futbot.jpeg';
-import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Icono from '../components/Icono.astro';
-import Tarjeta from '../components/Tarjeta.astro';
-import TrayectoriaAcademica from '../components/TrayectoriaAcademica.astro';
-import VisorPercepcion from '../components/VisorPercepcion.astro';
-import SecuenciaCientifica from '../components/SecuenciaCientifica.astro';
-import { red } from '../data/secuencias';
-import { perfil } from '../data/perfil';
+import '../styles/inmersion.css';
+import titulo from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
+import cuerpo from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import { url } from '../lib/urls';
+import { paradas } from '../data/paradas';
 import { proyectos } from '../data/proyectos';
+import Figura from '../components/Figura.astro';
+import VisorPercepcion from '../components/VisorPercepcion.astro';
+import sitio from '../assets/preview-tensoria.webp';
+import { perfil } from '../data/perfil';
+import Icono from '../components/Icono.astro';
+const correo = 'mailto:' + perfil.correoAutorizado;
+const grupo = 'https://sergiorobles11235.github.io/grupo-tensor-ia/';
 ---
-<Base title="Sergio Robles — Inteligencia artificial, visión y robótica" description={perfil.titular} fondo>
-  <Hero/>
-  <section id="perfil" class="wrap section split profile">
-    <figure class="portrait">
-      <Image src={Sergio} widths={[480,820,1100]} sizes="(max-width:760px) 90vw, 36vw" alt="Sergio Robles" format="webp"/>
-      <figcaption><Icono name="pin" size={16}/> {perfil.ubicacion}</figcaption>
-    </figure>
-    <div class="copy" data-enter="profile">
-      <p class="eyebrow">Sobre mí</p>
-      <h2>De la física a la inteligencia artificial</h2>
-      <p>{perfil.resumen}</p>
-      <p>Hoy curso la Maestría en Ciencias con Orientación en Robótica en el CIMAT. En mi tesis investigo cómo un dron puede elegir dónde aterrizar de emergencia a partir de la imagen de una sola cámara.</p>
-      <a class="link" href="#percepcion">Ver mi investigación <Icono name="down"/></a>
-    </div>
-  </section>
-  <SecuenciaCientifica id="red" scene="red" eyebrow="Laboratorio · Inteligencia artificial"
-    label="Visión por computadora" caption="Capas de partículas en 3D. Filtro de Sobel y reducción calculados. Detección ilustrativa."
-    steps={red} next={{ href: '#percepcion', label: 'Ver la aplicación en mi tesis ↓' }} />
-  <VisorPercepcion/>
-  <section id="proyectos" class="section wrap">
-    <div class="head" data-enter><h2>Proyectos</h2></div>
-    <div class="project-grid">
-      {proyectos.map((p,index)=><Tarjeta proyecto={p} index={index}/>)}
-    </div>
-  </section>
-  <TrayectoriaAcademica/>
-  <section class="wrap section" id="maestria">
-    <div class="split team-copy">
-      <div data-enter><p class="eyebrow">Robótica · CIMAT Zacatecas</p><h2>Robótica en equipo</h2></div>
-      <p data-enter>La robótica también se aprende en la cancha. Participé con el equipo de la maestría en la Copa FutBotMX, donde la programación, la mecánica y el trabajo en equipo se encuentran en un mismo juego.</p>
-    </div>
-    <div class="photos">
-      <figure><Image src={Futbot} format="webp" widths={[540,900,1340]} sizes="(max-width:760px) 90vw, 55vw" alt="Equipo de la maestría con la bandera de la Copa FutBotMX"/><figcaption>Copa FutBotMX</figcaption></figure>
-      <figure><Image src={Cimat} format="webp" widths={[440,720,980]} sizes="(max-width:760px) 75vw, 32vw" alt="Integrantes del equipo frente al edificio del CIMAT en Zacatecas"/><figcaption>Maestría en Robótica, CIMAT</figcaption></figure>
-    </div>
-  </section>
-  <section id="contacto" class="section">
-    <div class="wrap copy">
-      <p class="eyebrow">Contacto</p>
-      <h2>Hablemos de IA y robótica.</h2>
-      <p>Me interesa colaborar en investigación, visión por computadora y visualización interactiva.</p>
-      <div class="actions">
-        <a class="btn primary" href={'mailto:'+perfil.correoAutorizado}><Icono name="mail"/>Enviar correo</a>
-        {perfil.contactos.map(link=><a class="btn" href={link.href} target="_blank" rel="noopener noreferrer">{link.etiqueta} <Icono name="external" size={16}/></a>)}
-      </div>
-      <p class="email">{perfil.correoAutorizado}</p>
-    </div>
-  </section>
-  <aside id="laboratorio" class="wrap motion-note">
-    <p><strong>Atractor de Lorenz.</strong> La figura de dos lóbulos que aparece en el fondo surge al resolver tres ecuaciones diferenciales. Trayectorias que parten casi del mismo punto pueden separarse mucho con el tiempo.</p>
-  </aside>
-</Base>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('inmersivo');
+        setTimeout(() => {
+          if (!document.documentElement.classList.contains('lista')) document.documentElement.classList.remove('inmersivo');
+        }, 4500);
+      }
+    </script>
+    <meta name="theme-color" content="#F5FBFA"/>
+    <title>Sergio Robles — Física, datos y visión por computadora</title>
+    <meta name="description" content={paradas[0].frase}/>
+    <link rel="icon" href={url('favicon.svg')}/>
+    <link rel="canonical" href={new URL(url(), Astro.site)}/>
+    {[titulo, cuerpo].map(href => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous"/>)}
+  </head>
+  <body>
+    <div class="avance" aria-hidden="true"></div>
+    <a href="#paradas" class="salto">Ir al menú de secciones</a>
+    <header class="herramientas">
+      <details id="proyectos">
+        <summary><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          {[2,11].map(x=>[2,11].map(y=><rect x={x} y={y} width="6.5" height="6.5" rx="1.4"/>))}
+        </svg>Proyectos</summary>
+        <div>
+          {proyectos.map(p => <a href={url('proyectos/'+p.slug)}>{p.titulo}<Icono name="arrow" size={17}/></a>)}
+        </div>
+      </details>
+      <button type="button" data-pausa hidden>
+        <Icono name="pause"/><Icono name="play"/><span>Pausar</span>
+      </button>
+    </header>
+    <canvas id="escenario" aria-hidden="true"></canvas>
+    <svg id="enlaces" aria-hidden="true">
+      {[0,1,2].map(()=> <g visibility="hidden"><path/><circle r="11"/><circle r="5"/></g>)}
+    </svg>
+    <main>
+      {paradas.map(({id, titulo, frase, fondo, notas}, i) => (
+        <section id={id} aria-labelledby={'titulo-'+id} class:list={['parada', { activa: i === 0 }]}>
+          <div class="vista">
+            <div class="palabra" aria-hidden="true">{fondo}</div>
+            <div class="encabezado">
+              {i === 0 ? <h1 id={'titulo-'+id}>{titulo}</h1> : <h2 id={'titulo-'+id}>{titulo}</h2>}
+              <p>{frase}</p>
+            </div>
+            {(i < 3 || id === 'contacto') && <div class="figura" aria-hidden="true"><Figura index={i}/></div>}
+            {id === 'web' && (
+              <figure class="medio sitio">
+                <div class="barra-sitio" aria-hidden="true"><i></i><i></i><i></i>Grupo TensorIA</div>
+                <img src={sitio.src} width={sitio.width} height={sitio.height} loading="lazy"
+                  alt="Captura de la página de Grupo TensorIA, laboratorio y consultoría de inteligencia artificial."/>
+              </figure>
+            )}
+            {id === 'investigacion' && <VisorPercepcion inmersiva/>}
+            {notas.length > 0 && <dl>{notas.map(([etiqueta, texto])=>(
+              <div class="nota">
+                <dt>{etiqueta}</dt>
+                <dd>{texto}</dd>
+              </div>
+            ))}</dl>}
+            {i >= 3 && <div class="acciones">
+              {id === 'web' && <a href={grupo}>Visitar Grupo TensorIA <Icono name="external"/></a>}
+              {id === 'investigacion' && <a href={url('proyectos/percepcion-robotica-cimat')}>Leer sobre mi tesis <Icono name="arrow"/></a>}
+              {id === 'trayectoria' && perfil.cv && <a href={url(perfil.cv.ruta)} download>{perfil.cv.etiqueta} <Icono name="down"/></a>}
+              {id === 'contacto' && <>
+                <a href={correo + '?subject=' + encodeURIComponent('Quiero una página web')}>Pedir una página <Icono name="arrow"/></a>
+                <a href={correo}><Icono name="mail"/> Correo</a>
+                {perfil.contactos.map(({ href, etiqueta }) => <a href={href}>{etiqueta} <Icono name="external" size={16}/></a>)}
+              </>}
+            </div>}
+          </div>
+        </section>
+      ))}
+    </main>
+    <nav id="paradas" aria-label="Secciones" tabindex="-1">
+      {paradas.map(({id,menu})=><a href={'#'+id}>{menu}</a>)}
+    </nav>
+    <script>
+      import { iniciar } from '../scripts/inmersion';
+      iniciar();
+    </script>
+  </body>
+</html>

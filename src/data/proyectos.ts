@@ -22,9 +22,9 @@ export const proyectos: Proyecto[] = [
     contexto: 'Frontend · Gráficos interactivos',
     pregunta: '¿Cómo transformar una nube de partículas sin interrumpir la lectura del currículum?',
     aporte:
-      'Construí este portafolio con Astro y TypeScript. La misma nube de puntos dibuja un cerebro, el atractor de Lorenz, capas de visión y un relieve a medida que se recorre el CV.',
+      'Construí este portafolio con Astro y TypeScript. La misma nube de puntos dibuja un cerebro, el atractor de Lorenz y una red neuronal a medida que se recorre el portafolio.',
     metodo:
-      'El shader de vértices de Three.js transforma las partículas con el scroll y las mantiene en movimiento entre secciones. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles, el arrastre horizontal gira la cámara y el vertical desliza la página. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
+      'El shader de vértices de Three.js transforma las partículas con el scroll y las mantiene en movimiento entre secciones. Las trayectorias de Lorenz se calculan con Runge–Kutta de cuarto orden. En pantallas táctiles las partículas se apartan del dedo. Las explicaciones se muestran de una en una cuando el espacio es limitado. La animación se detiene con la pausa o al ocultar la pestaña. Usé asistencia de IA durante el desarrollo y revisé la composición en distintos tamaños de pantalla.',
     limites:
       'El modelo cerebral es una interpretación artística. Los dispositivos sin WebGL conservan una ilustración vectorial y el contenido curricular en HTML.',
     enlaces: [{ etiqueta: 'Volver a la escena', href: '#inicio' }],
@@ -40,7 +40,7 @@ export const proyectos: Proyecto[] = [
     metodo:
       'En los congresos usé pósteres para exponer el razonamiento, las hipótesis y las preguntas abiertas. En el taller combiné coordinación técnica y diseño asistido por computadora. También participé en tres ediciones de Expo-Ciencias LUMAT.',
     limites:
-      'Las ponencias corresponden a trabajos de formación. El atractor del fondo ilustra la sensibilidad a las condiciones iniciales de un sistema dinámico.',
-    enlaces: [{ etiqueta: 'Ver la nota sobre el atractor', href: '#laboratorio' }],
+      'Las ponencias corresponden a trabajos de formación.',
+    enlaces: [{ etiqueta: 'Ver mis habilidades en física', href: '#laboratorio' }],
   },
 ];

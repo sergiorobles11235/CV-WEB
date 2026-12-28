@@ -1,8 +1,8 @@
 ---
 import SecuenciaCientifica from './SecuenciaCientifica.astro';
 import { url } from '../lib/urls';
-interface Props { detalle?: boolean }
-const { detalle = false } = Astro.props;
+interface Props { detalle?: boolean; inmersiva?: boolean }
+const { detalle = false, inmersiva = false } = Astro.props;
 const steps = [
   ['RGB','Una sola cámara','Desde el aire, una azotea y un claro pueden parecer igual de planos. ¿Cómo distinguirlos antes de aterrizar?'],
   ['Profundidad','Medir el relieve','En mi tesis uso Depth Anything para estimar profundidad relativa. En esta simulación, los tonos cálidos indican superficies más cercanas a la cámara.'],
@@ -14,7 +14,7 @@ const steps = [
 const stages = [0, .15, .32, .51, .675, .85];
 const shots = steps.map(([label, title, text], index) => ({ label, title, text, at: stages[index] }));
 ---
-{!detalle && (
+{!detalle && !inmersiva && (
   <div class="thesis-intro">
     <div class="wrap thesis-question">
       <p class="eyebrow">Tesis · ViVa-SAFELAND</p>
@@ -23,7 +23,7 @@ const shots = steps.map(([label, title, text], index) => ({ label, title, text, 
     </div>
   </div>
 )}
-<SecuenciaCientifica id="percepcion" scene="tesis" eyebrow="Tesis · ViVa-SAFELAND"
+<SecuenciaCientifica {inmersiva} id="percepcion" scene="tesis" eyebrow="Tesis · ViVa-SAFELAND"
   label="Percepción aérea" caption="Simulación ilustrativa con datos sintéticos. No muestra resultados de la tesis."
   steps={shots}
   next={detalle ? { href: url('#proyectos'), label: 'Volver a proyectos ↗' } :

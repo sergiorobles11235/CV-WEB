@@ -83,8 +83,12 @@ export const perfil: Perfil = {
       descripcion: 'Perfil profesional y contacto directo',
       externo: true,
     },
+    {
+      etiqueta: 'GitHub',
+      href: 'https://github.com/sergiorobles11235',
+      externo: true,
+    },
   ],
   correoAutorizado: 'sergiobernardo.roblesdelgado@fisica.uaz.edu.mx',
-  // Agregar únicamente cuando exista una versión pública sanitizada sin datos privados en public/cv/.
-  cv: undefined,
+  cv: { etiqueta: 'Descargar CV', ruta: 'cv/CV-Sergio-Robles.pdf', bytes: 11787 },
 };

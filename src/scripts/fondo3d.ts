@@ -5,9 +5,9 @@ import {
 } from 'three';
 import { integrateLorenz } from './lorenz';
 
-const TRAJECTORIES = 6;
-const SAMPLES = 4096;
-const ROW_WIDTH = 1024;
+export const TRAJECTORIES = 6;
+export const SAMPLES = 4096;
+export const ROW_WIDTH = 1024;
 const SKIP = 480;
 
 export interface FondoFrame {
@@ -23,7 +23,7 @@ export interface FondoFrame {
 }
 
 // The silhouette and fissures determine the thickness and density of the cortex.
-function cortex(model: SVGElement) {
+export function cortex(model: SVGElement) {
   const maskCanvas = document.createElement('canvas');
   maskCanvas.width = 600;
   maskCanvas.height = 480;
@@ -119,7 +119,7 @@ function buildGeometry(model: SVGElement, count: number) {
   return { geometry, wires };
 }
 
-function sampleLorenz() {
+export function sampleLorenz() {
   const texels = new Float32Array(TRAJECTORIES * SAMPLES * 4);
   for (let track = 0; track < TRAJECTORIES; track++) {
     const history = integrateLorenz([1 + track * .004, 1 - track * .003, 1], SKIP + SAMPLES - 1, .009);

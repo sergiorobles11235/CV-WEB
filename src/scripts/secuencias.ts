@@ -6,6 +6,39 @@ const scenes: Record<string, (ctx: CanvasRenderingContext2D) => Promise<Draw>> =
   tesis: async (ctx) => (await import('./terreno')).createFilm(ctx),
 };
 
+// El escenario inmersivo ya calcula el avance de la cámara. No crea un segundo bucle.
+export function visorTesis(figure: HTMLElement) {
+  const canvas = figure.querySelector('canvas')!;
+  const labels = [...figure.querySelectorAll<HTMLElement>('[data-at]')];
+  let target = 0;
+  let previous = -1;
+  let draw: Draw | undefined;
+  let requested = false;
+  function render() {
+    if (!draw || target === previous || document.hidden) return;
+    const index = labels.findLastIndex(label => Number(label.dataset.at) <= target);
+    labels.forEach((label, i) => { label.hidden = i !== index; });
+    canvas.setAttribute('aria-label', 'Simulación de aterrizaje · ' + labels[index].textContent);
+    draw(target);
+    previous = target;
+  }
+  document.addEventListener('visibilitychange', render);
+  return (progress: number) => {
+    target = progress;
+    if (requested) return render();
+    requested = true;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) { figure.hidden = true; return; }
+    scenes.tesis(ctx).then(paint => {
+      draw = paint;
+      render();
+    }).catch(error => {
+      figure.hidden = true;
+      console.warn('La tesis sigue disponible en texto.', error);
+    });
+  };
+}
+
 function mount(section: HTMLElement) {
   if (section.dataset.mounted === 'true') return;
   const scene = scenes[section.dataset.sequence ?? ''];

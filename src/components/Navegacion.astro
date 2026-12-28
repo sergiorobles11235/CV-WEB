@@ -1,8 +1,9 @@
 ---
+import { perfil } from '../data/perfil';
 import { url } from '../lib/urls';
 import AtmosferaToggle from './AtmosferaToggle.astro';
 import Icono from './Icono.astro';
-const links = [['inicio','Inicio'],['perfil','Sobre mí'],['percepcion','Tesis'],['proyectos','Proyectos'],['cv','Trayectoria']];
+const links = [['inicio','Inicio'],['laboratorio','Física'],['datos','Datos'],['proyectos','Proyectos']];
 ---
 <header class="top">
   <div class="wrap bar">
@@ -15,12 +16,12 @@ const links = [['inicio','Inicio'],['perfil','Sobre mí'],['percepcion','Tesis']
     </a>
     <nav aria-label="Principal" id="menu">
       {links.map(([id,title]) => <a href={url('#'+id)} data-nav={id}>{title}</a>)}
-      <a class="compact" href={url('#contacto')}>Contacto</a>
+      <a class="compact" href={'mailto:'+perfil.correoAutorizado}>Contacto</a>
     </nav>
     <div class="bar-tools">
       <AtmosferaToggle/>
       <button type="button" class="icon-btn fondo-toggle" data-fondo-toggle aria-label="Pausar animación de fondo" hidden><Icono name="pause" size={16}/><Icono name="play" size={16}/></button>
-      <a class="contact-link" href={url('#contacto')}>Contacto <Icono name="external" size={16}/></a>
+      <a class="contact-link" href={'mailto:'+perfil.correoAutorizado}>Contacto <Icono name="external" size={16}/></a>
       <button type="button" class="icon-btn compact" data-menu aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden><Icono name="menu"/><Icono name="close"/></button>
     </div>
   </div>
