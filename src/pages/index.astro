@@ -68,6 +68,7 @@ const segmentos = (texto: string) =>
     <main>
       {paradas.map(({id, titulo, frase, fondo, cintas, notas, oscuro, telemetria}, i) => (
         <section id={id} data-tema={oscuro ? 'oscuro' : 'claro'} aria-labelledby={'titulo-'+id} class:list={['parada', { activa: i === 0 }]}>
+          {notas.map(() => <span class="paso-movil" aria-hidden="true"></span>)}
           {id === 'contacto' ? <Contacto {titulo} {frase}/> : <div class="vista">
             <div class="palabra" aria-hidden="true">{fondo}</div>
             <div class="encabezado">
@@ -118,6 +119,7 @@ const segmentos = (texto: string) =>
                         <span class="nota-cat">{etiqueta}</span>
                       </span>
                       <span class="nota-toggle" aria-hidden="true">+</span>
+                      <span class="nota-paso paso-contador">{k + 1}/{notas.length}</span>
                     </span>
                     <span class="nota-skill">{skill}</span>
                   </button>

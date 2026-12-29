@@ -36,6 +36,7 @@ export function iniciar() {
   }));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 960px), (max-aspect-ratio: 1/1)');
+  const phone = matchMedia('(max-width: 680px)');
   const compact = matchMedia('(max-height: 570px), (max-width: 680px) and (max-height: 610px)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   let engine: Awaited<ReturnType<typeof montar>> | undefined;
@@ -245,7 +246,8 @@ export function iniciar() {
     const position = phase * count;
     milestone = Math.min(Math.max(0, count - 1), Math.floor(position));
     if (isConvergence) {
-      converge = tramo(0.02, 0.94, phase);
+      // En pantallas estrechas las primeras corrientes quedan fuera del encuadre.
+      converge = phone.matches ? 0.46 + 0.54 * tramo(0, 0.89, phase) : tramo(0.02, 0.94, phase);
     } else {
       converge = active > 5 ? 1 : 0;
     }
@@ -306,7 +308,9 @@ export function iniciar() {
     span = isConvergence
       ? Math.min(width * 0.96, space * 1.38)
       : Math.min(room * (mobile ? 1 : 1.08), space * 1.24);
-    canvas.style.maskImage = `linear-gradient(transparent ${top - 44}px, #000 ${top + 18}px, #000 ${bottom - 4}px, transparent ${bottom + 48}px)`;
+    canvas.style.maskImage = phone.matches
+      ? `linear-gradient(transparent ${top}px, #000 ${top + 18}px, #000 ${bottom - 12}px, transparent ${bottom}px)`
+      : `linear-gradient(transparent ${top - 44}px, #000 ${top + 18}px, #000 ${bottom - 4}px, transparent ${bottom + 48}px)`;
     center = (top + bottom) / 2;
 
     mediaBounds = undefined;
@@ -355,14 +359,19 @@ export function iniciar() {
       root.classList.add('lista');
       return;
     }
-    // En reposo basta con 30 fps. El scroll y el puntero recuperan la frecuencia de pantalla.
-    if (!paused && now > interactiveUntil && now - last < 1000 / 30 - 2) {
+    // En teléfono solo la presentación se mueve sola. El resto sigue el scroll.
+    const still = paused || (phone.matches && (scrollY > 0 || time >= 2.4));
+    if (!still && now > interactiveUntil && now - last < 1000 / 30 - 2) {
       schedule();
       return;
     }
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    if (!paused) {
+    if (phone.matches) {
+      if (!still) time += dt;
+      impulse = radius = 0;
+      engine.cursor.set(0, 0, 0);
+    } else if (!paused) {
       time += dt;
       // Solo el impulso se amortigua. El encaje responde directamente al scroll.
       const delta = (scrollY - lastScroll) / Math.max(1, height);
@@ -381,7 +390,7 @@ export function iniciar() {
     // Dos bloques idénticos por fila. Al recorrer la mitad, el segundo ocupa el lugar del primero.
     const ribbons = stops[active].ribbons;
     const travel = time / 105 + phase * 0.28 + active * 0.11;
-    ribbons.forEach((ribbon, k) => {
+    if (!phone.matches) ribbons.forEach((ribbon, k) => {
       const direction = k % 2 ? -1 : 1;
       const speed = 0.8 + (k % 3) * 0.22;
       const start = narrow.matches && k === ribbons.length - 1 ? 0 : ribbonStarts[k] ?? 0;
@@ -389,7 +398,7 @@ export function iniciar() {
       ribbon.style.transform = 'translate3d(' + (-50 * (offset - Math.floor(offset))) + '%,0,0)';
     });
     try {
-      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse, darkMix, paused);
+      engine.paint(time, journey, tilt, Math.max(span, 1), center, converge, phase, impulse, darkMix, still);
       const isConvergence = stops[active].section.id === 'convergencia';
       links.forEach((link, k) => {
         const rect = noteRects[k];
@@ -436,7 +445,7 @@ export function iniciar() {
       fallback(error);
       return;
     }
-    if (!paused) schedule();
+    if (!still) schedule();
   }
 
   function fallback(error: unknown) {
@@ -498,7 +507,7 @@ export function iniciar() {
     invalidate();
   });
   function point(event: PointerEvent) {
-    if (paused || !event.isPrimary || active === stops.length - 1) return;
+    if (phone.matches || paused || !event.isPrimary || active === stops.length - 1) return;
     interactiveUntil = performance.now() + 800;
     if (event.target instanceof Element && event.target.closest('button, a, summary, .nota')) {
       radius = 0;

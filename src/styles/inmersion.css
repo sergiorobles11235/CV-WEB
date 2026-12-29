@@ -122,7 +122,7 @@ nav {
   width: max-content;
 }
 nav a { padding-inline: clamp(.72rem, 1.6vw, 1.45rem); white-space: nowrap; }
-.nav-punto { display: none; }
+.nav-punto, .paso-movil, .paso-contador { display: none; }
 nav a:hover, .herramientas .marca:hover, .herramientas button:hover, .herramientas summary:hover { background: var(--tinta); color: white; }
 nav a[aria-current] { background: var(--rosa); color: white; }
 .encabezado { text-align: center; text-wrap: balance; }
@@ -936,12 +936,15 @@ html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
 }
 @media (max-width: 680px) {
   :root {
-    --menu: 46px;
+    --menu: 50px;
     --pie: calc(.75rem + env(safe-area-inset-bottom));
     --separacion: 10px;
   }
+  .herramientas-izq { width: 100%; justify-content: space-between; }
+  .herramientas [data-pausa] { display: none; }
+  .herramientas details[open] > div { right: 0; }
   .herramientas .marca span { display: none; }
-  .herramientas .marca { padding: 0; width: 44px; justify-content: center; }
+  .herramientas .marca { padding: 0; width: 44px; justify-content: center; border: 0; }
   html:not(.inmersivo) :is(h1,h2) { font-size: min(8.4vw, 2.4rem); }
   nav {
     flex-wrap: nowrap;
@@ -955,8 +958,8 @@ html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
   }
   nav a {
     flex: 0 0 auto;
-    min-height: 36px;
-    min-width: 28px;
+    min-height: 40px;
+    min-width: clamp(28px, 9vw, 40px);
     padding: 0;
     border-radius: 999px;
     position: relative;
@@ -972,6 +975,11 @@ html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
   }
   html.inmersivo[data-tema="oscuro"] nav a:not([aria-current]) .nav-punto {
     opacity: .48;
+  }
+  /* El toque anterior no debe seguir marcado al avanzar con el dedo. */
+  @media (hover: none) {
+    html.inmersivo[data-tema] nav a:not([aria-current]):hover,
+    html:not(.inmersivo) nav a:hover { background: transparent; color: inherit; }
   }
   nav a:not([aria-current]) .nav-etiqueta {
     position: absolute;
@@ -1000,28 +1008,54 @@ html.inmersivo[data-tema="oscuro"] .acciones a:first-child:hover {
     overflow: visible;
     clip-path: none;
   }
-  .inmersivo .telemetria { display: none; }
-  .inmersivo .cintas { opacity: .42; }
-  .inmersivo .cinta:nth-child(even) { display: none; }
-  .inmersivo .encabezado { top: calc(3.9rem + env(safe-area-inset-top)); }
+  .inmersivo :is(.telemetria, .cintas, .palabra) { display: none; }
+  .inmersivo.final #enlaces { display: none; }
+  .inmersivo .encabezado { top: calc(clamp(4.4rem, 10svh, 6rem) + env(safe-area-inset-top)); }
   .inmersivo .encabezado p {
-    font-size: .92rem;
-    line-height: 1.35;
-    margin-top: .45rem;
-    max-width: 34ch;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-top: .65rem;
+    max-width: 36ch;
   }
   .inmersivo .figura { inset: 24% 0 26%; }
   .acciones { gap: .4rem; }
-  .inmersivo .nota {
-    background: rgba(255, 255, 255, .93);
-    padding: .62rem .85rem .68rem .95rem;
-    font-size: .88rem;
-    line-height: 1.38;
+  .inmersivo .nota { font-size: .95rem; line-height: 1.42; transition: opacity .16s ease; }
+  .inmersivo .nota-skill { font-size: .96rem; }
+  .inmersivo .paso-contador { display: inline; }
+  .inmersivo :is(.nota-num, .nota-sep) { display: none; }
+  .inmersivo .nota::before { display: none; }
+  .inmersivo .nota-texto { padding-top: 0; border: 0; }
+  .inmersivo .nota-chips { margin-top: .6rem; }
+  .inmersivo .activa .nota.visible.expandida {
+    border-color: var(--borde);
+    box-shadow: 0 6px 20px #06201f0d;
   }
-  html.inmersivo[data-tema="oscuro"] .nota {
-    background-color: rgba(11, 18, 18, .93);
+  html.inmersivo[data-tema="oscuro"] .activa .nota.visible.expandida {
+    border-color: #5ef2e638;
+    box-shadow: none;
   }
-  .nota-skill { font-size: .88rem; }
+  #enlaces g.destacado path { stroke-width: 1.35; }
+}
+@media screen and (max-width: 680px) {
+  /* Un destino por tarjeta, incluso si la vista de su sección está oculta. */
+  html.inmersivo { scroll-snap-type: y mandatory; scroll-padding: 0; }
+  html.inmersivo:not(.pausa) { scroll-behavior: auto; }
+  .inmersivo .parada { display: flex; flex-direction: column; }
+  .inmersivo .paso-movil {
+    display: block;
+    flex: 1;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .inmersivo #contacto { height: calc(100dvh + 20svh); }
+  .inmersivo #contacto::before {
+    content: '';
+    margin-top: auto;
+    height: 100dvh;
+    scroll-snap-align: start;
+  }
+  .inmersivo:not(.pausa) .activa:not(#inicio) :is(.titulo-linea, .encabezado p) { animation: none; }
 }
 @media (max-height: 660px) {
   :root { --separacion: 7px; }
