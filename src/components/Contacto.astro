@@ -8,22 +8,36 @@ const { titulo, frase } = Astro.props;
 const correo = perfil.correoAutorizado;
 const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198 299 230 252';
 ---
+<svg class="defs-vuelo" width="0" height="0" aria-hidden="true" fill="none">
+  <defs>
+    <linearGradient id="ala" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d2fff6"/><stop offset="1" stop-color="#22b2aa"/>
+    </linearGradient>
+    <linearGradient id="pliegue" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#00716f"/><stop offset="1" stop-color="#0daea4"/>
+    </linearGradient>
+    <g id="avion-papel">
+      <g stroke="#075653" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M83 194 444 78 183 238Z" fill="url(#ala)"/>
+        <path d="M183 238 444 78 206 302Z" fill="url(#pliegue)"/>
+        <path d="M206 302 231 253 296 280Z" fill="#073c3b"/>
+        <path d="M231 253 444 78 356 341Z" fill="url(#ala)"/>
+      </g>
+      <path d="M237 252 437 86 354 335" stroke="#edfffc" stroke-width="2"/>
+      <path d="M96 194 425 86" stroke="#edfffc" stroke-width="2"/>
+    </g>
+  </defs>
+</svg>
+<svg class="vuelo-pantalla" data-vuelo-pantalla aria-hidden="true" fill="none">
+  <use data-avion href="#avion-papel"/>
+</svg>
 <div class="vista cierre">
   <div class="firma">
     <svg class="vuelo" viewBox="0 0 500 470" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="ala" x1="0" y1="0" x2="1" y2="1">
-          <stop stop-color="#d2fff6"/><stop offset="1" stop-color="#22b2aa"/>
-        </linearGradient>
-        <linearGradient id="pliegue" x1="0" y1="1" x2="1" y2="0">
-          <stop stop-color="#00716f"/><stop offset="1" stop-color="#0daea4"/>
-        </linearGradient>
         <pattern id="puntos" width="16" height="16" patternUnits="userSpaceOnUse">
           <circle cx="8" cy="8" r="1.25" fill="#008f89" opacity=".24"/>
         </pattern>
-        <mask id="revelar-vuelo" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="470">
-          <path data-ruta-vuelo d={ruta} pathLength="1" stroke="white" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 1"/>
-        </mask>
       </defs>
       <circle cx="257" cy="230" r="201" fill="url(#puntos)" />
       <g stroke="#008f89" stroke-opacity=".36">
@@ -32,20 +46,10 @@ const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198
         <path d="M257 11v438M38 230h438" stroke-dasharray="9 6 1 6"/>
         <path d="M245 29h24M245 431h24M56 218v24M458 218v24" stroke-width="2"/>
       </g>
-      <path d={ruta} stroke="#d6156c" stroke-opacity=".15" stroke-width="2"/>
-      <path d={ruta} mask="url(#revelar-vuelo)" stroke="#d6156c" stroke-dasharray="6 7" stroke-linecap="round" stroke-width="3"/>
+      <path class="estela" d={ruta} stroke="#d6156c" stroke-dasharray="6 7" stroke-linecap="round" stroke-width="3"/>
       <circle cx="32" cy="362" r="6" fill="#d6156c"/>
       <circle cx="32" cy="362" r="12" stroke="#d6156c" opacity=".4"/>
-      <g data-avion>
-        <g stroke="#075653" stroke-width="1.6" stroke-linejoin="round">
-          <path d="M83 194 444 78 183 238Z" fill="url(#ala)"/>
-          <path d="M183 238 444 78 206 302Z" fill="url(#pliegue)"/>
-          <path d="M206 302 231 253 296 280Z" fill="#073c3b"/>
-          <path d="M231 253 444 78 356 341Z" fill="url(#ala)"/>
-        </g>
-        <path d="M237 252 437 86 354 335" stroke="#edfffc" stroke-width="2"/>
-        <path d="M96 194 425 86" stroke="#edfffc" stroke-width="2"/>
-      </g>
+      <use data-aterrizaje href="#avion-papel"/>
     </svg>
     <div class="datos">
       <div class="fin">
@@ -105,6 +109,20 @@ const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198
 
 <style>
   .cierre { color: var(--tinta); }
+  .defs-vuelo { position: absolute; }
+  .vuelo-pantalla {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  :global(.en-vuelo) .vuelo-pantalla { display: block; }
+  :global(.en-vuelo) [data-aterrizaje] { visibility: hidden; }
+  :global(.en-vuelo) .estela { opacity: .18; }
+  @media print { .vuelo-pantalla { display: none; } }
   :global(.inmersivo) .cierre {
     position: fixed;
     inset: 0;
@@ -112,7 +130,6 @@ const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198
     display: grid;
     padding: max(4.6rem, env(safe-area-inset-top)) var(--margen) calc(var(--menu) + var(--pie) + 1rem);
     overflow-y: auto;
-    background: var(--papel);
   }
   :global(.inmersivo .activa) .cierre { pointer-events: auto; }
   .firma {
@@ -159,9 +176,8 @@ const ruta = 'M32 362C82 396 180 411 171 368C165 342 117 356 144 323C162 300 198
   .volver { margin-top: clamp(.75rem, 4svh, 3rem); color: #006a66; width: fit-content; }
   .volver :global(svg) { transform: rotate(180deg); }
   .perfiles a:hover, .volver:hover { text-decoration: underline; text-underline-offset: .25em; }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.inmersivo:not(.pausa) .activa) .firma { animation: llegada .4s ease-out; }
-    @keyframes llegada { from { opacity: 0; transform: translateY(14px); } }
+  :global(.inmersivo:not(.pausa)) .datos:not(:focus-within) {
+    opacity: var(--entrada-contacto, 1);
   }
   @media (max-width: 870px), (max-aspect-ratio: 1/1) {
     .firma { display: flex; flex-direction: column; text-align: center; }

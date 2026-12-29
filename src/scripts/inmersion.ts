@@ -10,13 +10,9 @@ export function iniciar() {
   const bar = document.querySelector<HTMLElement>('.avance')!;
   const menu = document.querySelector<HTMLDetailsElement>('#proyectos')!;
   const pause = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
-  const flightPath = document.querySelector<SVGPathElement>('[data-ruta-vuelo]')!;
-  const plane = document.querySelector<SVGGElement>('[data-avion]')!;
-  const flightLength = flightPath.getTotalLength();
-  const flightEnd = flightPath.getPointAtLength(flightLength);
-  const flightApproach = flightPath.getPointAtLength(flightLength - 1);
-  const endAngle = Math.atan2(flightEnd.y - flightApproach.y, flightEnd.x - flightApproach.x);
-  let flightProgress = -1;
+  const flight = document.querySelector<SVGSVGElement>('[data-vuelo-pantalla]')!;
+  const plane = flight.querySelector<SVGUseElement>('[data-avion]')!;
+  const landing = document.querySelector<SVGUseElement>('[data-aterrizaje]')!;
   const closingTransition = 0.90;
   const stops = [...document.querySelectorAll<HTMLElement>('.parada')].map(section => ({
     section,
@@ -146,17 +142,25 @@ export function iniciar() {
   }
 
   function renderFlight(progress: number) {
-    if (progress === flightProgress) return;
-    flightProgress = progress;
-    const distance = progress * flightLength;
-    const point = flightPath.getPointAtLength(distance);
-    const before = flightPath.getPointAtLength(Math.max(0, distance - 1));
-    const after = flightPath.getPointAtLength(Math.min(flightLength, distance + 1));
-    const angle = (Math.atan2(after.y - before.y, after.x - before.x) - endAngle) * 180 / Math.PI;
-    const scale = 0.24 + 0.76 * progress;
-    plane.setAttribute('transform', progress === 1 ? '' :
-      `translate(${point.x} ${point.y}) rotate(${angle}) scale(${scale}) translate(${-flightEnd.x} ${-flightEnd.y})`);
-    flightPath.setAttribute('stroke-dashoffset', String(1 - progress));
+    const flying = !paused && progress > 0 && progress < 1;
+    root.classList.toggle('en-vuelo', flying);
+    if (!flying) return;
+
+    const arrival = tramo(.76, 1, progress);
+    // El cruce usa coordenadas de pantalla. El último tramo encaja con la ilustración.
+    const t = tramo(0, .76, progress);
+    const crossingX = width * (.22 + .54 * t);
+    const crossingY = height * (.74 - .48 * t - .14 * Math.sin(Math.PI * t));
+    const target = arrival > 0 ? landing.getScreenCTM() : null;
+    const x = target ? crossingX + (target.e + target.a * 230 - crossingX) * arrival : crossingX;
+    const y = target ? crossingY + (target.f + target.d * 252 - crossingY) * arrival : crossingY;
+    const scale = Math.min(width, height) * (.00022 + .00100 * tramo(0, .76, progress));
+    const size = target ? scale + (target.a - scale) * arrival : scale;
+    const roll = (-11 + 42 * Math.sin(t * Math.PI * 1.35)) * (1 - arrival);
+    const tilt = 1 - .32 * Math.abs(Math.sin(Math.PI * t * 1.25)) * (1 - arrival);
+    flight.style.opacity = String(tramo(0, .08, progress));
+    plane.setAttribute('transform',
+      `translate(${x} ${y}) rotate(${roll}) scale(${size} ${size * tilt}) translate(-230 -252)`);
   }
 
   function compose() {
@@ -182,23 +186,34 @@ export function iniciar() {
       themeMeta?.setAttribute('content', stops[active].dark ? '#070b0b' : '#F5FBFA');
     }
     bar.style.transform = 'scaleX(' + limitar(y / starts.at(-1)!) + ')';
-    // El SVG se actualiza con el scroll sin reactivar WebGL.
-    if (active === stops.length - 1) {
-      root.dataset.tema = root.dataset.base = 'claro';
-      curtain.style.opacity = '0';
-      const contactTop = starts.at(-2)!;
-      const previousTop = starts.at(-3)!;
-      const takeoff = previousTop + (contactTop - previousTop) * ((1 + closingTransition) / 2);
-      renderFlight(paused ? 1 : tramo(takeoff, starts.at(-1)!, y));
-      return;
+    const contactTop = starts.at(-2)!;
+    const previousTop = starts.at(-3)!;
+    const previousLength = contactTop - previousTop;
+    const departure = 1 - tramo(previousTop + previousLength * .82, previousTop + previousLength * .92, y);
+    const takeoff = previousTop + previousLength * .92;
+    const ending = closing || final;
+    renderFlight(limitar((y - takeoff) / (starts.at(-1)! - takeoff)));
+
+    if (ending) {
+      // Un único fundido continúa al cambiar la sección activa.
+      const light = tramo(previousTop + previousLength * .88, contactTop + height * .12, y);
+      root.dataset.base = light < 1 ? 'oscuro' : 'claro';
+      root.dataset.tema = light < .72 ? 'oscuro' : 'claro';
+      curtain.dataset.hacia = 'cierre';
+      curtain.style.opacity = light < 1 ? String(light) : '0';
+      curtain.style.transform = 'none';
+      stops.at(-2)!.section.style.setProperty('--salida-trayectoria', String(departure));
+      stops.at(-1)!.section.style.setProperty('--entrada-contacto', String(tramo(.50, .94, light)));
     }
-    canvas.style.opacity = closing ? String(1 - tramo(0, 0.5, mix)) : '1';
+    if (active === stops.length - 1) return;
+    canvas.style.opacity = closing ? String(departure) : '1';
+    lines[0].group.ownerSVGElement!.style.opacity = closing ? String(departure) : '1';
     const fromDark = stops[index].dark;
     const toDark = stops[Math.min(stops.length - 1, index + 1)].dark;
     darkMix = (fromDark ? 1 : 0) * (1 - mix) + (toDark ? 1 : 0) * mix;
     const activeTheme = stops[active].dark ? 'oscuro' : 'claro';
     const sweeping = fromDark !== toDark && mix > 0.002 && mix < 0.998;
-    if (sweeping) {
+    if (!ending && sweeping) {
       root.dataset.base = fromDark ? 'oscuro' : 'claro';
       // La cortina sube desde abajo: mantener el tema del encabezado hasta que el borde alcance la zona superior.
       const headerDark = mix > 0.78 ? toDark : fromDark;
@@ -206,7 +221,7 @@ export function iniciar() {
       curtain.dataset.hacia = toDark ? 'oscuro' : 'claro';
       curtain.style.opacity = '1';
       curtain.style.transform = 'translate3d(0,' + ((1 - mix) * 100).toFixed(2) + '%,0)';
-    } else {
+    } else if (!ending) {
       root.dataset.tema = activeTheme;
       root.dataset.base = activeTheme;
       curtain.style.opacity = '0';
@@ -218,7 +233,7 @@ export function iniciar() {
     const mobile = narrow.matches;
     const connected = mix < 0.08 || mix > 0.92;
     phase = mix > 0.5 ? 0 : progress;
-    const fade = 1 - Math.sin(mix * Math.PI);
+    const fade = (1 - Math.sin(mix * Math.PI)) * (closing ? departure : 1);
     const drift = mix > 0.5 ? (mix - 1) * 0.35 : local;
 
     stop.word.style.setProperty('--viaje', (tilt * -0.17 * width) + 'px');

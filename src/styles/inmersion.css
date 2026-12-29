@@ -323,7 +323,10 @@ html:not(.inmersivo) .habilidad {
 .inmersivo .herramientas { position: fixed; }
 .inmersivo .parada { height: 235svh; }
 .inmersivo #convergencia { height: 360svh; }
-.inmersivo #contacto { height: 190dvh; }
+.inmersivo #convergencia .vista > :is(.encabezado, .notas, .acciones) {
+  opacity: var(--salida-trayectoria, 1);
+}
+.inmersivo #contacto { height: 225dvh; }
 .inmersivo.final :is(#escenario, #enlaces) { visibility: hidden; }
 .inmersivo #cortina {
   position: fixed;
@@ -338,7 +341,8 @@ html:not(.inmersivo) .habilidad {
 .inmersivo #cortina[data-hacia="oscuro"] {
   background: radial-gradient(ellipse 68% 58% at 50% 54%, rgba(0, 224, 214, .08), transparent 72%), #070b0b;
 }
-.inmersivo #cortina[data-hacia="claro"] {
+.inmersivo #cortina[data-hacia="cierre"]::before { display: none; }
+.inmersivo #cortina:is([data-hacia="claro"], [data-hacia="cierre"]) {
   background: var(--papel);
 }
 .inmersivo #cortina::before {
