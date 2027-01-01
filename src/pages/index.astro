@@ -1,10 +1,12 @@
 ---
 import '../styles/inmersion.css';
+import '../styles/demos.css';
 import titulo from '@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url';
 import cuerpo from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import { url } from '../lib/urls';
 import { habilidades, paradas } from '../data/paradas';
 import { proyectos } from '../data/proyectos';
+import { demosWeb } from '../data/demos';
 import Figura from '../components/Figura.astro';
 import sitio from '../assets/preview-tensoria.webp';
 import { perfil } from '../data/perfil';
@@ -53,6 +55,16 @@ const segmentos = (texto: string) =>
           </svg>Proyectos</summary>
           <div>
             {proyectos.map(p => <a href={url('proyectos/'+p.slug)}>{p.titulo}<Icono name="arrow" size={17}/></a>)}
+            <p class="menu-grupo">Demos web en vivo</p>
+            {demosWeb.map(d => (
+              <a class="demo-item" href={d.href} target="_blank" rel="noopener noreferrer">
+                <span class="demo-enlace">
+                  <span>{d.nombre}</span>
+                  <span class="demo-giro">{d.giro}</span>
+                </span>
+                <Icono name="external" size={16}/>
+              </a>
+            ))}
           </div>
         </details>
       </div>
@@ -154,7 +166,16 @@ const segmentos = (texto: string) =>
             </div>
             {(id === 'nube' || id === 'web' || id === 'convergencia') && <div class="acciones">
               {id === 'nube' && <a href={url('proyectos/percepcion-robotica-cimat')}>Explorar visor de tesis <Icono name="arrow"/></a>}
-              {id === 'web' && <a href={grupo} target="_blank" rel="noopener noreferrer">Visitar Grupo TensorIA <Icono name="external"/></a>}
+              {id === 'web' && (
+                <>
+                  <a href={grupo} target="_blank" rel="noopener noreferrer">Visitar Grupo TensorIA <Icono name="external"/></a>
+                  {demosWeb.map(d => (
+                    <a class="demo-chip" href={d.href} target="_blank" rel="noopener noreferrer">
+                      {d.etiquetaCorta} <Icono name="external" size={15}/>
+                    </a>
+                  ))}
+                </>
+              )}
               {id === 'convergencia' && perfil.cv && <a href={url(perfil.cv.ruta)} download>{perfil.cv.etiqueta} <Icono name="down"/></a>}
             </div>}
           </div>}

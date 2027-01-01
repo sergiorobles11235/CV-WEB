@@ -1,0 +1,52 @@
+/* Accesos directos a las demos web en vivo */
+#proyectos[open] > div {
+  max-height: min(74svh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu-grupo {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #006b66;
+  margin: .65rem 0 .25rem;
+  padding-top: .75rem;
+  border-top: 2px solid var(--borde);
+}
+
+html.inmersivo[data-tema="oscuro"] .menu-grupo {
+  color: #5ef2e6;
+  border-top-color: rgba(255, 255, 255, .18);
+}
+
+.demo-enlace {
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  min-width: 0;
+}
+
+.demo-giro {
+  font-size: .78rem;
+  font-weight: 500;
+  opacity: .72;
+}
+
+#proyectos a.demo-item svg {
+  flex: none;
+  color: var(--agua);
+}
+
+html.inmersivo[data-tema="oscuro"] #proyectos a.demo-item svg {
+  color: #5ef2e6;
+}
+
+@media (max-width: 680px) {
+  #web .acciones a.demo-chip {
+    min-height: 38px;
+    padding: .38rem .78rem;
+    font-size: .82rem;
+  }
+}
