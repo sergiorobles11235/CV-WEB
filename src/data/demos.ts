@@ -42,4 +42,18 @@ export const demosWeb: readonly DemoWeb[] = [
     etiquetaCorta: 'Papelería',
     href: 'https://sergiorobles11235.github.io/demo-papeleria/',
   },
+  {
+    id: 'arquitectura',
+    nombre: 'Atelier Cala · Arquitectura',
+    giro: 'Arquitectura · 3D',
+    etiquetaCorta: 'Arquitectura',
+    href: 'https://sergiorobles11235.github.io/demo-arquitectura/',
+  },
+  {
+    id: 'remodelacion',
+    nombre: 'Trazo & Obra · Remodelación',
+    giro: 'Remodelación · 3D',
+    etiquetaCorta: 'Remodelación',
+    href: 'https://sergiorobles11235.github.io/demo-remodelacion/',
+  },
 ];
