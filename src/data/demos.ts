@@ -56,4 +56,11 @@ export const demosWeb: readonly DemoWeb[] = [
     etiquetaCorta: 'Remodelación',
     href: 'https://sergiorobles11235.github.io/demo-remodelacion/',
   },
+  {
+    id: 'aleph-estudio',
+    nombre: 'Aleph Estudio · Catálogo',
+    giro: 'Estudio Web · 3D',
+    etiquetaCorta: 'Aleph Estudio',
+    href: 'https://sergiorobles11235.github.io/aleph-estudio/',
+  },
 ];
